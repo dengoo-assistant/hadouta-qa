@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حدوتة — تيست الموقع والداشبورد</title>
-<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ٧٦ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ٧٧ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="٧٦ ملاحظة: ١٣ عالي، ٣٢ متوسط، ٣١ منخفض.">
+<meta property="og:description" content="٧٧ ملاحظة: ١٣ عالي، ٣٣ متوسط، ٣١ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,17 +190,17 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
-      <div class="stat"><b>٧٦</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>٧٧</b><span>إجمالي الملاحظات</span></div>
       <div class="stat"><b>١٣</b><span>عالي الخطورة</span></div>
-      <div class="stat"><b>٣٢</b><span>متوسط</span></div>
+      <div class="stat"><b>٣٣</b><span>متوسط</span></div>
       <div class="stat"><b>٣١</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
-      <span>بج: ٤٠</span>
+      <span>بج: ٤١</span>
       <span>ملاحظة: ٢٣</span>
       <span>اقتراح: ١٣</span>
       <span>الموقع: ٤٥</span>
-      <span>الداشبورد: ٣١</span>
+      <span>الداشبورد: ٣٢</span>
     </div>
   </section>
 
@@ -1123,7 +1123,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </section>
 
   <section id="dash">
-    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٣١ ملاحظة</p></div>
+    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٣٢ ملاحظة</p></div>
     <div id="dash-list">
 <article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n15">
   <div class="card-top">
@@ -1742,6 +1742,26 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-76" data-n="76"> <span>أضِف للتسليم</span></label>
     <textarea class="pick-note" rows="2" data-id="dash-76" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n77">
+  <div class="card-top">
+    <span class="num">٧٧</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>مفيش حذف منتج في اللوحة — الإخفاء هو أقصى حاجة متاحة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت فورم تعديل منتج ودورت على زرار حذف أو أرشفة، وراجعت أزرار كل صف في جدول المنتجات.</dd></div>
+    <div><dt>المتوقع</dt><dd>زرار «حذف» أو «أرشفة» للمنتج اللي مش هيتباع تاني، مع تأكيد ورسالة توضح أثره على الطلبات القديمة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الفورم فيه «حفظ التعديلات» بس، والجدول فيه تعديل/نشر/إخفاء ومفيش حذف ولا أرشفة. يعني أي منتج بيتضاف بيفضل في الكتالوج للأبد، والمدير يقدر يخفيه من الموقع بس مش يشيله. ولو المنتج ده موجود في أوردر قديم، الأوردر بيفضل شايل اسمه وسعره، لكن صفحته على الموقع بتبقى ٤٠٤ بعد الإخفاء.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-77" data-n="77"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-77" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
 </article></div>
