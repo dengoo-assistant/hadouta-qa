@@ -147,6 +147,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .fa-btn.primary{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
 .fa-btn.danger{color:#B3261E;border-color:#F1CFCB}
 .fa-btn:active{transform:translateY(1px)}
+.fa-share{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:var(--rose-soft);border:1px solid #F0C6D4;border-radius:14px;padding:.6rem .8rem;margin:0 0 1rem;font-size:.84rem;font-weight:700;color:var(--burgundy)}
 .fa-empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:1.4rem 1.1rem;text-align:center;color:var(--muted);font-size:.9rem}
 .fa-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin-bottom:.9rem;box-shadow:var(--shadow)}
 .fa-item h3{margin:.15rem 0 .4rem;font-size:1.02rem;line-height:1.5;font-weight:800}
@@ -182,10 +183,15 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     <p>كل بند علّمت عليه «أضِف للتسليم» بيظهر هنا بترتيبه في الشيت، ومعاه ملاحظتك. انسخ القائمة أو نزّلها JSON وابعتها لأي وكيل.</p>
   </section>
   <div class="fa-bar">
-    <button class="fa-btn primary" id="copy" type="button">انسخ القائمة</button>
+    <button class="fa-btn primary" id="share" type="button">لينك للمشاركة</button>
+    <button class="fa-btn" id="copy" type="button">انسخ القائمة</button>
     <button class="fa-btn" id="json" type="button">نزّل JSON</button>
     <button class="fa-btn danger" id="clear" type="button">مسح الكل</button>
     <span id="status" style="align-self:center;font-size:.82rem;font-weight:800;color:var(--burgundy);opacity:0;transition:opacity .2s">&#8203;</span>
+  </div>
+  <div class="fa-share" id="shareBar" hidden>
+    <span>دي قائمة مشاركة من حد تاني — مش محفوظة عندك.</span>
+    <button class="fa-btn" id="adopt" type="button">استخدمها عندي</button>
   </div>
   <div id="list"></div>
   <p class="note-box">الاختيارات والملاحظات محفوظة في المتصفح ده بس (localStorage)، فلو قفلت الصفحة ورجعت هتلاقيها زي ما هي — على نفس الجهاز ونفس المتصفح.</p>
@@ -199,12 +205,46 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function ar(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
   var st = load();
+  var shared = false;
+  // ---- share link: #s=<base64url of {v:1,items:[{i,n}]}> ----
+  function b64enc(str){ return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function b64dec(str){ var t=str.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; return decodeURIComponent(escape(atob(t))); }
+  function readHash(){
+    var m=(location.hash||'').match(/[#&]s=([^&]+)/);
+    if(!m) return null;
+    try { var o=JSON.parse(b64dec(m[1])); return (o&&o.items)?o:null; } catch(e){ return null; }
+  }
+  function sharePayload(trunc){
+    var out=[]; Object.keys(st).forEach(function(id){
+      if(!st[id]) return;
+      var note=(st[id].note||'').trim();
+      if(trunc && note.length>60) note=note.slice(0,60)+'…';
+      if(trunc===2) note='';
+      out.push({i:id, n:note});
+    });
+    return out;
+  }
+  function shareUrl(){
+    var items=sharePayload(false);
+    var url=location.origin+location.pathname+'#s='+b64enc(JSON.stringify({v:1,items:items}));
+    if(url.length>1900){ items=sharePayload(true); url=location.origin+location.pathname+'#s='+b64enc(JSON.stringify({v:1,items:items})); }
+    if(url.length>1900){ items=sharePayload(2); url=location.origin+location.pathname+'#s='+b64enc(JSON.stringify({v:1,items:items})); }
+    return url;
+  }
+  (function initHash(){
+    var h=readHash();
+    if(!h) return;
+    var m={}; (h.items||[]).forEach(function(x){ if(x&&x.i) m[x.i]={note:x.n||''}; });
+    st=m; shared=true;
+  })();
   var list = document.getElementById('list'), cnt = document.getElementById('cnt'), pill = document.getElementById('pill');
   function picked(){ return ITEMS.filter(function(it){ return st[it.id]; }); }
   function sevClass(s){ return s==='عالي'?'sev-high':s==='متوسط'?'sev-mid':'sev-low'; }
   function esc(t){ return String(t||'').replace(/</g,'&lt;'); }
   function render(){
     var sel = picked();
+    var sb=document.getElementById('shareBar');
+    if(sb) sb.hidden = !shared;
     if(cnt) cnt.textContent = ar(sel.length);
     if(pill){ pill.classList.toggle('zero', sel.length===0); }
     if(!sel.length){
@@ -258,6 +298,27 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
       try { document.execCommand('copy'); flash('اتنسخت ✓'); } catch(e){ flash('مقدرتش أنسخ، جرّب زرار JSON'); }
       document.body.removeChild(ta);
     }
+  });
+  document.getElementById('share').addEventListener('click', function(){
+    if(!picked().length){ flash('مفيش بنود مختارة'); return; }
+    var url=shareUrl();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ flash('اتنسخ ✓ اللينك'); }, function(){ promptCopy(url); });
+    } else { promptCopy(url); }
+    function promptCopy(u){
+      var ta=document.createElement('textarea'); ta.value=u; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); flash('اتنسخ ✓ اللينك'); }catch(e){ window.prompt('انسخ اللينك:', u); }
+      document.body.removeChild(ta);
+    }
+  });
+  var ad=document.getElementById('adopt');
+  if(ad) ad.addEventListener('click', function(){
+    var mine=load();
+    Object.keys(st).forEach(function(id){ mine[id]={note:(st[id]&&st[id].note)||''}; });
+    try{ localStorage.setItem(KEY, JSON.stringify(mine)); }catch(e){}
+    history.replaceState(null,'',location.pathname);
+    shared=false; st=mine; render(); flash('اتضافت عندك ✓');
   });
   document.getElementById('json').addEventListener('click', function(){
     var sel = picked();
