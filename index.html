@@ -20,7 +20,7 @@
   --radius:20px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:190px}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"Almarai","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.85}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -49,7 +49,7 @@ nav.jump a:hover,nav.jump a.on{background:var(--rose-soft);color:var(--burgundy)
 .stat span{font-size:.74rem;color:#F0D2DC}
 .kinds{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;position:relative;z-index:1}
 .kinds span{font-size:.76rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:.25rem .6rem;border-radius:999px}
-.filters{position:sticky;top:104px;z-index:20;background:rgba(255,248,244,.95);backdrop-filter:blur(10px);padding:.6rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.filters{position:sticky;top:104px;z-index:20;background:rgba(255,248,244,.96);backdrop-filter:blur(10px);padding:.7rem 0;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
 .frow{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:none}
 .frow::-webkit-scrollbar{display:none}
 .frow+.frow{margin-top:.4rem}
@@ -62,7 +62,8 @@ section{margin:1.6rem 0}
 .sec-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.2rem}
 .sec-head h2{margin:0;font-size:1.2rem;font-weight:800}
 .sec-head p{margin:0;color:var(--muted);font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem 1rem;margin-bottom:.9rem;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem 1rem;margin-bottom:1rem;box-shadow:var(--shadow);scroll-margin-top:190px}
+section{scroll-margin-top:190px}
 .card[hidden]{display:none}
 .card-top{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-bottom:.5rem}
 .num{width:30px;height:30px;border-radius:10px;background:var(--sand);color:var(--burgundy);font-weight:800;font-size:.85rem;display:grid;place-items:center}
@@ -118,7 +119,9 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   .top-in{padding:.55rem 0}
   .brand-mark{width:38px;height:38px;border-radius:12px;font-size:.95rem}
   nav.jump{padding-bottom:.45rem}
-  .filters{top:0;padding:.5rem 0}
+  html{scroll-padding-top:120px}
+  .card,section{scroll-margin-top:120px}
+  .filters{top:0;padding:.55rem 0;margin-bottom:1.15rem}
   .frow{flex-wrap:wrap;overflow:visible}
   .fbtn{font-size:.76rem;padding:.35rem .6rem;min-height:34px}
   .fbtn small{font-size:.68rem}
