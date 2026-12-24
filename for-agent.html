@@ -397,6 +397,12 @@ window.HDQA_ROOM=(function(){
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function ar(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
   var st = load();
+  (function prune(){
+    var known={}; ITEMS.forEach(function(it){ known[it.id]=1; });
+    var changed=false;
+    Object.keys(st).forEach(function(k){ if(!known[k]){ delete st[k]; changed=true; } });
+    if(changed){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+  })();
   var shared = false;
   // ---- share link v2: #s=2.<checksum>.<base64url(deflate(json))> ----
   function b64dec(str){ var t=str.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; return decodeURIComponent(escape(atob(t))); }
@@ -842,8 +848,9 @@ window.HDQA_ROOM=(function(){
   if(syncBtn) syncBtn.addEventListener('click', function(){
     if(!myName){ askName(); return; }
     if(!R || !R.code){ syncBtn.textContent='مفيش غرفة'; setTimeout(function(){ syncBtn.textContent='مزامنة'; },2200); return; }
-    var n=Object.keys(st).filter(function(k){ return st[k]; }).length;
-    if(R.publish(st, myName)){ syncBtn.textContent='اترفع '+ar(n)+' بند ✓'; setTimeout(function(){ syncBtn.textContent='مزامنة'; },2600); }
+    var m={}; Object.keys(st).forEach(function(k){ if(st[k]) m[k]=st[k]; });
+    var n=Object.keys(m).length;
+    if(R.publish(m, myName)){ syncBtn.textContent='اترفع '+ar(n)+' بند ✓'; setTimeout(function(){ syncBtn.textContent='مزامنة'; },2600); }
     else { syncBtn.textContent='فشل الرفع'; syncBtn.title=(R.lastErr||'الاتصال بالغرفة مش شغال'); setTimeout(function(){ syncBtn.textContent='مزامنة'; },3000); }
   });
   if(whoBtn) whoBtn.addEventListener('click', askName);

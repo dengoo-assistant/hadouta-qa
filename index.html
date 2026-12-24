@@ -1485,6 +1485,12 @@ window.HDQA_ROOM=(function(){
   function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
   function ar(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
   var st=load();
+  (function prune(){
+    var known={}; document.querySelectorAll('.pick-cb').forEach(function(cb){ known[cb.dataset.id]=1; });
+    var changed=false;
+    Object.keys(st).forEach(function(k){ if(!known[k]){ delete st[k]; changed=true; } });
+    if(changed){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+  })();
   Object.keys(st).forEach(function(k){ if(typeof st[k]==='string') st[k]={note:st[k]}; if(!st[k].status) st[k].status='جديد'; });
   function fmt(ts){ if(!ts) return ''; var d=new Date(ts), h=d.getHours(), m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
   function count(){ return document.querySelectorAll('.pick-cb:checked').length; }
@@ -1703,8 +1709,9 @@ window.HDQA_ROOM=(function(){
     if(!WHO){ askWho(); return; }
     var R=window.HDQA_ROOM;
     if(!R || !R.code){ _sy.textContent='مفيش غرفة'; setTimeout(function(){ _sy.textContent='مزامنة'; },2200); return; }
-    var n=Object.keys(st).filter(function(k){ return st[k]; }).length;
-    if(R.publish(st, WHO)){ _sy.textContent='اترفع '+ar(n)+' بند ✓'; setTimeout(function(){ _sy.textContent='مزامنة'; },2600); }
+    var m={}; Object.keys(st).forEach(function(k){ if(st[k] && document.querySelector('.pick-cb[data-id="'+k+'"]')) m[k]=st[k]; });
+    var n=Object.keys(m).length;
+    if(R.publish(m, WHO)){ _sy.textContent='اترفع '+ar(n)+' بند ✓'; setTimeout(function(){ _sy.textContent='مزامنة'; },2600); }
     else { _sy.textContent='فشل الرفع'; _sy.title=(R.lastErr||'الاتصال بالغرفة مش شغال'); setTimeout(function(){ _sy.textContent='مزامنة'; },3000); }
   });
   var _ws=document.getElementById('whoSave');
