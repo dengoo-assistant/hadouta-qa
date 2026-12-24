@@ -136,6 +136,11 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .pick{margin-top:.85rem;border-top:1px dashed var(--line);padding-top:.7rem;display:grid;gap:.45rem}
 .pick-l{display:inline-flex;align-items:center;gap:.5rem;font-size:.86rem;font-weight:800;color:var(--burgundy);cursor:pointer;min-height:44px}
 .pick-l input{width:22px;height:22px;accent-color:var(--burgundy);cursor:pointer;margin:0}
+.status-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.pick-status{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;min-height:38px}
+.pick-meta{font-size:.72rem;color:var(--muted)}
+.back-badge{background:#FDE7E5;color:#B3261E;border-color:#F6CFCB}
+.pick-retest{width:100%;font-family:inherit;font-size:.85rem;line-height:1.7;background:#FFF8F4;border:1px solid #F0D9CE;border-radius:12px;padding:.5rem .6rem;min-height:52px}
 .pick-note{width:100%;font-family:inherit;font-size:.85rem;line-height:1.7;color:var(--ink);background:#FCF8F5;border:1px solid #F2E7DE;border-radius:12px;padding:.5rem .6rem;resize:vertical;min-height:52px}
 .pick-note:focus{outline:2px solid var(--burgundy);outline-offset:1px}
 .card.picked{border-color:#E7B9C8;box-shadow:0 6px 18px rgba(140,30,75,.10)}
@@ -197,6 +202,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     <button class="fa-btn" id="copy" type="button">انسخ القائمة</button>
     <button class="fa-btn" id="json" type="button">نزّل JSON</button>
     <button class="fa-btn" id="importBtn" type="button">استيراد</button>
+    <button class="fa-btn" id="deliveredBtn" type="button">صدّر المتسلّم</button>
     <button class="fa-btn danger" id="clear" type="button">مسح الكل</button>
     <span id="status" style="align-self:center;font-size:.82rem;font-weight:800;color:var(--burgundy);opacity:0;transition:opacity .2s">&#8203;</span>
   </div>
@@ -281,11 +287,14 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
         + '<span class="chip area">'+it.areaLabel+'</span></div>'
         + '<h3>'+it.title+'</h3>'
         + '<p class="screen">'+it.screen+'</p>'
+        + '<p class="fa-steps"><b>الحالة: </b><span class="chip">'+((st[it.id]&&st[it.id].status)||'جديد')+'</span>'
+          + ((st[it.id]&&st[it.id].by) ? '<span class="pick-meta"> · '+st[it.id].by+'</span>' : '')+'</p>'
         + '<p class="fa-steps"><b>ما فعلته: </b>'+it.steps+'</p>'
         + '<p class="fa-steps"><b>المتوقع: </b>'+it.expected+'</p>'
         + '<p class="fa-steps"><b>ما حدث فعلاً: </b>'+it.actual+'</p>'
         + (it.img ? '<img class="fa-img" src="'+it.img+'" alt="'+esc(it.title)+'" loading="lazy">' : '')
         + (note ? '<div class="fa-note"><b>ملاحظتي</b>'+esc(note)+'</div>' : '')
+        + ((st[it.id]&&st[it.id].retest) ? '<div class="fa-note"><b>ملاحظات إعادة الاختبار</b>'+esc(st[it.id].retest)+'</div>' : '')
         + '</article>';
     }).join('');
   }
@@ -393,6 +402,26 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     shared=false; st=mine; render(); flash('اتضافت عندك ✓');
     if(typeof publishState==='function') publishState();
   });
+  var dbtn=document.getElementById('deliveredBtn');
+  if(dbtn) dbtn.addEventListener('click', function(){
+    var sel=ITEMS.filter(function(it){ return st[it.id] && st[it.id].status==='اتسلّم'; });
+    if(!sel.length){ flash('مفيش بنود حالتها «اتسلّم»'); return; }
+    var out='# بنود اتسلّمت ('+sel.length+')\n\n';
+    sel.forEach(function(it,i){
+      var note=((st[it.id]&&st[it.id].note)||'').trim();
+      out += '## '+(i+1)+') '+it.title+'\n';
+      out += '- الخطورة: '+it.sev+' · القسم: '+it.areaLabel+' · رقم البند: '+it.n+'\n';
+      out += '- الشاشة: '+it.screen+'\n';
+      out += '- ما فعلته: '+it.steps+'\n';
+      out += '- ما حدث فعلاً: '+it.actual+'\n';
+      if(note) out += '- ملاحظة: '+note+'\n';
+      if(it.img) out += '- الصورة: '+it.img+'\n';
+      out += '\n';
+    });
+    var blob=new Blob([out],{type:'text/markdown;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hadouta-delivered.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); flash('اتنزّل ✓');
+  });
   document.getElementById('json').addEventListener('click', function(){
     var sel = picked();
     if(!sel.length){ flash('مفيش بنود مختارة'); return; }
@@ -436,7 +465,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   function publishState(){
     if(!mq || !ROOM_TOPIC) return;
     var items = [];
-    Object.keys(st).forEach(function(id){ if(st[id]) items.push({i:id, n:(st[id].note||'')}); });
+    Object.keys(st).forEach(function(id){ var v=st[id]; if(v) items.push({i:id, n:(v.note||''), s:(v.status||'جديد'), r:(v.retest||''), by:(v.by||''), ts:(v.ts||Date.now())}); });
     var payload = {v:1, items:items, by:myName, ts:Date.now()};
     try{ mq.publish('hdqa/'+ROOM_TOPIC, JSON.stringify(payload), {retain:true, qos:0}); }catch(e){}
     applyRemote({v:1, items:items, by:myName, ts:Date.now(), self:true});
@@ -444,7 +473,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   function applyRemote(p){
     if(!p || !p.items) return;
     var m = {};
-    p.items.forEach(function(x){ if(x && x.i) m[x.i] = {note:x.n||''}; });
+    p.items.forEach(function(x){ if(x && x.i) m[x.i] = {note:x.n||'', status:x.s||'جديد', retest:x.r||'', by:x.by||'', ts:x.ts||Date.now()}; });
     st = m;
     try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
     shared = false; render();

@@ -139,6 +139,11 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .pick{margin-top:.85rem;border-top:1px dashed var(--line);padding-top:.7rem;display:grid;gap:.45rem}
 .pick-l{display:inline-flex;align-items:center;gap:.5rem;font-size:.86rem;font-weight:800;color:var(--burgundy);cursor:pointer;min-height:44px}
 .pick-l input{width:22px;height:22px;accent-color:var(--burgundy);cursor:pointer;margin:0}
+.status-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.pick-status{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;min-height:38px}
+.pick-meta{font-size:.72rem;color:var(--muted)}
+.back-badge{background:#FDE7E5;color:#B3261E;border-color:#F6CFCB}
+.pick-retest{width:100%;font-family:inherit;font-size:.85rem;line-height:1.7;background:#FFF8F4;border:1px solid #F0D9CE;border-radius:12px;padding:.5rem .6rem;min-height:52px}
 .pick-note{width:100%;font-family:inherit;font-size:.85rem;line-height:1.7;color:var(--ink);background:#FCF8F5;border:1px solid #F2E7DE;border-radius:12px;padding:.5rem .6rem;resize:vertical;min-height:52px}
 .pick-note:focus{outline:2px solid var(--burgundy);outline-offset:1px}
 .card.picked{border-color:#E7B9C8;box-shadow:0 6px 18px rgba(140,30,75,.10)}
@@ -218,6 +223,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     </div>
     <div class="frow" role="group" aria-label="الخطورة">
       <button class="fbtn" type="button" data-group="sev" data-value="all" aria-pressed="true">كل الخطورة <small data-count="all"></small></button><button class="fbtn" type="button" data-group="sev" data-value="عالي" aria-pressed="false">عالي <small data-count="عالي"></small></button><button class="fbtn" type="button" data-group="sev" data-value="متوسط" aria-pressed="false">متوسط <small data-count="متوسط"></small></button><button class="fbtn" type="button" data-group="sev" data-value="منخفض" aria-pressed="false">منخفض <small data-count="منخفض"></small></button>
+      <button class="fbtn" type="button" data-group="status" data-value="all" aria-pressed="true">كل الحالات <small data-count="all"></small></button><button class="fbtn" type="button" data-group="status" data-value="جديد" aria-pressed="false">جديد <small data-count="جديد"></small></button><button class="fbtn" type="button" data-group="status" data-value="اتسلّم" aria-pressed="false">اتسلّم <small data-count="اتسلّم"></small></button><button class="fbtn" type="button" data-group="status" data-value="إعادة اختبار" aria-pressed="false">إعادة اختبار <small data-count="إعادة اختبار"></small></button><button class="fbtn" type="button" data-group="status" data-value="لسه فيها مشكلة" aria-pressed="false">رجع <small data-count="لسه فيها مشكلة"></small></button>
     </div>
   </div>
 
@@ -242,6 +248,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-1" data-n="1"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-1" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-1"></span>
+      <span class="chip back-badge" data-back="site-1" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-1" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-1" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="1"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders.webp" alt="لا توجد صفحات سياسات ولا شروط استخدام ولا تواصل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>سياسة الخصوصية تظهر كأحد تبويبات الحساب بعد تسجيل الدخول، وليست صفحة عامة.</figcaption></figure>
@@ -262,6 +280,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-2" data-n="2"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-2" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-2"></span>
+      <span class="chip back-badge" data-back="site-2" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-2" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-2" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -282,6 +312,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-3" data-n="3"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-3" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-3"></span>
+      <span class="chip back-badge" data-back="site-3" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-3" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-3" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="3"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/order-confirmation.webp" alt="عنوان التبويب والرابط لا يتغيران في صفحات الطلب" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>شاشة التأكيد تعمل وتصدر رقم طلب صحيح، لكن عنوان التبويب بقي عنوان صفحة المنتج.</figcaption></figure>
@@ -302,6 +344,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-4" data-n="4"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-4" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-4"></span>
+      <span class="chip back-badge" data-back="site-4" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-4" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-4" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="4"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/login-modal.webp" alt="لا يوجد «نسيت كلمة المرور»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>النموذج كامل: بريد وكلمة مرور وزر دخول، بلا رابط استعادة.</figcaption></figure>
@@ -322,6 +376,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-5" data-n="5"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-5" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-5"></span>
+      <span class="chip back-badge" data-back="site-5" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-5" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-5" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="5"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders.webp" alt="لا يوجد تتبع للطلب، وكارت الطلب داخل الحساب غير قابل للفتح" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الطلب مرتبط بالحساب بعد إنشائه بنفس رقم الهاتف، لكن البطاقة لا تُفتح.</figcaption></figure>
@@ -342,6 +408,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-6" data-n="6"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-6" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-6"></span>
+      <span class="chip back-badge" data-back="site-6" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-6" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-6" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="6"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/product-desktop.webp" alt="اختيار الدرجة لا يغيّر صورة المنتج" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>ثلاث درجات معروضة، وصورة واحدة لا تتبدل مع الاختيار.</figcaption></figure>
@@ -362,6 +440,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-7" data-n="7"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-7" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-7"></span>
+      <span class="chip back-badge" data-back="site-7" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-7" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-7" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="7"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/cart-desktop.webp" alt="السلة لا تعرض الإجمالي النهائي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الإجمالي الفرعي والشحن ظاهران، وسطر الإجمالي غائب.</figcaption></figure>
@@ -382,6 +472,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-8" data-n="8"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-8" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-8"></span>
+      <span class="chip back-badge" data-back="site-8" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-8" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-8" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="8"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-cart.webp" alt="رسالة «أُضيف إلى السلة» تغطي أول منتج" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الرسالة أعلى السلة تتداخل مع صف المنتج الأول.</figcaption></figure>
@@ -402,6 +504,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-9" data-n="9"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-9" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-9"></span>
+      <span class="chip back-badge" data-back="site-9" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-9" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-9" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="9"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-category.webp" alt="عنوان القسم يتداخل مع صورة الغلاف" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>العنوان يخرج من حدود صورة الغلاف.</figcaption></figure>
@@ -422,6 +536,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-10" data-n="10"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-10" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-10"></span>
+      <span class="chip back-badge" data-back="site-10" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-10" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-10" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="10"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/search-results.webp" alt="السعر بعيد عن اسم المنتج، والكلمة المبحوث عنها غير مظللة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>ست نتائج صحيحة، لكن الصف يقرأ كأن السعر منفصل عن المنتج.</figcaption></figure>
@@ -442,6 +568,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-11" data-n="11"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-11" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-11"></span>
+      <span class="chip back-badge" data-back="site-11" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-11" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-11" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="11"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-category.webp" alt="صياغة عربية غير متسقة وعدّاد بصيغة خاطئة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>نص الغلاف كما يظهر على الموبايل.</figcaption></figure>
@@ -462,6 +600,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-12" data-n="12"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-12" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-12"></span>
+      <span class="chip back-badge" data-back="site-12" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-12" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-12" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="12"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-loading.webp" alt="شاشة تحميل كاملة قبل ظهور أي محتوى" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>أول ما يراه الزائر عند فتح المتجر.</figcaption></figure>
@@ -482,6 +632,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-13" data-n="13"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-13" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-13"></span>
+      <span class="chip back-badge" data-back="site-13" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-13" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-13" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="13"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-desktop.webp" alt="صور المنتجات تُخدم من دومين لوحة التحكم" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الصور تُعرض بشكل سليم، والمشكلة في مصدرها لا في ظهورها.</figcaption></figure>
@@ -502,6 +664,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-14" data-n="14"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-14" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-14"></span>
+      <span class="chip back-badge" data-back="site-14" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-14" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-14" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="14"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders-loading.webp" alt="تبويب «طلباتي» يعلق على «جارٍ تحميل طلباتك…» ولا يعرض الطلبات" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>لا مؤشر خطأ ولا مهلة: التحميل يستمر بلا نهاية.</figcaption></figure>
@@ -522,6 +696,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-32" data-n="32"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-32" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-32"></span>
+      <span class="chip back-badge" data-back="site-32" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-32" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-32" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -542,6 +728,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-33" data-n="33"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-33" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-33"></span>
+      <span class="chip back-badge" data-back="site-33" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-33" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-33" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -562,6 +760,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-34" data-n="34"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-34" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-34"></span>
+      <span class="chip back-badge" data-back="site-34" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-34" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-34" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="34"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-cart.webp" alt="شريط سلة ثابت في الموبايل فيه الإجمالي وزر الإتمام" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -582,6 +792,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-35" data-n="35"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-35" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-35"></span>
+      <span class="chip back-badge" data-back="site-35" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-35" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-35" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -602,6 +824,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-36" data-n="36"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-36" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-36"></span>
+      <span class="chip back-badge" data-back="site-36" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-36" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-36" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -622,6 +856,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-37" data-n="37"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-37" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-37"></span>
+      <span class="chip back-badge" data-back="site-37" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-37" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-37" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="37"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/search-results.webp" alt="تطبيع البحث العربي وإبراز الكلمة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -642,6 +888,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-38" data-n="38"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-38" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-38"></span>
+      <span class="chip back-badge" data-back="site-38" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-38" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-38" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -662,6 +920,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-39" data-n="39"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-39" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-39"></span>
+      <span class="chip back-badge" data-back="site-39" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-39" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-39" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="39"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-desktop.webp" alt="صور المنتجات من دومين الموقع بصيغة حديثة وأحجام متعددة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -682,6 +952,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-40" data-n="40"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-40" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-40"></span>
+      <span class="chip back-badge" data-back="site-40" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-40" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-40" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="40"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/cart-desktop.webp" alt="«باقي X جنيه وتاخد شحن مجاني»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -702,6 +984,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-47" data-n="47"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-47" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-47"></span>
+      <span class="chip back-badge" data-back="site-47" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-47" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-47" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -722,6 +1016,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-48" data-n="48"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-48" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-48"></span>
+      <span class="chip back-badge" data-back="site-48" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-48" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-48" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -742,6 +1048,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-49" data-n="49"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-49" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-49"></span>
+      <span class="chip back-badge" data-back="site-49" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-49" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-49" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -762,6 +1080,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-50" data-n="50"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-50" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-50"></span>
+      <span class="chip back-badge" data-back="site-50" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-50" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-50" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -782,6 +1112,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-51" data-n="51"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-51" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-51"></span>
+      <span class="chip back-badge" data-back="site-51" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-51" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-51" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -802,6 +1144,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-52" data-n="52"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-52" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-52"></span>
+      <span class="chip back-badge" data-back="site-52" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-52" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-52" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -822,6 +1176,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-53" data-n="53"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-53" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-53"></span>
+      <span class="chip back-badge" data-back="site-53" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-53" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-53" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -842,6 +1208,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-54" data-n="54"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-54" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-54"></span>
+      <span class="chip back-badge" data-back="site-54" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-54" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-54" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -862,6 +1240,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-55" data-n="55"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-55" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-55"></span>
+      <span class="chip back-badge" data-back="site-55" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-55" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-55" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -882,6 +1272,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-56" data-n="56"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-56" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-56"></span>
+      <span class="chip back-badge" data-back="site-56" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-56" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-56" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -902,6 +1304,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-57" data-n="57"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-57" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-57"></span>
+      <span class="chip back-badge" data-back="site-57" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-57" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-57" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -922,6 +1336,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-58" data-n="58"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-58" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-58"></span>
+      <span class="chip back-badge" data-back="site-58" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-58" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-58" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -942,6 +1368,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-63" data-n="63"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-63" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-63"></span>
+      <span class="chip back-badge" data-back="site-63" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-63" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-63" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -962,6 +1400,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-64" data-n="64"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-64" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-64"></span>
+      <span class="chip back-badge" data-back="site-64" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-64" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-64" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -982,6 +1432,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-65" data-n="65"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-65" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-65"></span>
+      <span class="chip back-badge" data-back="site-65" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-65" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-65" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1002,6 +1464,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-66" data-n="66"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-66" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-66"></span>
+      <span class="chip back-badge" data-back="site-66" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-66" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-66" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1022,6 +1496,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-67" data-n="67"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-67" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-67"></span>
+      <span class="chip back-badge" data-back="site-67" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-67" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-67" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1042,6 +1528,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-68" data-n="68"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-68" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-68"></span>
+      <span class="chip back-badge" data-back="site-68" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-68" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-68" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1062,6 +1560,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-69" data-n="69"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-69" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-69"></span>
+      <span class="chip back-badge" data-back="site-69" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-69" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-69" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1082,6 +1592,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-70" data-n="70"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-70" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-70"></span>
+      <span class="chip back-badge" data-back="site-70" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-70" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-70" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1102,6 +1624,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-71" data-n="71"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-71" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-71"></span>
+      <span class="chip back-badge" data-back="site-71" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-71" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-71" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1122,6 +1656,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-72" data-n="72"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-72" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-72"></span>
+      <span class="chip back-badge" data-back="site-72" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-72" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-72" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1142,6 +1688,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-78" data-n="78"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-78" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-78"></span>
+      <span class="chip back-badge" data-back="site-78" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-78" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-78" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="78"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-back.webp" alt="سهم «رجوع» والـbreadcrumb بيشاوروا شمال في واجهة RTL" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>زر «رجوع» في صفحة المنتج: السهم شمال.</figcaption></figure>
@@ -1162,6 +1720,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-79" data-n="79"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-79" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-79"></span>
+      <span class="chip back-badge" data-back="site-79" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-79" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-79" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="79"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-price.webp" alt="العملة على الجهة الغلط: «ج.م ٣٢٠» بدل «٣٢٠ ج.م»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>كروت المنتجات: رمز العملة قبل الرقم.</figcaption></figure>
@@ -1182,6 +1752,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-81" data-n="81"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-81" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-81"></span>
+      <span class="chip back-badge" data-back="site-81" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-81" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-81" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1202,6 +1784,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-83" data-n="83"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-83" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-83"></span>
+      <span class="chip back-badge" data-back="site-83" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-83" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-83" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="83"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-filters.webp" alt="صف الفلاتر وتابات الحساب مش متوزعة صح ومقطوعة على ٣٩٠" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>صف الفلاتر على أقصى الشمال مع قطع في الشرائح.</figcaption></figure>
@@ -1222,6 +1816,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-84" data-n="84"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-84" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-84"></span>
+      <span class="chip back-badge" data-back="site-84" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-84" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-84" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1242,6 +1848,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-85" data-n="85"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-85" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-85"></span>
+      <span class="chip back-badge" data-back="site-85" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-85" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-85" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="85"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-mheader.webp" alt="أيقونات الهيدر ٣٦ بكسل والبراند مش في نص الشاشة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>هيدر الموبايل: أيقونات صغيرة والبراند مش في النص.</figcaption></figure>
@@ -1262,6 +1880,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-98" data-n="98"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-98" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-98"></span>
+      <span class="chip back-badge" data-back="site-98" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-98" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-98" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1282,6 +1912,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-99" data-n="99"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-99" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-99"></span>
+      <span class="chip back-badge" data-back="site-99" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-99" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-99" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1302,6 +1944,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-100" data-n="100"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-100" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-100"></span>
+      <span class="chip back-badge" data-back="site-100" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-100" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-100" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1322,6 +1976,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-102" data-n="102"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-102" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-102"></span>
+      <span class="chip back-badge" data-back="site-102" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-102" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-102" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1342,6 +2008,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-103" data-n="103"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-103" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-103"></span>
+      <span class="chip back-badge" data-back="site-103" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-103" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-103" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1362,6 +2040,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-104" data-n="104"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-104" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-104"></span>
+      <span class="chip back-badge" data-back="site-104" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-104" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-104" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1382,6 +2072,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-105" data-n="105"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-105" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-105"></span>
+      <span class="chip back-badge" data-back="site-105" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-105" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-105" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="105"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/e1-wordmark.webp" alt="وردمارك «حدوتة» بيتفصل في الهيدر وبيترسم صح في الفوتر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>وردمارك الهيدر مقسوم على الموبايل.</figcaption></figure>
@@ -1402,6 +2104,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-107" data-n="107"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-107" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-107"></span>
+      <span class="chip back-badge" data-back="site-107" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-107" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-107" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1422,6 +2136,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-108" data-n="108"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-108" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-108"></span>
+      <span class="chip back-badge" data-back="site-108" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-108" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-108" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1442,6 +2168,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-109" data-n="109"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-109" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-109"></span>
+      <span class="chip back-badge" data-back="site-109" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-109" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-109" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="109"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/phone.webp" alt="خانة التليفون LTR بقيمة وهمية بتتبعت لو ما اتغيرتش" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>خانة الهاتف بقيمة وهمية جاهزة.</figcaption></figure>
@@ -1462,6 +2200,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-110" data-n="110"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-110" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-110"></span>
+      <span class="chip back-badge" data-back="site-110" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-110" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-110" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1482,6 +2232,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-112" data-n="112"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-112" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-112"></span>
+      <span class="chip back-badge" data-back="site-112" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-112" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-112" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1508,6 +2270,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-15" data-n="15"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-15" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-15"></span>
+      <span class="chip back-badge" data-back="dash-15" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-15" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-15" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="15"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="مفيش صفحة طلب مستقلة ولا طباعة فاتورة أو بوليصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الشريط الجماعي هو الطريق الوحيد لتغيير الحالة، ولا يوجد فتح لأي طلب.</figcaption></figure>
@@ -1528,6 +2302,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-16" data-n="16"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-16" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-16"></span>
+      <span class="chip back-badge" data-back="dash-16" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-16" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-16" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="16"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/storefront-404-product.webp" alt="منتج جديد منشور لا يظهر على الموقع: صفحته 404 وغير موجود في المتجر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>المنتج منشور ومخزونه ٢٠ في الداشبورد، والموقع يرجع 404.</figcaption></figure>
@@ -1548,6 +2334,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-17" data-n="17"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-17" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-17"></span>
+      <span class="chip back-badge" data-back="dash-17" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-17" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-17" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="17"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-finance.webp" alt="تكلفة البضاعة صفر، فيظهر ربح ٥٬٣٩١ جنيهًا وهامش ٨٩٪" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الهامش ٨٩٪ ناتج عن تكلفة صفرية، لا عن ربح فعلي.</figcaption></figure>
@@ -1568,6 +2366,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-18" data-n="18"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-18" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-18"></span>
+      <span class="chip back-badge" data-back="dash-18" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-18" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-18" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="18"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-coupon.webp" alt="كوبون بخصم ١٥٠٪ يُنشأ ويُقبل بدون أي تحقق" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الكوبون محفوظ وفعّال بخصم ١٥٠٪.</figcaption></figure>
@@ -1588,6 +2398,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-19" data-n="19"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-19" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-19"></span>
+      <span class="chip back-badge" data-back="dash-19" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-19" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-19" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="19"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-product-validation.webp" alt="رسائل خطأ النموذج تظهر في أعلى النافذة خارج الشاشة، فيبدو الزر معطلًا" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الخطأ أعلى النافذة والنافذة ممررة لأسفل: لا شيء يظهر للمستخدم.</figcaption></figure>
@@ -1608,6 +2430,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-20" data-n="20"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-20" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-20"></span>
+      <span class="chip back-badge" data-back="dash-20" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-20" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-20" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1628,6 +2462,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-21" data-n="21"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-21" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-21"></span>
+      <span class="chip back-badge" data-back="dash-21" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-21" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-21" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="21"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-reviews.webp" alt="متوسط التقييم ٥ بينما التقييم الوحيد مخفي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>تقييم واحد مخفي، والمتوسط يظهر ٥.</figcaption></figure>
@@ -1648,6 +2494,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-22" data-n="22"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-22" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-22"></span>
+      <span class="chip back-badge" data-back="dash-22" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-22" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-22" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="22"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-banners.webp" alt="مدة تبديل البنرات تظهر «٠ ث» والترتيب فيه فجوة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الرقم المعروض صفر، والمعنى الحقيقي خمس ثوانٍ.</figcaption></figure>
@@ -1668,6 +2526,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-23" data-n="23"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-23" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-23"></span>
+      <span class="chip back-badge" data-back="dash-23" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-23" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-23" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1688,6 +2558,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-24" data-n="24"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-24" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-24"></span>
+      <span class="chip back-badge" data-back="dash-24" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-24" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-24" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="24"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-overview.webp" alt="رقم المبيعات يختلف بين الشاشتين بلا توضيح" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الإيرادات هنا ٦٬٠٨٣، وفي الطلبات ٦٬٦٢٣ بدون تفسير الفرق.</figcaption></figure>
@@ -1708,6 +2590,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-25" data-n="25"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-25" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-25"></span>
+      <span class="chip back-badge" data-back="dash-25" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-25" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-25" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1728,6 +2622,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-26" data-n="26"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-26" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-26"></span>
+      <span class="chip back-badge" data-back="dash-26" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-26" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-26" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="26"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-staff.webp" alt="لا يوجد أي إجراء على صف الموظف: لا تعديل دور ولا تعطيل ولا إعادة إرسال دعوة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>صف الموظف بلا أزرار: لا تعديل ولا تعطيل.</figcaption></figure>
@@ -1748,6 +2654,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-27" data-n="27"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-27" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-27"></span>
+      <span class="chip back-badge" data-back="dash-27" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-27" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-27" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1768,6 +2686,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-28" data-n="28"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-28" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-28"></span>
+      <span class="chip back-badge" data-back="dash-28" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-28" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-28" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="28"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-shipping.webp" alt="مندوب واحد بس معرّف في النظام ومفيش طريقة تضيف مندوبين من الداشبورد" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الخانة المحددة في عمود «المندوب» مكتوب فيها «تم التسليم» والطلب حالته «في الشحن».</figcaption></figure>
@@ -1788,6 +2718,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-29" data-n="29"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-29" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-29"></span>
+      <span class="chip back-badge" data-back="dash-29" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-29" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-29" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="29"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-import-error.webp" alt="ملف CSV محفوظ من إكسل (UTF-8 BOM) يُرفض برسالة تقول إن الأعمدة ناقصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>نفس الملف بدون BOM اتقبل وعرض الصفين. المشكلة في ترميز الملف لا في أعمدته.</figcaption></figure>
@@ -1808,6 +2750,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-30" data-n="30"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-30" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-30"></span>
+      <span class="chip back-badge" data-back="dash-30" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-30" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-30" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="30"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-settings.webp" alt="إيميل الدعم وتليفون الدعم فاضيين، والموقع ليس فيه صفحة تواصل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>إيميل الدعم وتليفون الدعم فاضيين في الإعدادات.</figcaption></figure>
@@ -1828,6 +2782,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-31" data-n="31"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-31" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-31"></span>
+      <span class="chip back-badge" data-back="dash-31" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-31" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-31" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="31"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-mobile-orders.webp" alt="الجداول تُقص على الموبايل بلا أي إشارة إلى وجود تمرير جانبي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الأعمدة المهمة (الإجمالي والحالة) خارج الشاشة، والجدول بلا إشارة تمرير.</figcaption></figure>
@@ -1848,6 +2814,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-41" data-n="41"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-41" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-41"></span>
+      <span class="chip back-badge" data-back="dash-41" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-41" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-41" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="41"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="لوحة تفاصيل الطلب مع طباعة بوليصة الشحن" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -1868,6 +2846,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-42" data-n="42"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-42" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-42"></span>
+      <span class="chip back-badge" data-back="dash-42" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-42" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-42" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="42"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-finance.webp" alt="تحذير «الربح غير محسوب» لما التكلفة تكون صفر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -1888,6 +2878,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-43" data-n="43"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-43" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-43"></span>
+      <span class="chip back-badge" data-back="dash-43" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-43" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-43" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="43"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/storefront-404-product.webp" alt="زر «حدّث الموقع» بعد أي تعديل في المنتجات" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -1908,6 +2910,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-44" data-n="44"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-44" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-44"></span>
+      <span class="chip back-badge" data-back="dash-44" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-44" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-44" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1928,6 +2942,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-45" data-n="45"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-45" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-45"></span>
+      <span class="chip back-badge" data-back="dash-45" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-45" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-45" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="45"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-overview.webp" alt="مؤشرات من غير بيانات: نسبة التحويل «—» ومقارنات فاضية" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -1948,6 +2974,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-46" data-n="46"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-46" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-46"></span>
+      <span class="chip back-badge" data-back="dash-46" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-46" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-46" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="46"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-shipping.webp" alt="الشحن الافتراضي ٦٠ جنيه وسعر المناطق غير معروض" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
@@ -1968,6 +3006,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-59" data-n="59"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-59" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-59"></span>
+      <span class="chip back-badge" data-back="dash-59" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-59" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-59" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -1988,6 +3038,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-60" data-n="60"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-60" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-60"></span>
+      <span class="chip back-badge" data-back="dash-60" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-60" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-60" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2008,6 +3070,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-61" data-n="61"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-61" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-61"></span>
+      <span class="chip back-badge" data-back="dash-61" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-61" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-61" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2028,6 +3102,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-62" data-n="62"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-62" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-62"></span>
+      <span class="chip back-badge" data-back="dash-62" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-62" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-62" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2048,6 +3134,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-73" data-n="73"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-73" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-73"></span>
+      <span class="chip back-badge" data-back="dash-73" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-73" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-73" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2068,6 +3166,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-74" data-n="74"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-74" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-74"></span>
+      <span class="chip back-badge" data-back="dash-74" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-74" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-74" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2088,6 +3198,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-75" data-n="75"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-75" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-75"></span>
+      <span class="chip back-badge" data-back="dash-75" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-75" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-75" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2108,6 +3230,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-76" data-n="76"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-76" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-76"></span>
+      <span class="chip back-badge" data-back="dash-76" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-76" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-76" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2128,6 +3262,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-77" data-n="77"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-77" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-77"></span>
+      <span class="chip back-badge" data-back="dash-77" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-77" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-77" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2148,6 +3294,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-80" data-n="80"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-80" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-80"></span>
+      <span class="chip back-badge" data-back="dash-80" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-80" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-80" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="80"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-returns.webp" alt="كارت المرتجعات بيعرض نفس النسبة مرتين وعلامة النسبة في المكان الغلط" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>كارت المرتجعات: النسبة مكررة وعلامة ٪ قبل الرقم.</figcaption></figure>
@@ -2168,6 +3326,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-82" data-n="82"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-82" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-82"></span>
+      <span class="chip back-badge" data-back="dash-82" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-82" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-82" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2188,6 +3358,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-86" data-n="86"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-86" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-86"></span>
+      <span class="chip back-badge" data-back="dash-86" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-86" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-86" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="86"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/oa-order.webp" alt="«حذف الطلب» جنب «إلغاء» و«تسليم للشحن» بنفس الوزن البصري" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>إجراءات الطلب: الحذف بنفس وزن الإلغاء والتسليم.</figcaption></figure>
@@ -2208,6 +3390,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-87" data-n="87"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-87" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-87"></span>
+      <span class="chip back-badge" data-back="dash-87" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-87" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-87" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="87"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/oa-prod.webp" alt="شريط أدوات المنتجات على أقصى الشمال والعنوان على اليمين (عكس الطلبات)" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>شريط أدوات المنتجات على أقصى الشمال.</figcaption></figure>
@@ -2228,6 +3422,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-88" data-n="88"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-88" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-88"></span>
+      <span class="chip back-badge" data-back="dash-88" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-88" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-88" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2248,6 +3454,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-89" data-n="89"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-89" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-89"></span>
+      <span class="chip back-badge" data-back="dash-89" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-89" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-89" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2268,6 +3486,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-90" data-n="90"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-90" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-90"></span>
+      <span class="chip back-badge" data-back="dash-90" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-90" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-90" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2288,6 +3518,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-91" data-n="91"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-91" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-91"></span>
+      <span class="chip back-badge" data-back="dash-91" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-91" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-91" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="91"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-orders.webp" alt="جدول الطلبات أوسع من الشاشة وأول عمود خارجها بدون مؤشر سحب" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>جدول الطلبات على ٣٩٠: أعمدة خارج الشاشة.</figcaption></figure>
@@ -2308,6 +3550,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-92" data-n="92"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-92" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-92"></span>
+      <span class="chip back-badge" data-back="dash-92" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-92" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-92" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="92"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/avatar.webp" alt="أفاتار الموظف بحرف لاتيني S وحساب العميل بحرف عربي م" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>أفاتار الموظف بحرف لاتيني.</figcaption></figure>
@@ -2328,6 +3582,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-93" data-n="93"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-93" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-93"></span>
+      <span class="chip back-badge" data-back="dash-93" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-93" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-93" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2348,6 +3614,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-94" data-n="94"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-94" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-94"></span>
+      <span class="chip back-badge" data-back="dash-94" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-94" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-94" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="94"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/totals.webp" alt="أرقام الطلبات والتليفونات لاتينية وسط جدول عربي-هندي وبادئة الطلب مقصوصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>جدول الطلبات: أرقام لاتينية وسط جدول عربي.</figcaption></figure>
@@ -2368,6 +3646,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-95" data-n="95"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-95" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-95"></span>
+      <span class="chip back-badge" data-back="dash-95" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-95" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-95" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2388,6 +3678,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-96" data-n="96"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-96" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-96"></span>
+      <span class="chip back-badge" data-back="dash-96" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-96" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-96" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2408,6 +3710,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-97" data-n="97"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-97" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-97"></span>
+      <span class="chip back-badge" data-back="dash-97" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-97" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-97" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="97"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/c5-empty.webp" alt="إمبري ستيت مضلّل: «جرّب تغيير الفلتر أو البحث» في صفحة مفيهاش فلتر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>حالة فاضية بتدعو لتغيير فلتر غير موجود.</figcaption></figure>
@@ -2428,6 +3742,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-101" data-n="101"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-101" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-101"></span>
+      <span class="chip back-badge" data-back="dash-101" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-101" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-101" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="101"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/d1-text.webp" alt="أحجام خطوط صغيرة جدًا في الداشبورد على الموبايل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>خطوط صغيرة في الطلبات على الموبايل.</figcaption></figure>
@@ -2448,6 +3774,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-106" data-n="106"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-106" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-106"></span>
+      <span class="chip back-badge" data-back="dash-106" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-106" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-106" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2468,6 +3806,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-111" data-n="111"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-111" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-111"></span>
+      <span class="chip back-badge" data-back="dash-111" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-111" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-111" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2488,6 +3838,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-113" data-n="113"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-113" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-113"></span>
+      <span class="chip back-badge" data-back="dash-113" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-113" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-113" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2508,6 +3870,18 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-114" data-n="114"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-114" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-114"></span>
+      <span class="chip back-badge" data-back="dash-114" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-114" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-114" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
@@ -2528,11 +3902,28 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-115" data-n="115"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-115" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-115"></span>
+      <span class="chip back-badge" data-back="dash-115" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-115" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-115" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
 </article></div>
     <button class="more" type="button" data-area="dash">عرض المزيد</button>
+  </section>
+
+  <section id="resolved">
+    <div class="sec-head"><h2>اتحلت</h2><p>بنود حالتها «اتحلت» — اتشالت من القايمة الأساسية · <span data-shown="resolved">بيظهر ٠</span></p></div>
+    <div id="resolved-list"></div>
   </section>
 
   <section id="works">
@@ -2638,15 +4029,44 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   render();spy();
 })();
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
+<script>
+window.HDQA_ROOM=(function(){
+  var R={code:null,mq:null,onRemote:null,onStatus:null,status:'local'};
+  R.token=function(){ var a=new Uint8Array(18); (window.crypto||window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a,function(x){return ('0'+x.toString(36)).slice(-2);}).join('').slice(0,32); };
+  R.fromHash=function(){ var m=(location.hash||'').match(/[#&]r=([A-Za-z0-9_-]{16,64})/); return m?m[1].toUpperCase():null; };
+  R.connect=function(code){
+    if(!window.mqtt||R.mq) return false;
+    R.code=code;
+    R.mq=window.mqtt.connect('wss://broker.emqx.io:8084/mqtt',{connectTimeout:8000,reconnectPeriod:3000,clientId:'hdqa_'+Math.random().toString(36).slice(2,10)});
+    R.mq.on('connect',function(){ R.status='on'; R.mq.subscribe('hdqa/'+code,{qos:0}); R.mq.publish('hdqa/'+code,JSON.stringify({hello:1}),{retain:false}); if(R.onStatus) R.onStatus('on',code); });
+    R.mq.on('message',function(t,p){ try{ var d=JSON.parse(String(p)); if(d&&d.hello) return; if(R.onRemote) R.onRemote(d); }catch(e){} });
+    R.mq.on('error',function(){ R.status='off'; if(R.onStatus) R.onStatus('off',code); });
+    R.mq.on('close',function(){ if(R.status==='on'){ R.status='off'; if(R.onStatus) R.onStatus('off',code); } });
+    return true;
+  };
+  R.disconnect=function(){ try{ if(R.mq) R.mq.end(true); }catch(e){} R.mq=null; R.code=null; R.status='local'; };
+  R.publish=function(map,by){
+    if(!R.mq||!R.code) return;
+    var items=[];
+    Object.keys(map).forEach(function(id){ var v=map[id]; if(!v) return; items.push({i:id,n:(v.note||''),s:(v.status||''),r:(v.retest||''),by:(v.by||by||''),ts:(v.ts||Date.now())}); });
+    try{ R.mq.publish('hdqa/'+R.code, JSON.stringify({v:2,items:items,by:by||'زائر',ts:Date.now()}), {retain:true,qos:0}); }catch(e){}
+  };
+  return R;
+})();
+</script>
 <script>
 (function(){
   var KEY='hadoutaQA.sel.v1';
+  var WHO=(function(){ try{ var w=localStorage.getItem('hadoutaQA.who'); if(!w){ w='زائر-'+Math.random().toString(36).slice(2,6); localStorage.setItem('hadoutaQA.who',w);} return w; }catch(e){ return 'زائر'; } })();
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
   function ar(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
   var st=load();
+  Object.keys(st).forEach(function(k){ if(typeof st[k]==='string') st[k]={note:st[k]}; if(!st[k].status) st[k].status='جديد'; });
+  function fmt(ts){ if(!ts) return ''; var d=new Date(ts), h=d.getHours(), m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
   function count(){ return Object.keys(st).filter(function(k){return st[k];}).length; }
+  function statusOf(id){ return (st[id]&&st[id].status)||'جديد'; }
   function paint(){
     var n=count(), c=document.getElementById('pickCount'), p=document.getElementById('pickPill');
     if(c) c.textContent=ar(n); if(p) p.classList.toggle('zero', n===0);
@@ -2658,30 +4078,109 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
       var v=(st[t.dataset.id]&&st[t.dataset.id].note)||'';
       if(document.activeElement!==t && t.value!==v) t.value=v;
     });
+    document.querySelectorAll('.pick-status').forEach(function(sel){
+      var id=sel.dataset.id, s=statusOf(id);
+      if(sel.value!==s) sel.value=s;
+    });
+    document.querySelectorAll('.pick-meta').forEach(function(m){
+      var id=m.dataset.meta, v=st[id];
+      m.textContent = (v&&v.by) ? (v.by+' · '+fmt(v.ts)) : '';
+    });
+    document.querySelectorAll('.pick-retest').forEach(function(t){
+      var id=t.dataset.id, on=statusOf(id)==='إعادة اختبار';
+      t.hidden=!on;
+      var v=(st[id]&&st[id].retest)||'';
+      if(document.activeElement!==t && t.value!==v) t.value=v;
+    });
+    document.querySelectorAll('[data-back]').forEach(function(b){ b.hidden = statusOf(b.dataset.back)!=='لسه فيها مشكلة'; });
+    // move resolved cards into the resolved list
+    var rl=document.getElementById('resolved-list');
+    if(rl){
+      document.querySelectorAll('.card').forEach(function(card){
+        var id=(card.querySelector('.pick-cb')||{}).dataset ? card.querySelector('.pick-cb').dataset.id : null;
+        if(!id) return;
+        var done = statusOf(id)==='اتحلت';
+        if(done && card.parentElement!==rl) rl.appendChild(card);
+        if(!done && card.parentElement===rl){
+          var target=document.querySelector(id.indexOf('site-')===0?'#site-list':'#dash-list');
+          if(target) target.appendChild(card);
+        }
+      });
+      var lab=document.querySelector('[data-shown="resolved"]');
+      if(lab) lab.textContent='بيظهر '+ar(rl.querySelectorAll('.card').length);
+      var sec=document.getElementById('resolved');
+      if(sec) sec.hidden = rl.querySelectorAll('.card').length===0;
+    }
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var k=el.dataset.count, n2=0;
+      if(k==='all') n2=document.querySelectorAll('.card').length;
+      else if(k==='high'||k==='mid'||k==='low') n2=document.querySelectorAll('.card[data-sev="'+{high:'عالي',mid:'متوسط',low:'منخفض'}[k]+'"]').length;
+      else if(k==='site'||k==='dash') n2=document.querySelectorAll('.card[data-area="'+k+'"]').length;
+      else n2=document.querySelectorAll('.card[data-kind="'+k+'"]').length;
+      el.textContent=ar(n2);
+    });
+    document.querySelectorAll('[data-status-count]').forEach(function(el){
+      var v=el.dataset.statusCount, n3=0;
+      document.querySelectorAll('.pick-status').forEach(function(sel){ if(sel.value===v) n3++; });
+      el.textContent=ar(n3);
+    });
   }
   var timers={};
+  function touch(id){ if(!st[id]) st[id]={note:'',status:'جديد'}; st[id].by=WHO; st[id].ts=Date.now(); }
   document.querySelectorAll('.pick-cb').forEach(function(cb){
     cb.addEventListener('change',function(){
       var id=cb.dataset.id;
-      if(cb.checked){ st[id]=st[id]||{note:''}; } else { delete st[id]; }
-      save(st); paint();
+      if(cb.checked){ touch(id); } else { delete st[id]; }
+      save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO);
+    });
+  });
+  document.querySelectorAll('.pick-status').forEach(function(sel){
+    sel.addEventListener('change',function(){
+      var id=sel.dataset.id;
+      if(!st[id]) st[id]={note:'',status:'جديد'};
+      st[id].status=sel.value; st[id].by=WHO; st[id].ts=Date.now();
+      save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO);
     });
   });
   document.querySelectorAll('.pick-note').forEach(function(t){
     t.addEventListener('input',function(){
-      var id=t.dataset.id;
-      clearTimeout(timers[id]);
-      timers[id]=setTimeout(function(){
-        if(!st[id]) st[id]={note:''};
-        st[id].note=t.value; save(st);
-        var cb=document.querySelector('.pick-cb[data-id="'+id+'"]');
-        if(cb && !cb.checked){ cb.checked=true; }
-        paint();
-      },350);
+      var id=t.dataset.id; clearTimeout(timers[id]);
+      timers[id]=setTimeout(function(){ if(!st[id]) st[id]={note:'',status:'جديد'}; st[id].note=t.value; touch(id); save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO); },350);
     });
   });
-  window.addEventListener('storage',function(e){ if(e.key===KEY){ st=load(); paint(); } });
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ st=load(); paint(); } });
+  document.querySelectorAll('.pick-retest').forEach(function(t){
+    t.addEventListener('input',function(){
+      var id=t.dataset.id; clearTimeout(timers['r'+id]);
+      timers['r'+id]=setTimeout(function(){ if(!st[id]) st[id]={note:'',status:'إعادة اختبار'}; st[id].retest=t.value; touch(id); save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO); },350);
+    });
+  });
+  // room
+  var rb=document.getElementById('roomBtn'), rs=document.getElementById('roomState');
+  function setRoom(on,code){
+    if(rs){ rs.textContent = on ? ('متصل بغرفة '+code) : 'شغال على جهازك'; rs.parentElement.classList.toggle('on',!!on); }
+    if(rb) rb.textContent = on ? 'خروج من الغرفة' : 'غرفة مشتركة';
+  }
+  function applyRemote(d){
+    if(!d||!d.items) return;
+    var m={};
+    d.items.forEach(function(x){ if(x&&x.i) m[x.i]={note:x.n||'',status:x.s||'جديد',retest:x.r||'',by:x.by||'',ts:x.ts||Date.now()}; });
+    st=m; save(st); paint();
+    if(rs && window.HDQA_ROOM && window.HDQA_ROOM.code){ rs.textContent='متصل بغرفة '+window.HDQA_ROOM.code+' · آخر تحديث من '+(d.by||'حد')+' الساعة '+fmt(d.ts); }
+  }
+  if(window.HDQA_ROOM){
+    window.HDQA_ROOM.onRemote=applyRemote;
+    window.HDQA_ROOM.onStatus=function(s,code){ setRoom(s==='on',code); };
+    var code=window.HDQA_ROOM.fromHash();
+    if(code){ var iv=setInterval(function(){ if(window.mqtt){ clearInterval(iv); window.HDQA_ROOM.connect(code); } },200); setTimeout(function(){clearInterval(iv);},8000); }
+  }
+  if(rb) rb.addEventListener('click', function(){
+    var R=window.HDQA_ROOM;
+    if(!R) return;
+    if(R.code){ R.disconnect(); history.replaceState(null,'',location.pathname); setRoom(false); return; }
+    var c=R.fromHash()||R.token();
+    history.replaceState(null,'',location.pathname+'#r='+c);
+    R.connect(c); R.publish(st,WHO);
+  });
   paint();
 })();
 </script>
