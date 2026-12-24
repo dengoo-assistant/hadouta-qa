@@ -6,7 +6,7 @@
 <title>حدوتة — تيست الموقع والداشبورد</title>
 <meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١١٥ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="١١٥ ملاحظة: ٢٠ عالي، ٥٥ متوسط، ٤٠ منخفض.">
+<meta property="og:description" content="١١٥ ملاحظة: ١٩ عالي، ٥٦ متوسط، ٤٠ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,10 +182,12 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
       </a>
       <div class="top-meta">
         <span class="pill">٢٣ ديسمبر ٢٠٢٦</span>
+        <button class="pick-pill zero" id="roomBtn" type="button" style="border:0;cursor:pointer">غرفة مشتركة</button>
         <a class="pick-pill zero" id="pickPill" href="for-agent.html">للتسليم <b id="pickCount">٠</b></a>
         <span class="pill ghost">نسخة محدّثة</span>
       </div>
     </div>
+    <div class="fa-room" id="roomBar" style="margin:.2rem 0 .4rem"><span id="roomState">شغال على جهازك</span></div>
     <nav class="jump" aria-label="أقسام التقرير">
       <a href="#summary">الحصيلة</a>
       <a href="#site">الموقع</a>
@@ -203,8 +205,8 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
       <div class="stat"><b>١١٥</b><span>إجمالي الملاحظات</span></div>
-      <div class="stat"><b>٢٠</b><span>عالي الخطورة</span></div>
-      <div class="stat"><b>٥٥</b><span>متوسط</span></div>
+      <div class="stat"><b>١٩</b><span>عالي الخطورة</span></div>
+      <div class="stat"><b>٥٦</b><span>متوسط</span></div>
       <div class="stat"><b>٤٠</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
@@ -2254,19 +2256,19 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   <section id="dash">
     <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٢ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
     <div id="dash-list">
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n15">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n15">
   <div class="card-top">
     <span class="num">١٥</span>
-    <span class="chip sev-high">عالي</span>
+    <span class="chip sev-mid">متوسط</span>
     <span class="chip kind">بج</span>
     <span class="chip area">الداشبورد</span>
   </div>
-  <h3>مفيش صفحة طلب مستقلة ولا طباعة فاتورة أو بوليصة</h3>
+  <h3>بانل الطلب كامل، لكن مفيش رابط/صفحة مستقلة ولا طباعة فاتورة أو بوليصة</h3>
   <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
   <dl>
-    <div><dt>ما فعلته</dt><dd>دورت على طريقة تفتح طلب معيّن: ضغطت على رقم الطلب في الجدول، ودورت على زر «عرض/تفاصيل» في الصف، ودورت على رابط لصفحة طلب، ودورت على أي زرار طباعة أو ضريبة.</dd></div>
-    <div><dt>المتوقع</dt><dd>صفحة طلب مستقلة برابط تتبعت أو تتحفظ، وفيها طباعة فاتورة للعميل وبوليصة شحن للكورير، ونسبة ضريبة واضحة.</dd></div>
-    <div class="actual"><dt>ما حدث فعلاً</dt><dd>رقم الطلب في الجدول نص عادي مش رابط، ومفيش زر تفاصيل في الصف، ومفيش URL لطلب معيّن. التفاصيل بتظهر في بانل جانبي، لكن مفيش طباعة فاتورة ولا بوليصة شحن من أي مكان في اللوحة، ومفيش نسبة ضريبة في أي إعداد أو فاتورة — والعميل في مصر بيتوقع فاتورة فيها ضريبة.</dd></div>
+    <div><dt>ما فعلته</dt><dd>فتحت شاشة الطلبات وضغطت على رقم الطلب، وراجعت كل اللي بيفتح جواه، وبعدها دورت على أي زرار طباعة أو رابط للطلب.</dd></div>
+    <div><dt>المتوقع</dt><dd>رابط لصفحة طلب تتبعت أو تتحفظ، وزرار طباعة فاتورة للعميل وبوليصة للكورير.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الضغط على رقم الطلب بيفتح بانل فيه كل حاجة تقريبًا: الحالة + تايم لاين ٤ خطوات، بيانات العميل والتليفون والعنوان والمحافظة، المنتجات بالاختيار والكمية والسعر، شركة الشحن والمندوب، والحساب (منتجات + شحن + إجمالي)، وملاحظات داخلية، وأزرار بدء التجهيز/إلغاء/حذف. الناقص بس: مفيش URL أو صفحة مستقلة للطلب (مش ممكن تبعته أو تحتفظ بيه)، ومفيش طباعة فاتورة ولا بوليصة شحن، ومفيش نسبة ضريبة في الحساب.</dd></div>
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-15" data-n="15"> <span>أضِف للتسليم</span></label>
@@ -2284,7 +2286,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     <textarea class="pick-retest" rows="2" data-id="dash-15" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-15" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
-  <figure class="shot"><button class="shot-btn" type="button" data-full="15"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="مفيش صفحة طلب مستقلة ولا طباعة فاتورة أو بوليصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الشريط الجماعي هو الطريق الوحيد لتغيير الحالة، ولا يوجد فتح لأي طلب.</figcaption></figure>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="15"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="بانل الطلب كامل، لكن مفيش رابط/صفحة مستقلة ولا طباعة فاتورة أو بوليصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الشريط الجماعي هو الطريق الوحيد لتغيير الحالة، ولا يوجد فتح لأي طلب.</figcaption></figure>
 </article>
 <article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n16">
   <div class="card-top">
