@@ -280,7 +280,6 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
       </div>
       <div class="who-actions">
         <button class="fa-btn primary" id="whoSave" type="button">احفظ الاسم</button>
-        <button class="fa-btn" id="whoSkip" type="button">بعدين</button>
       </div>
     </div>
   </div>
@@ -698,17 +697,17 @@ window.HDQA_ROOM=(function(){
   function setName(n){ n=(n||'').trim(); if(!n) return; try{ localStorage.setItem(WHO_KEY, n); }catch(e){} myName=n; paintWho(); }
   function whoColor(n){ n=String(n||''); var h=0; for(var i=0;i<n.length;i++){ h=(h*31+n.charCodeAt(i))>>>0; } return 'hsl('+(h%360)+' 60% 40%)'; }
   var peers={};
-  var myName = getName() || ('زائر-' + Math.random().toString(36).slice(2,6));
+  var myName = getName() || '';
   var roomState = document.getElementById('roomState'), roomBtn = document.getElementById('roomBtn'),
       chip = document.getElementById('connChip'), roomCopy = document.getElementById('roomCopy');
   var R = window.HDQA_ROOM;
   function paintWho(){
-    var now=Date.now(), list=[{name:myName,me:true}];
+    var now=Date.now(), list=[]; if(myName) list.push({name:myName,me:true});
     Object.keys(peers).forEach(function(k){ if(now-peers[k]<75000 && k!==myName) list.push({name:k}); });
     var el=document.getElementById('whoList');
     if(el){ el.innerHTML=list.map(function(p){ return '<span class="who-chip" style="--wc:'+whoColor(p.name)+'">'+p.name+(p.me?' · إنت':'')+'</span>'; }).join(''); }
     var b=document.getElementById('whoBtn');
-    if(b){ b.textContent=myName; b.style.setProperty('--wc', whoColor(myName)); }
+    if(b){ b.textContent=myName || 'اسمك؟'; b.style.setProperty('--wc', whoColor(myName||'?')); }
   }
   function askName(){
     var m=document.getElementById('whoModal'); if(!m) return;
@@ -730,6 +729,7 @@ window.HDQA_ROOM=(function(){
   }
   function publishState(){
     if(!R || !R.code || !R.mq) return;
+    if(!myName){ askName(); return; }
     if(R.publish(st, myName) && roomState) roomState.textContent = 'غرفة ' + R.code + ' · آخر تحديث منك الساعة ' + (function(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; })();
   }
   function applyRemote(p){
@@ -754,6 +754,7 @@ window.HDQA_ROOM=(function(){
     menu.style.top=top+'px'; menu.style.left=Math.max(8, Math.min(r.left, window.innerWidth-mw-8))+'px';
   }
   function setStatus(id, v){
+    if(!myName){ askName(); return; }
     if(!st[id]) st[id]={};
     st[id].status=v; st[id].by=myName; st[id].ts=Date.now();
     try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
@@ -787,6 +788,7 @@ window.HDQA_ROOM=(function(){
     var t=e.target;
     if(!t || !t.classList || !t.classList.contains('fa-note-edit')) return;
     var id=t.dataset.id;
+    if(!myName){ askName(); return; }
     clearTimeout(noteTimers[id]);
     noteTimers[id]=setTimeout(function(){
       if(!st[id]) st[id]={status:'جديد'};
@@ -800,8 +802,8 @@ window.HDQA_ROOM=(function(){
     R.onStatus = function(s, code){
       chipPaint(s==='on', code || (R && R.code));
       if(s==='on'){
-        R.say(myName); paintWho();
-        if(!window.__hdqaIv){ window.__hdqaIv=setInterval(function(){ if(R && R.code){ R.say(myName); paintWho(); } }, 25000); }
+        if(myName) R.say(myName); paintWho();
+        if(!window.__hdqaIv){ window.__hdqaIv=setInterval(function(){ if(R && R.code && myName){ R.say(myName); paintWho(); } }, 25000); }
         if(!getName()) askName();
         setTimeout(function(){
           if(R.gotRemote) return;
@@ -836,13 +838,17 @@ window.HDQA_ROOM=(function(){
   if(whoBtn) whoBtn.addEventListener('click', askName);
   if(whoSave) whoSave.addEventListener('click', function(){
     var v=(document.getElementById('whoInput')||{}).value||'';
-    if(!v.trim()) return;
+    if(!v.trim()){ flash('اكتب اسمك الأول — مفيش دخول للغرفة من غير اسم'); return; }
     setName(v.trim());
     document.getElementById('whoModal').hidden=true;
     if(R && R.code){ R.say(myName); publishState(); }
     flash('اسمك بقى: '+myName);
   });
-  if(whoSkip) whoSkip.addEventListener('click', function(){ document.getElementById('whoModal').hidden=true; });
+  (function(){
+    var m=document.getElementById('whoModal');
+    if(m) m.addEventListener('click', function(e){ if(e.target===m) flash('اكتب اسمك الأول عشان تدخل الغرفة'); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ var mm=document.getElementById('whoModal'); if(mm && !mm.hidden) askName(); } });
+  })();
   paintWho();
   if(roomCopy) roomCopy.addEventListener('click', function(){
     var code = (R && R.code) || (R && R.fromHash()); if(!code) return;
