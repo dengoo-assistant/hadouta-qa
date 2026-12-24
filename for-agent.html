@@ -197,6 +197,20 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .fa-conn::before{content:"CF";font-size:.7rem}
 .fa-conn.on{background:#EAF7EE;border-color:#BFD8C6;color:#2C6B3F}
 .fa-conn.off{background:#FDEEF1;border-color:#F0C6D4;color:#9B1C34}
+.who-list{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.who-chip{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.14rem .55rem;font-size:.75rem;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.who-chip::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--wc,#9E8C96)}
+.who-chip.sm{font-size:.72rem;padding:.1rem .5rem;margin-inline-start:.4rem}
+.who-me{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .65rem;font-family:inherit;font-size:.78rem;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.who-me::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--wc,#9E8C96)}
+.who-modal{position:fixed;inset:0;background:rgba(42,13,26,.42);z-index:120;display:flex;align-items:center;justify-content:center;padding:1rem}
+.who-modal[hidden]{display:none}
+.who-card{background:var(--card);border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(42,13,26,.25);padding:1.1rem 1.2rem;width:min(420px,100%);text-align:start}
+.who-card h3{margin:.1rem 0 .3rem;font-size:1.05rem;color:var(--burgundy)}
+.who-card p{margin:0 0 .8rem;font-size:.84rem;color:var(--muted);font-weight:700;line-height:1.7}
+.who-card input{width:100%;font-family:inherit;font-size:1rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.who-card input:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:#E7B9CB}
+.who-actions{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
 .fa-alert{border-radius:12px;padding:.6rem .8rem;margin:0 0 .9rem;font-size:.84rem;font-weight:800;line-height:1.7}
 .fa-alert.err{background:#FDEEF1;border:1px solid #F0C6D4;color:#9B1C34}
 .fa-alert.warn{background:#FFF7E6;border:1px solid #F3D9A4;color:#8A5A00}
@@ -245,8 +259,21 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
   <div class="fa-room" id="roomBar">
     <span class="fa-conn off" id="connChip">غير متصل — بتعمل على جهازك</span>
     <span id="roomState">شغال على جهازك</span>
+    <div class="who-list" id="whoList"></div>
+    <button class="who-me" id="whoBtn" type="button" title="غيّر اسمك في الغرفة">اسمك</button>
     <button class="fa-btn" id="roomBtn" type="button">غرفة مشتركة</button>
     <button class="fa-btn" id="roomCopy" type="button" hidden>انسخ كود الغرفة</button>
+  </div>
+  <div class="who-modal" id="whoModal" hidden>
+    <div class="who-card" role="dialog" aria-modal="true">
+      <h3>اسمك في الغرفة</h3>
+      <p>الاسم ده هيظهر لأي حد في الغرفة جنب أي تغيير تعمله.</p>
+      <input id="whoInput" maxlength="24" placeholder="اكتب اسمك">
+      <div class="who-actions">
+        <button class="fa-btn primary" id="whoSave" type="button">احفظ الاسم</button>
+        <button class="fa-btn" id="whoSkip" type="button">بعدين</button>
+      </div>
+    </div>
   </div>
   <div class="fa-alert" id="linkAlert" hidden></div>
   </div>
@@ -340,6 +367,7 @@ window.HDQA_ROOM=(function(){
     });
     return true;
   };
+  R.say=function(who){ if(!R.mq||!R.topic) return; try{ R.mq.publish(R.topic, JSON.stringify({v:2,presence:1,who:who,ts:Date.now()}), {qos:0}); }catch(e){} };
   R.disconnect=function(){ try{ if(R.mq) R.mq.end(true); }catch(e){} R.mq=null; R.code=null; R.topic=null; R.status='local'; };
   R.publish=function(map,by){
     if(!R.mq||!R.topic) return false;
@@ -466,7 +494,7 @@ window.HDQA_ROOM=(function(){
     return '<div class="fa-ctl"><div class="st" data-id="'+it.id+'">'
       + '<button type="button" class="st-btn st-'+stSlug(v)+'" aria-haspopup="listbox" aria-expanded="false"><span class="st-dot"></span><span class="st-txt">'+v+'</span><span class="st-caret"></span></button>'
       + '<div class="st-menu" role="listbox" hidden>'+opts+'</div></div>'
-      + '<span class="pick-meta">'+((st[it.id]&&st[it.id].by)?('آخر تعديل: '+st[it.id].by):'')+'</span></div>';
+      + ((st[it.id]&&st[it.id].by) ? '<span class="who-chip sm" style="--wc:'+whoColor(st[it.id].by)+'">'+st[it.id].by+'</span>' : '')+'</div>';
   }
   function esc(t){ return String(t||'').replace(/</g,'&lt;'); }
   function render(){
@@ -656,10 +684,28 @@ window.HDQA_ROOM=(function(){
   });
 
   // ---- realtime room (HiveMQ 8884 -> EMQX 8084 -> Shiftr 443) ----
-  var myName = 'زائر-' + Math.random().toString(36).slice(2,6);
+  var WHO_KEY='hadoutaQA.who';
+  function getName(){ try{ return (localStorage.getItem(WHO_KEY)||'').trim(); }catch(e){ return ''; } }
+  function setName(n){ n=(n||'').trim(); if(!n) return; try{ localStorage.setItem(WHO_KEY, n); }catch(e){} myName=n; paintWho(); }
+  function whoColor(n){ n=String(n||''); var h=0; for(var i=0;i<n.length;i++){ h=(h*31+n.charCodeAt(i))>>>0; } return 'hsl('+(h%360)+' 60% 40%)'; }
+  var peers={};
+  var myName = getName() || ('زائر-' + Math.random().toString(36).slice(2,6));
   var roomState = document.getElementById('roomState'), roomBtn = document.getElementById('roomBtn'),
       chip = document.getElementById('connChip'), roomCopy = document.getElementById('roomCopy');
   var R = window.HDQA_ROOM;
+  function paintWho(){
+    var now=Date.now(), list=[{name:myName,me:true}];
+    Object.keys(peers).forEach(function(k){ if(now-peers[k]<75000 && k!==myName) list.push({name:k}); });
+    var el=document.getElementById('whoList');
+    if(el){ el.innerHTML=list.map(function(p){ return '<span class="who-chip" style="--wc:'+whoColor(p.name)+'">'+p.name+(p.me?' · إنت':'')+'</span>'; }).join(''); }
+    var b=document.getElementById('whoBtn');
+    if(b){ b.textContent=myName; b.style.setProperty('--wc', whoColor(myName)); }
+  }
+  function askName(){
+    var m=document.getElementById('whoModal'); if(!m) return;
+    var inp=document.getElementById('whoInput'); if(inp) inp.value = getName() || myName;
+    m.hidden=false; setTimeout(function(){ if(inp){ inp.focus(); inp.select(); } }, 50);
+  }
   function chipPaint(on, code){
     if(chip){
       chip.className = 'fa-conn ' + (on ? 'on' : 'off');
@@ -678,6 +724,7 @@ window.HDQA_ROOM=(function(){
     if(R.publish(st, myName) && roomState) roomState.textContent = 'غرفة ' + R.code + ' · آخر تحديث منك الساعة ' + (function(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; })();
   }
   function applyRemote(p){
+    if(p && p.presence){ if(p.who){ peers[p.who]=Date.now(); paintWho(); } return; }
     if(!p || !p.items) return;
     var m = {};
     p.items.forEach(function(x){ if(x && x.i) m[x.i] = {note:x.n||'', status:x.s||'جديد', retest:x.r||'', by:x.by||'', ts:x.ts||Date.now()}; });
@@ -705,7 +752,8 @@ window.HDQA_ROOM=(function(){
     if(w){
       var b=w.querySelector('.st-btn'); if(b){ b.className='st-btn st-'+stSlug(v); b.querySelector('.st-txt').textContent=v; }
       w.querySelectorAll('.st-opt').forEach(function(o){ o.setAttribute('aria-selected', String(o.dataset.v===v)); });
-      var meta=w.parentNode.querySelector('.pick-meta'); if(meta) meta.textContent='آخر تعديل: '+myName;
+      var meta=w.parentNode.querySelector('.who-chip'); if(meta){ meta.textContent=myName; meta.style.setProperty('--wc', whoColor(myName)); }
+      else { var box=w.parentNode; var sp=document.createElement('span'); sp.className='who-chip sm'; sp.style.setProperty('--wc', whoColor(myName)); sp.textContent=myName; box.appendChild(sp); }
     }
     publishState();
   }
@@ -743,6 +791,9 @@ window.HDQA_ROOM=(function(){
     R.onStatus = function(s, code){
       chipPaint(s==='on', code || (R && R.code));
       if(s==='on'){
+        R.say(myName); paintWho();
+        if(!window.__hdqaIv){ window.__hdqaIv=setInterval(function(){ if(R && R.code){ R.say(myName); paintWho(); } }, 25000); }
+        if(!getName()) askName();
         setTimeout(function(){
           if(R.gotRemote) return;
           if(Object.keys(st).length){ publishState(); }
@@ -766,6 +817,18 @@ window.HDQA_ROOM=(function(){
     flash('الغرفة جاهزة — ابعت اللينك');
   });
   setInterval(function(){ if(R && R.code && R.mq && Object.keys(st).length){ R.publish(st, myName); } }, 45000);
+  var whoBtn=document.getElementById('whoBtn'), whoSave=document.getElementById('whoSave'), whoSkip=document.getElementById('whoSkip');
+  if(whoBtn) whoBtn.addEventListener('click', askName);
+  if(whoSave) whoSave.addEventListener('click', function(){
+    var v=(document.getElementById('whoInput')||{}).value||'';
+    if(!v.trim()) return;
+    setName(v.trim());
+    document.getElementById('whoModal').hidden=true;
+    if(R && R.code){ R.say(myName); publishState(); }
+    flash('اسمك بقى: '+myName);
+  });
+  if(whoSkip) whoSkip.addEventListener('click', function(){ document.getElementById('whoModal').hidden=true; });
+  paintWho();
   if(roomCopy) roomCopy.addEventListener('click', function(){
     var code = (R && R.code) || (R && R.fromHash()); if(!code) return;
     copyText(location.origin + location.pathname + '#r=' + code, 'كود الغرفة اتنسخ ✓');
