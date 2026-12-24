@@ -156,8 +156,14 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .fa-btn.danger{color:#B3261E;border-color:#F1CFCB}
 .fa-btn:active{transform:translateY(1px)}
 .fa-share{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:var(--rose-soft);border:1px solid #F0C6D4;border-radius:14px;padding:.6rem .8rem;margin:0 0 1rem;font-size:.84rem;font-weight:700;color:var(--burgundy)}
-.fa-room{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.55rem .8rem;margin:0 0 .8rem;font-size:.84rem;font-weight:700;color:var(--muted)}
 .fa-room.on{border-color:#BFD8C6;background:#F3FAF4;color:#2C6B3F}
+.fa-conn{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.22rem .6rem;font-size:.78rem;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.fa-conn::before{content:"CF";font-size:.7rem}
+.fa-conn.on{background:#EAF7EE;border-color:#BFD8C6;color:#2C6B3F}
+.fa-conn.off{background:#FDEEF1;border-color:#F0C6D4;color:#9B1C34}
+.fa-alert{border-radius:12px;padding:.6rem .8rem;margin:0 0 .9rem;font-size:.84rem;font-weight:800;line-height:1.7}
+.fa-alert.err{background:#FDEEF1;border:1px solid #F0C6D4;color:#9B1C34}
+.fa-alert.warn{background:#FFF7E6;border:1px solid #F3D9A4;color:#8A5A00}
 .fa-import{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.9rem;margin:0 0 1rem}
 .fa-import p{margin:0 0 .5rem;font-size:.85rem;color:var(--muted)}
 .fa-import textarea{width:100%;font-family:inherit;font-size:.82rem;border:1px solid var(--line);border-radius:10px;padding:.5rem;min-height:90px;direction:ltr;text-align:left}
@@ -4034,25 +4040,72 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
 <script>
 window.HDQA_ROOM=(function(){
-  var R={code:null,mq:null,onRemote:null,onStatus:null,status:'local'};
-  R.token=function(){ var a=new Uint8Array(18); (window.crypto||window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a,function(x){return ('0'+x.toString(36)).slice(-2);}).join('').slice(0,32); };
-  R.fromHash=function(){ var m=(location.hash||'').match(/[#&]r=([A-Za-z0-9_-]{16,64})/); return m?m[1].toUpperCase():null; };
+  var R={code:null,mq:null,status:'local',onRemote:null,onStatus:null,broker:null,lastErr:'',gotRemote:false,topic:null};
+  var BROKERS=[
+    {url:'wss://broker.hivemq.com:8884/mqtt',name:'HiveMQ 8884'},
+    {url:'wss://broker.emqx.io:8084/mqtt',name:'EMQX 8084'},
+    {url:'wss://public:public@public.cloud.shiftr.io',name:'Shiftr 443'}
+  ];
+  var ALPHA='23456789abcdefghjkmnpqrstuvwxyz';
+  function rand(n){ var a=new Uint8Array(n); (window.crypto||window.msCrypto).getRandomValues(a); return a; }
+  R.token=function(){ var a=rand(6), s=''; for(var i=0;i<6;i++) s+=ALPHA.charAt(a[i]%ALPHA.length); return s; };
+  R.fromHash=function(){ var m=(location.hash||'').match(/[#&]r=([A-Za-z0-9_-]{4,64})/); return m?m[1]:null; };
+  R.isLegacy=function(c){ return !!c && c.length>8; };
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join(''); }
+  function topicFor(code){
+    if(R.isLegacy(code)) return Promise.resolve('hdqa/'+code);
+    if(window.crypto && crypto.subtle && crypto.subtle.digest){
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode('hadouta-qa-room:'+code)).then(function(b){ return 'hdqa2/'+hex(b).slice(0,24); });
+    }
+    return Promise.resolve('hdqa2/'+code);
+  }
+  function tryBroker(i){
+    return new Promise(function(resolve){
+      if(!window.mqtt){ R.lastErr='مكتبة المزامنة مش محمّلة'; resolve(null); return; }
+      if(i>=BROKERS.length){ resolve(null); return; }
+      var b=BROKERS[i], done=false, client=null;
+      var tm=setTimeout(function(){ finish(false,'مهلة الاتصال'); },9000);
+      function finish(ok, why){
+        if(done) return; done=true; clearTimeout(tm);
+        if(ok){ resolve({client:client,broker:b}); return; }
+        R.lastErr=b.name+' — '+why;
+        try{ if(client) client.end(true); }catch(e){}
+        tryBroker(i+1).then(resolve);
+      }
+      try{ client=window.mqtt.connect(b.url,{connectTimeout:8000,reconnectPeriod:0,clientId:'hdqa_'+Math.random().toString(36).slice(2,10)}); }
+      catch(e){ finish(false,'خطأ في إنشاء الاتصال'); return; }
+      client.on('connect', function(){ finish(true); });
+      client.on('error', function(e){ finish(false, String((e&&e.message)||e||'خطأ').slice(0,60)); });
+    });
+  }
   R.connect=function(code){
-    if(!window.mqtt||R.mq) return false;
-    R.code=code;
-    R.mq=window.mqtt.connect('wss://broker.emqx.io:8084/mqtt',{connectTimeout:8000,reconnectPeriod:3000,clientId:'hdqa_'+Math.random().toString(36).slice(2,10)});
-    R.mq.on('connect',function(){ R.status='on'; R.mq.subscribe('hdqa/'+code,{qos:0}); R.mq.publish('hdqa/'+code,JSON.stringify({hello:1}),{retain:false}); if(R.onStatus) R.onStatus('on',code); });
-    R.mq.on('message',function(t,p){ try{ var d=JSON.parse(String(p)); if(d&&d.hello) return; if(R.onRemote) R.onRemote(d); }catch(e){} });
-    R.mq.on('error',function(){ R.status='off'; if(R.onStatus) R.onStatus('off',code); });
-    R.mq.on('close',function(){ if(R.status==='on'){ R.status='off'; if(R.onStatus) R.onStatus('off',code); } });
+    if(!window.mqtt){ if(R.onStatus) R.onStatus('off',code); return false; }
+    if(R.mq){ try{ R.mq.end(true); }catch(e){} R.mq=null; }
+    R.code=code; R.status='off'; R.gotRemote=false; R.lastErr='';
+    if(R.onStatus) R.onStatus('off',code);
+    topicFor(code).then(function(topic){
+      R.topic=topic;
+      return tryBroker(0).then(function(res){
+        if(!res){ R.status='off'; if(R.onStatus) R.onStatus('off',code); return; }
+        var c=res.client;
+        R.mq=c; R.broker=res.broker.name; R.status='on';
+        c.on('message', function(t,p){
+          try{ var d=JSON.parse(String(p)); if(!d||d.hello) return; if(d.items) R.gotRemote=true; if(R.onRemote) R.onRemote(d); }catch(e){}
+        });
+        c.on('close', function(){ if(R.status==='on'){ R.status='off'; R.lastErr=res.broker.name+' — الاتصال قفل'; if(R.onStatus) R.onStatus('off',code); } });
+        c.on('error', function(e){ R.lastErr=res.broker.name+' — '+String((e&&e.message)||e).slice(0,50); });
+        c.subscribe(topic,{qos:0}, function(){ if(R.onStatus) R.onStatus('on',code); });
+      });
+    });
     return true;
   };
-  R.disconnect=function(){ try{ if(R.mq) R.mq.end(true); }catch(e){} R.mq=null; R.code=null; R.status='local'; };
+  R.disconnect=function(){ try{ if(R.mq) R.mq.end(true); }catch(e){} R.mq=null; R.code=null; R.topic=null; R.status='local'; };
   R.publish=function(map,by){
-    if(!R.mq||!R.code) return;
+    if(!R.mq||!R.topic) return false;
     var items=[];
     Object.keys(map).forEach(function(id){ var v=map[id]; if(!v) return; items.push({i:id,n:(v.note||''),s:(v.status||''),r:(v.retest||''),by:(v.by||by||''),ts:(v.ts||Date.now())}); });
-    try{ R.mq.publish('hdqa/'+R.code, JSON.stringify({v:2,items:items,by:by||'زائر',ts:Date.now()}), {retain:true,qos:0}); }catch(e){}
+    if(!items.length) return false;
+    try{ R.mq.publish(R.topic, JSON.stringify({v:2,items:items,by:by||'زائر',ts:Date.now()}), {retain:true,qos:0}); return true; }catch(e){ return false; }
   };
   return R;
 })();
@@ -4181,7 +4234,7 @@ window.HDQA_ROOM=(function(){
     if(R.code){ R.disconnect(); history.replaceState(null,'',location.pathname); setRoom(false); return; }
     var c=R.fromHash()||R.token();
     history.replaceState(null,'',location.pathname+'#r='+c);
-    R.connect(c); R.publish(st,WHO);
+    R.connect(c); setTimeout(function(){ R.publish(st,WHO); }, 2500);
   });
   paint();
 })();
