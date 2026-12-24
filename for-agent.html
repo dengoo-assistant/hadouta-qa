@@ -266,6 +266,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
     <span id="roomState">شغال على جهازك</span>
     <div class="who-list" id="whoList"></div>
     <button class="who-me" id="whoBtn" type="button" title="غيّر اسمك في الغرفة">اسمك</button>
+    <button class="who-me" id="syncBtn" type="button" title="ارفع تغييراتك للغرفة">مزامنة</button>
     <button class="fa-btn" id="roomBtn" type="button">غرفة مشتركة</button>
     <button class="fa-btn" id="roomCopy" type="button" hidden>انسخ كود الغرفة</button>
   </div>
@@ -836,6 +837,14 @@ window.HDQA_ROOM=(function(){
       var inp=document.getElementById('whoInput'); if(inp) inp.value=b.dataset.n;
       var sv=document.getElementById('whoSave'); if(sv) sv.click();
     });
+  });
+  var syncBtn=document.getElementById('syncBtn');
+  if(syncBtn) syncBtn.addEventListener('click', function(){
+    if(!myName){ askName(); return; }
+    if(!R || !R.code){ syncBtn.textContent='مفيش غرفة'; setTimeout(function(){ syncBtn.textContent='مزامنة'; },2200); return; }
+    var n=Object.keys(st).filter(function(k){ return st[k]; }).length;
+    if(R.publish(st, myName)){ syncBtn.textContent='اترفع '+ar(n)+' بند ✓'; setTimeout(function(){ syncBtn.textContent='مزامنة'; },2600); }
+    else { syncBtn.textContent='فشل الرفع'; syncBtn.title=(R.lastErr||'الاتصال بالغرفة مش شغال'); setTimeout(function(){ syncBtn.textContent='مزامنة'; },3000); }
   });
   if(whoBtn) whoBtn.addEventListener('click', askName);
   if(whoSave) whoSave.addEventListener('click', function(){

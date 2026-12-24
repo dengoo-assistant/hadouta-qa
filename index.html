@@ -252,6 +252,7 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
         <span class="pill">٢٣ ديسمبر ٢٠٢٦</span>
         <button class="pick-pill zero" id="roomBtn" type="button" style="border:0;cursor:pointer">غرفة مشتركة</button>
         <div class="who-list" id="whoList"></div>
+        <button class="who-me" id="syncBtn" type="button" title="ارفع تغييراتك للغرفة">مزامنة</button>
         <a class="pick-pill zero" id="pickPill" href="for-agent.html">للتسليم <b id="pickCount">٠</b></a>
         <span class="pill ghost">نسخة محدّثة</span>
       </div>
@@ -1591,6 +1592,7 @@ window.HDQA_ROOM=(function(){
     var now=Date.now(), list=[WHO];
     Object.keys(peers).forEach(function(k){ if(now-peers[k]<75000 && k!==WHO) list.push(k); });
     var html=list.map(function(n){
+      if(!n) return '';
       if(n===WHO) return '<button type="button" class="who-chip who-me-chip" data-edit="1" style="--wc:'+whoColor(n)+'" title="اضغط لتغيير اسمك">'+n+' · إنت</button>';
       return '<span class="who-chip" style="--wc:'+whoColor(n)+'">'+n+'</span>';
     }).join('');
@@ -1695,6 +1697,15 @@ window.HDQA_ROOM=(function(){
   document.addEventListener('click', function(e){
     var t=e.target.closest && e.target.closest('[data-edit]');
     if(t){ askWho(); }
+  });
+  var _sy=document.getElementById('syncBtn');
+  if(_sy) _sy.addEventListener('click', function(){
+    if(!WHO){ askWho(); return; }
+    var R=window.HDQA_ROOM;
+    if(!R || !R.code){ _sy.textContent='مفيش غرفة'; setTimeout(function(){ _sy.textContent='مزامنة'; },2200); return; }
+    var n=Object.keys(st).filter(function(k){ return st[k]; }).length;
+    if(R.publish(st, WHO)){ _sy.textContent='اترفع '+ar(n)+' بند ✓'; setTimeout(function(){ _sy.textContent='مزامنة'; },2600); }
+    else { _sy.textContent='فشل الرفع'; _sy.title=(R.lastErr||'الاتصال بالغرفة مش شغال'); setTimeout(function(){ _sy.textContent='مزامنة'; },3000); }
   });
   var _ws=document.getElementById('whoSave');
   if(_ws) _ws.addEventListener('click', function(){
