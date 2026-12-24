@@ -141,6 +141,45 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .pick-l input{width:22px;height:22px;accent-color:var(--burgundy);cursor:pointer;margin:0}
 .status-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .pick-status{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;min-height:38px}
+.pick-status.st-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip:rect(0 0 0 0)}
+.st{position:relative;display:inline-block}
+.st-btn{display:inline-flex;align-items:center;gap:.45rem;font-family:inherit;font-size:.82rem;font-weight:800;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .8rem;min-height:38px;cursor:pointer;transition:box-shadow .15s,border-color .15s,background .15s}
+.st-btn:hover{border-color:#DCC7BB;box-shadow:0 2px 8px rgba(42,13,26,.07)}
+.st-btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.st-dot{width:.6rem;height:.6rem;border-radius:50%;background:#9E8C96;flex:0 0 auto}
+.st-btn.st-shipped{background:#EEF4FC;border-color:#C9DBF3;color:#1D4F87}
+.st-btn.st-shipped .st-dot{background:#2C6BB3}
+.st-btn.st-retest{background:#FDF3E6;border-color:#F0D6AE;color:#8A5A00}
+.st-btn.st-retest .st-dot{background:#D98324}
+.st-btn.st-fixed{background:#E9F5EE;border-color:#BFDCCB;color:#1F5F42}
+.st-btn.st-fixed .st-dot{background:#2E7D5B}
+.st-btn.st-issue{background:#FDECEA;border-color:#F3C9C4;color:#8E1B14}
+.st-btn.st-issue .st-dot{background:#B3261E}
+.st-caret{width:.5rem;height:.5rem;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-inline-start:.1rem;opacity:.55;transition:transform .15s}
+.st.open .st-caret{transform:rotate(135deg)}
+.st-menu{z-index:60;min-width:12.6rem;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(42,13,26,.16);padding:.35rem;display:flex;flex-direction:column;gap:.1rem}
+.st-menu[hidden]{display:none}
+.st-opt{display:flex;align-items:center;gap:.55rem;width:100%;text-align:start;background:transparent;border:0;border-radius:12px;padding:.5rem .6rem;font-family:inherit;font-size:.85rem;font-weight:700;color:var(--ink);cursor:pointer}
+.st-opt:hover,.st-opt:focus-visible{background:var(--sand);outline:none}
+.st-opt[aria-selected="true"]{background:var(--rose-soft);color:var(--burgundy)}
+.st-opt .st-check{margin-inline-start:auto;font-weight:900;color:var(--rose);opacity:0}
+.st-opt[aria-selected="true"] .st-check{opacity:1}
+.st-backdrop{position:fixed;inset:0;background:rgba(42,13,26,.3);z-index:55;display:none}
+.st-backdrop.on{display:block}
+.st-chip{display:inline-flex;align-items:center;gap:.35rem}
+.st-chip::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#9E8C96}
+.st-chip.st-shipped{background:#EEF4FC;color:#1D4F87}
+.st-chip.st-shipped::before{background:#2C6BB3}
+.st-chip.st-retest{background:#FDF3E6;color:#8A5A00}
+.st-chip.st-retest::before{background:#D98324}
+.st-chip.st-fixed{background:#E9F5EE;color:#1F5F42}
+.st-chip.st-fixed::before{background:#2E7D5B}
+.st-chip.st-issue{background:#FDECEA;color:#8E1B14}
+.st-chip.st-issue::before{background:#B3261E}
+@media (max-width:560px){
+  .st-menu{position:fixed !important;inset-inline:0 !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;min-width:0;border-radius:20px 20px 0 0;padding:.6rem .7rem calc(.9rem + env(safe-area-inset-bottom));z-index:70;max-height:72vh;overflow:auto;box-shadow:0 -10px 30px rgba(42,13,26,.2)}
+  .st-menu .st-opt{padding:.85rem .7rem;font-size:.95rem}
+}
 .pick-meta{font-size:.72rem;color:var(--muted)}
 .back-badge{background:#FDE7E5;color:#B3261E;border-color:#F6CFCB}
 .pick-retest{width:100%;font-family:inherit;font-size:.85rem;line-height:1.7;background:#FFF8F4;border:1px solid #F0D9CE;border-radius:12px;padding:.5rem .6rem;min-height:52px}
@@ -4137,6 +4176,7 @@ window.HDQA_ROOM=(function(){
       var id=sel.dataset.id, s=statusOf(id);
       if(sel.value!==s) sel.value=s;
     });
+    if(window.__stRefresh) window.__stRefresh();
     document.querySelectorAll('.pick-meta').forEach(function(m){
       var id=m.dataset.meta, v=st[id];
       m.textContent = (v&&v.by) ? (v.by+' · '+fmt(v.ts)) : '';
@@ -4236,6 +4276,76 @@ window.HDQA_ROOM=(function(){
     history.replaceState(null,'',location.pathname+'#r='+c);
     R.connect(c); setTimeout(function(){ R.publish(st,WHO); }, 2500);
   });
+  // ---- custom status dropdown (هوية الشيت) ----
+  (function(){
+    var MAP={'جديد':'new','اتسلّم':'shipped','إعادة اختبار':'retest','اتحلت':'fixed','لسه فيها مشكلة':'issue'};
+    var OPTIONS=['جديد','اتسلّم','إعادة اختبار','اتحلت','لسه فيها مشكلة'];
+    var openState=null;
+    var backdrop=document.createElement('div'); backdrop.className='st-backdrop'; document.body.appendChild(backdrop);
+    function closeMenu(){
+      if(!openState) return;
+      openState.wrap.classList.remove('open');
+      openState.menu.hidden=true;
+      openState.btn.setAttribute('aria-expanded','false');
+      backdrop.classList.remove('on');
+      openState=null;
+    }
+    function place(wrap, btn, menu){
+      if(window.innerWidth<=560){ menu.style.position=''; menu.style.top=''; menu.style.left=''; return; }
+      var r=btn.getBoundingClientRect();
+      menu.style.position='fixed';
+      menu.style.left='0px'; menu.style.top='0px';
+      var mw=menu.offsetWidth, mh=menu.offsetHeight;
+      var top=r.bottom+6; if(top+mh>window.innerHeight-8) top=Math.max(8, r.top-mh-6);
+      var left=Math.max(8, Math.min(r.left, window.innerWidth-mw-8));
+      menu.style.top=top+'px'; menu.style.left=left+'px';
+    }
+    function paintBtn(sel){
+      var o=sel.__st; if(!o) return;
+      var v=sel.value||'جديد', slug=MAP[v]||'new';
+      o.btn.className='st-btn st-'+slug;
+      o.btn.querySelector('.st-txt').textContent=v;
+      o.menu.querySelectorAll('.st-opt').forEach(function(x){ x.setAttribute('aria-selected', String(x.dataset.v===v)); });
+    }
+    document.querySelectorAll('select.pick-status').forEach(function(sel){
+      sel.classList.add('st-native');
+      var wrap=document.createElement('div'); wrap.className='st';
+      var btn=document.createElement('button'); btn.type='button'; btn.className='st-btn';
+      btn.setAttribute('aria-haspopup','listbox'); btn.setAttribute('aria-expanded','false');
+      btn.innerHTML='<span class="st-dot"></span><span class="st-txt"></span><span class="st-caret"></span>';
+      var menu=document.createElement('div'); menu.className='st-menu'; menu.hidden=true; menu.setAttribute('role','listbox');
+      OPTIONS.forEach(function(v){
+        var op=document.createElement('button'); op.type='button'; op.className='st-opt'; op.dataset.v=v; op.setAttribute('role','option');
+        op.innerHTML='<span class="st-dot"></span><span>'+v+'</span><span class="st-check">✓</span>';
+        op.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          if(sel.value!==v){ sel.value=v; sel.dispatchEvent(new Event('change',{bubbles:true})); }
+          paintBtn(sel); closeMenu();
+        });
+        menu.appendChild(op);
+      });
+      wrap.appendChild(btn); wrap.appendChild(menu);
+      sel.parentNode.insertBefore(wrap, sel.nextSibling);
+      sel.__st={wrap:wrap,btn:btn,menu:menu};
+      btn.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var wasOpen = openState && openState.wrap===wrap;
+        closeMenu();
+        if(wasOpen) return;
+        menu.hidden=false; wrap.classList.add('open'); btn.setAttribute('aria-expanded','true');
+        if(window.innerWidth<=560) backdrop.classList.add('on');
+        openState={wrap:wrap,btn:btn,menu:menu};
+        place(wrap, btn, menu);
+      });
+      paintBtn(sel);
+    });
+    document.addEventListener('click', function(ev){ if(openState && !openState.wrap.contains(ev.target)) closeMenu(); });
+    document.addEventListener('keydown', function(ev){ if(ev.key==='Escape') closeMenu(); });
+    backdrop.addEventListener('click', closeMenu);
+    window.addEventListener('scroll', closeMenu, {passive:true});
+    window.addEventListener('resize', closeMenu);
+    window.__stRefresh=function(){ document.querySelectorAll('select.pick-status').forEach(paintBtn); };
+  })();
   paint();
 })();
 </script>

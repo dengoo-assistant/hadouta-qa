@@ -138,6 +138,45 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .pick-l input{width:22px;height:22px;accent-color:var(--burgundy);cursor:pointer;margin:0}
 .status-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .pick-status{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;min-height:38px}
+.pick-status.st-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip:rect(0 0 0 0)}
+.st{position:relative;display:inline-block}
+.st-btn{display:inline-flex;align-items:center;gap:.45rem;font-family:inherit;font-size:.82rem;font-weight:800;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .8rem;min-height:38px;cursor:pointer;transition:box-shadow .15s,border-color .15s,background .15s}
+.st-btn:hover{border-color:#DCC7BB;box-shadow:0 2px 8px rgba(42,13,26,.07)}
+.st-btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.st-dot{width:.6rem;height:.6rem;border-radius:50%;background:#9E8C96;flex:0 0 auto}
+.st-btn.st-shipped{background:#EEF4FC;border-color:#C9DBF3;color:#1D4F87}
+.st-btn.st-shipped .st-dot{background:#2C6BB3}
+.st-btn.st-retest{background:#FDF3E6;border-color:#F0D6AE;color:#8A5A00}
+.st-btn.st-retest .st-dot{background:#D98324}
+.st-btn.st-fixed{background:#E9F5EE;border-color:#BFDCCB;color:#1F5F42}
+.st-btn.st-fixed .st-dot{background:#2E7D5B}
+.st-btn.st-issue{background:#FDECEA;border-color:#F3C9C4;color:#8E1B14}
+.st-btn.st-issue .st-dot{background:#B3261E}
+.st-caret{width:.5rem;height:.5rem;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-inline-start:.1rem;opacity:.55;transition:transform .15s}
+.st.open .st-caret{transform:rotate(135deg)}
+.st-menu{z-index:60;min-width:12.6rem;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(42,13,26,.16);padding:.35rem;display:flex;flex-direction:column;gap:.1rem}
+.st-menu[hidden]{display:none}
+.st-opt{display:flex;align-items:center;gap:.55rem;width:100%;text-align:start;background:transparent;border:0;border-radius:12px;padding:.5rem .6rem;font-family:inherit;font-size:.85rem;font-weight:700;color:var(--ink);cursor:pointer}
+.st-opt:hover,.st-opt:focus-visible{background:var(--sand);outline:none}
+.st-opt[aria-selected="true"]{background:var(--rose-soft);color:var(--burgundy)}
+.st-opt .st-check{margin-inline-start:auto;font-weight:900;color:var(--rose);opacity:0}
+.st-opt[aria-selected="true"] .st-check{opacity:1}
+.st-backdrop{position:fixed;inset:0;background:rgba(42,13,26,.3);z-index:55;display:none}
+.st-backdrop.on{display:block}
+.st-chip{display:inline-flex;align-items:center;gap:.35rem}
+.st-chip::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#9E8C96}
+.st-chip.st-shipped{background:#EEF4FC;color:#1D4F87}
+.st-chip.st-shipped::before{background:#2C6BB3}
+.st-chip.st-retest{background:#FDF3E6;color:#8A5A00}
+.st-chip.st-retest::before{background:#D98324}
+.st-chip.st-fixed{background:#E9F5EE;color:#1F5F42}
+.st-chip.st-fixed::before{background:#2E7D5B}
+.st-chip.st-issue{background:#FDECEA;color:#8E1B14}
+.st-chip.st-issue::before{background:#B3261E}
+@media (max-width:560px){
+  .st-menu{position:fixed !important;inset-inline:0 !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;min-width:0;border-radius:20px 20px 0 0;padding:.6rem .7rem calc(.9rem + env(safe-area-inset-bottom));z-index:70;max-height:72vh;overflow:auto;box-shadow:0 -10px 30px rgba(42,13,26,.2)}
+  .st-menu .st-opt{padding:.85rem .7rem;font-size:.95rem}
+}
 .pick-meta{font-size:.72rem;color:var(--muted)}
 .back-badge{background:#FDE7E5;color:#B3261E;border-color:#F6CFCB}
 .pick-retest{width:100%;font-family:inherit;font-size:.85rem;line-height:1.7;background:#FFF8F4;border:1px solid #F0D9CE;border-radius:12px;padding:.5rem .6rem;min-height:52px}
@@ -436,7 +475,7 @@ window.HDQA_ROOM=(function(){
         + '<span class="chip area">'+it.areaLabel+'</span></div>'
         + '<h3>'+it.title+'</h3>'
         + '<p class="screen">'+it.screen+'</p>'
-        + '<p class="fa-steps"><b>الحالة: </b><span class="chip">'+((st[it.id]&&st[it.id].status)||'جديد')+'</span>'
+        + '<p class="fa-steps"><b>الحالة: </b><span class="chip st-chip st-'+({ 'جديد':'new','اتسلّم':'shipped','إعادة اختبار':'retest','اتحلت':'fixed','لسه فيها مشكلة':'issue' }[((st[it.id]&&st[it.id].status)||'جديد')]||'new')+'">'+((st[it.id]&&st[it.id].status)||'جديد')+'</span>'
           + ((st[it.id]&&st[it.id].by) ? '<span class="pick-meta"> · '+st[it.id].by+'</span>' : '')+'</p>'
         + '<p class="fa-steps"><b>ما فعلته: </b>'+it.steps+'</p>'
         + '<p class="fa-steps"><b>المتوقع: </b>'+it.expected+'</p>'
