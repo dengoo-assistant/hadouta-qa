@@ -204,6 +204,8 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .who-chip{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.14rem .55rem;font-size:.75rem;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
 .who-chip::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--wc,#9E8C96)}
 .who-chip.sm{font-size:.72rem;padding:.1rem .5rem;margin-inline-start:.4rem}
+.who-me-chip{border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit}
+.who-me-chip:hover{background:var(--rose-soft)}
 .who-me{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .65rem;font-family:inherit;font-size:.78rem;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
 .who-me::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--wc,#9E8C96)}
 .who-modal{position:fixed;inset:0;background:rgba(42,13,26,.42);z-index:120;display:flex;align-items:center;justify-content:center;padding:1rem}
@@ -1588,7 +1590,10 @@ window.HDQA_ROOM=(function(){
     var el=document.getElementById('whoList'); if(!el) return;
     var now=Date.now(), list=[WHO];
     Object.keys(peers).forEach(function(k){ if(now-peers[k]<75000 && k!==WHO) list.push(k); });
-    el.innerHTML=list.map(function(n){ return '<span class="who-chip" style="--wc:'+whoColor(n)+'">'+n+(n===WHO?' · إنت':'')+'</span>'; }).join('');
+    el.innerHTML=list.map(function(n){
+      if(n===WHO) return '<button type="button" class="who-chip who-me-chip" data-edit="1" style="--wc:'+whoColor(n)+'" title="اضغط لتغيير اسمك">'+n+' · إنت</button>';
+      return '<span class="who-chip" style="--wc:'+whoColor(n)+'">'+n+'</span>';
+    }).join('');
   }
   function applyRemote(d){
     if(d && d.presence){ if(d.who){ peers[d.who]=Date.now(); paintWho(); } return; }
@@ -1685,6 +1690,10 @@ window.HDQA_ROOM=(function(){
     window.addEventListener('resize', closeMenu);
     window.__stRefresh=function(){ document.querySelectorAll('select.pick-status').forEach(paintBtn); };
   })();
+  document.addEventListener('click', function(e){
+    var t=e.target.closest && e.target.closest('[data-edit]');
+    if(t){ askWho(); }
+  });
   var _ws=document.getElementById('whoSave');
   if(_ws) _ws.addEventListener('click', function(){
     var v=(document.getElementById('whoInput')||{}).value||'';
