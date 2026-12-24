@@ -1590,10 +1590,12 @@ window.HDQA_ROOM=(function(){
     var el=document.getElementById('whoList'); if(!el) return;
     var now=Date.now(), list=[WHO];
     Object.keys(peers).forEach(function(k){ if(now-peers[k]<75000 && k!==WHO) list.push(k); });
-    el.innerHTML=list.map(function(n){
+    var html=list.map(function(n){
       if(n===WHO) return '<button type="button" class="who-chip who-me-chip" data-edit="1" style="--wc:'+whoColor(n)+'" title="اضغط لتغيير اسمك">'+n+' · إنت</button>';
       return '<span class="who-chip" style="--wc:'+whoColor(n)+'">'+n+'</span>';
     }).join('');
+    if(!WHO) html = '<button type="button" class="who-chip who-me-chip" data-edit="1" title="اضغط لتكتب اسمك">اسمك؟ · اضغط هنا</button>' + html;
+    el.innerHTML = html;
   }
   function applyRemote(d){
     if(d && d.presence){ if(d.who){ peers[d.who]=Date.now(); paintWho(); } return; }
