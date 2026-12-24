@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حدوتة — تيست الموقع والداشبورد</title>
-<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١١٥ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١١٦ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="١١٥ ملاحظة: ١٩ عالي، ٥٦ متوسط، ٤٠ منخفض.">
+<meta property="og:description" content="١١٦ ملاحظة: ١٩ عالي، ٥٧ متوسط، ٤٠ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,6 +172,14 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .dlv-note{font-size:.74rem;font-weight:700;color:var(--muted)}
 .dlv-tag{display:inline-flex;align-items:center;background:#FFF1D6;color:#8A5A00;border:1px solid #F0D6AE;border-radius:999px;padding:.12rem .55rem;font-size:.72rem;font-weight:800}
 body.only-deliver .card[data-deliver="0"]{display:none}
+.status-bar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.35rem 0 .2rem}
+.stf-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.26rem .65rem;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
+.stf-btn.on{background:var(--sand);color:var(--burgundy);border-color:#DCC7BB}
+body[data-stf="جديد"] .card:not([data-status="جديد"]),
+body[data-stf="اتسلّم"] .card:not([data-status="اتسلّم"]),
+body[data-stf="إعادة اختبار"] .card:not([data-status="إعادة اختبار"]),
+body[data-stf="اتحلت"] .card:not([data-status="اتحلت"]),
+body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه فيها مشكلة"]){display:none}
 .st-chip{display:inline-flex;align-items:center;gap:.35rem}
 .st-chip::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#9E8C96}
 .st-chip.st-shipped{background:#EEF4FC;color:#1D4F87}
@@ -269,6 +277,14 @@ body.only-deliver .card[data-deliver="0"]{display:none}
       <button type="button" class="dlv-btn" data-dlv="deliver" id="dlvDeliver">التسليم (<b id="dlvDeliverN">٠</b>)</button>
       <span class="dlv-note">البنود المعلّمة «للتسليم» هي اللي في ملف دِنجو</span>
     </div>
+    <div class="status-bar" id="statusBar">
+      <button type="button" class="stf-btn on" data-st="all">كل الحالات</button>
+      <button type="button" class="stf-btn" data-st="جديد">جديد (<b data-stn="جديد">٠</b>)</button>
+      <button type="button" class="stf-btn" data-st="اتسلّم">اتسلّم (<b data-stn="اتسلّم">٠</b>)</button>
+      <button type="button" class="stf-btn" data-st="إعادة اختبار">إعادة اختبار (<b data-stn="إعادة اختبار">٠</b>)</button>
+      <button type="button" class="stf-btn" data-st="اتحلت">اتحلت (<b data-stn="اتحلت">٠</b>)</button>
+      <button type="button" class="stf-btn" data-st="لسه فيها مشكلة">لسه فيها مشكلة (<b data-stn="لسه فيها مشكلة">٠</b>)</button>
+    </div>
     <nav class="jump" aria-label="أقسام التقرير">
       <a href="#summary">الحصيلة</a>
       <a href="#site">الموقع</a>
@@ -285,17 +301,17 @@ body.only-deliver .card[data-deliver="0"]{display:none}
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
-      <div class="stat"><b>١١٥</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>١١٦</b><span>إجمالي الملاحظات</span></div>
       <div class="stat"><b>١٩</b><span>عالي الخطورة</span></div>
-      <div class="stat"><b>٥٦</b><span>متوسط</span></div>
+      <div class="stat"><b>٥٧</b><span>متوسط</span></div>
       <div class="stat"><b>٤٠</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
-      <span>بج: ٥٨</span>
+      <span>بج: ٥٩</span>
       <span>ملاحظة: ٤٤</span>
       <span>اقتراح: ١٣</span>
       <span>الموقع: ٦٣</span>
-      <span>الداشبورد: ٥٢</span>
+      <span>الداشبورد: ٥٣</span>
     </div>
   </section>
 
@@ -315,7 +331,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   <section id="site">
     <div class="sec-head"><h2>الموقع</h2><p>hadota-shop.com — ٦٣ ملاحظة · <span data-shown="site">بيظهر ٦</span></p></div>
     <div id="site-list">
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n1">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n1">
   <div class="card-top">
     <span class="num">١</span>
     <span class="chip sev-high">عالي</span>
@@ -348,7 +364,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="1"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders.webp" alt="لا توجد صفحات سياسات ولا شروط استخدام ولا تواصل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>سياسة الخصوصية تظهر كأحد تبويبات الحساب بعد تسجيل الدخول، وليست صفحة عامة.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n2">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n2">
   <div class="card-top">
     <span class="num">٢</span>
     <span class="chip sev-mid">متوسط</span>
@@ -381,7 +397,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n3">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n3">
   <div class="card-top">
     <span class="num">٣</span>
     <span class="chip sev-mid">متوسط</span>
@@ -414,7 +430,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="3"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/order-confirmation.webp" alt="عنوان التبويب والرابط لا يتغيران في صفحات الطلب" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>شاشة التأكيد تعمل وتصدر رقم طلب صحيح، لكن عنوان التبويب بقي عنوان صفحة المنتج.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n4">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n4">
   <div class="card-top">
     <span class="num">٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -447,7 +463,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="4"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/login-modal.webp" alt="لا يوجد «نسيت كلمة المرور»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>النموذج كامل: بريد وكلمة مرور وزر دخول، بلا رابط استعادة.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n5">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n5">
   <div class="card-top">
     <span class="num">٥</span>
     <span class="chip sev-mid">متوسط</span>
@@ -480,7 +496,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="5"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders.webp" alt="لا يوجد تتبع للطلب، وكارت الطلب داخل الحساب غير قابل للفتح" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الطلب مرتبط بالحساب بعد إنشائه بنفس رقم الهاتف، لكن البطاقة لا تُفتح.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n6">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n6">
   <div class="card-top">
     <span class="num">٦</span>
     <span class="chip sev-mid">متوسط</span>
@@ -513,7 +529,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="6"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/product-desktop.webp" alt="اختيار الدرجة لا يغيّر صورة المنتج" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>ثلاث درجات معروضة، وصورة واحدة لا تتبدل مع الاختيار.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n7">
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n7">
   <div class="card-top">
     <span class="num">٧</span>
     <span class="chip sev-low">منخفض</span>
@@ -546,7 +562,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="7"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/cart-desktop.webp" alt="السلة لا تعرض الإجمالي النهائي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الإجمالي الفرعي والشحن ظاهران، وسطر الإجمالي غائب.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n8">
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n8">
   <div class="card-top">
     <span class="num">٨</span>
     <span class="chip sev-low">منخفض</span>
@@ -579,7 +595,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="8"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-cart.webp" alt="رسالة «أُضيف إلى السلة» تغطي أول منتج" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الرسالة أعلى السلة تتداخل مع صف المنتج الأول.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n9">
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n9">
   <div class="card-top">
     <span class="num">٩</span>
     <span class="chip sev-low">منخفض</span>
@@ -612,7 +628,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="9"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-category.webp" alt="عنوان القسم يتداخل مع صورة الغلاف" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>العنوان يخرج من حدود صورة الغلاف.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n10">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n10">
   <div class="card-top">
     <span class="num">١٠</span>
     <span class="chip sev-low">منخفض</span>
@@ -645,7 +661,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="10"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/search-results.webp" alt="السعر بعيد عن اسم المنتج، والكلمة المبحوث عنها غير مظللة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>ست نتائج صحيحة، لكن الصف يقرأ كأن السعر منفصل عن المنتج.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n11">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n11">
   <div class="card-top">
     <span class="num">١١</span>
     <span class="chip sev-low">منخفض</span>
@@ -678,7 +694,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="11"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-category.webp" alt="صياغة عربية غير متسقة وعدّاد بصيغة خاطئة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>نص الغلاف كما يظهر على الموبايل.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n12">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n12">
   <div class="card-top">
     <span class="num">١٢</span>
     <span class="chip sev-low">منخفض</span>
@@ -711,7 +727,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="12"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-loading.webp" alt="شاشة تحميل كاملة قبل ظهور أي محتوى" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>أول ما يراه الزائر عند فتح المتجر.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n13">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n13">
   <div class="card-top">
     <span class="num">١٣</span>
     <span class="chip sev-low">منخفض</span>
@@ -744,7 +760,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="13"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-desktop.webp" alt="صور المنتجات تُخدم من دومين لوحة التحكم" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الصور تُعرض بشكل سليم، والمشكلة في مصدرها لا في ظهورها.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n14">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n14">
   <div class="card-top">
     <span class="num">١٤</span>
     <span class="chip sev-high">عالي</span>
@@ -777,7 +793,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="14"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders-loading.webp" alt="تبويب «طلباتي» يعلق على «جارٍ تحميل طلباتك…» ولا يعرض الطلبات" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>لا مؤشر خطأ ولا مهلة: التحميل يستمر بلا نهاية.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="عالي" data-deliver="0" id="n32">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="عالي" data-deliver="0" data-status="جديد" id="n32">
   <div class="card-top">
     <span class="num">٣٢</span>
     <span class="chip sev-high">عالي</span>
@@ -810,7 +826,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="عالي" data-deliver="0" id="n33">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="عالي" data-deliver="0" data-status="جديد" id="n33">
   <div class="card-top">
     <span class="num">٣٣</span>
     <span class="chip sev-high">عالي</span>
@@ -843,7 +859,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" id="n34">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n34">
   <div class="card-top">
     <span class="num">٣٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -876,7 +892,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="34"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-cart.webp" alt="شريط سلة ثابت في الموبايل فيه الإجمالي وزر الإتمام" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" id="n35">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n35">
   <div class="card-top">
     <span class="num">٣٥</span>
     <span class="chip sev-mid">متوسط</span>
@@ -909,7 +925,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" id="n36">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n36">
   <div class="card-top">
     <span class="num">٣٦</span>
     <span class="chip sev-mid">متوسط</span>
@@ -942,7 +958,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" id="n37">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n37">
   <div class="card-top">
     <span class="num">٣٧</span>
     <span class="chip sev-mid">متوسط</span>
@@ -975,7 +991,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="37"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/search-results.webp" alt="تطبيع البحث العربي وإبراز الكلمة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" id="n38">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n38">
   <div class="card-top">
     <span class="num">٣٨</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1008,7 +1024,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="منخفض" data-deliver="0" id="n39">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n39">
   <div class="card-top">
     <span class="num">٣٩</span>
     <span class="chip sev-low">منخفض</span>
@@ -1041,7 +1057,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="39"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-desktop.webp" alt="صور المنتجات من دومين الموقع بصيغة حديثة وأحجام متعددة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="site" data-kind="اقتراح" data-sev="منخفض" data-deliver="0" id="n40">
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n40">
   <div class="card-top">
     <span class="num">٤٠</span>
     <span class="chip sev-low">منخفض</span>
@@ -1074,7 +1090,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="40"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/cart-desktop.webp" alt="«باقي X جنيه وتاخد شحن مجاني»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n47">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n47">
   <div class="card-top">
     <span class="num">٤٧</span>
     <span class="chip sev-high">عالي</span>
@@ -1107,7 +1123,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n48">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n48">
   <div class="card-top">
     <span class="num">٤٨</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1140,7 +1156,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n49">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n49">
   <div class="card-top">
     <span class="num">٤٩</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1173,7 +1189,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n50">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n50">
   <div class="card-top">
     <span class="num">٥٠</span>
     <span class="chip sev-high">عالي</span>
@@ -1206,7 +1222,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" id="n51">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n51">
   <div class="card-top">
     <span class="num">٥١</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1239,7 +1255,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n52">
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n52">
   <div class="card-top">
     <span class="num">٥٢</span>
     <span class="chip sev-low">منخفض</span>
@@ -1272,7 +1288,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n53">
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n53">
   <div class="card-top">
     <span class="num">٥٣</span>
     <span class="chip sev-low">منخفض</span>
@@ -1305,7 +1321,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n54">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n54">
   <div class="card-top">
     <span class="num">٥٤</span>
     <span class="chip sev-low">منخفض</span>
@@ -1338,7 +1354,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n55">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n55">
   <div class="card-top">
     <span class="num">٥٥</span>
     <span class="chip sev-low">منخفض</span>
@@ -1371,7 +1387,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n56">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n56">
   <div class="card-top">
     <span class="num">٥٦</span>
     <span class="chip sev-low">منخفض</span>
@@ -1404,7 +1420,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n57">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n57">
   <div class="card-top">
     <span class="num">٥٧</span>
     <span class="chip sev-low">منخفض</span>
@@ -1437,7 +1453,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" id="n58">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n58">
   <div class="card-top">
     <span class="num">٥٨</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1470,7 +1486,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n63">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n63">
   <div class="card-top">
     <span class="num">٦٣</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1503,7 +1519,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n64">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n64">
   <div class="card-top">
     <span class="num">٦٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1536,7 +1552,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n65">
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n65">
   <div class="card-top">
     <span class="num">٦٥</span>
     <span class="chip sev-low">منخفض</span>
@@ -1569,7 +1585,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n66">
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n66">
   <div class="card-top">
     <span class="num">٦٦</span>
     <span class="chip sev-low">منخفض</span>
@@ -1602,7 +1618,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n67">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n67">
   <div class="card-top">
     <span class="num">٦٧</span>
     <span class="chip sev-low">منخفض</span>
@@ -1635,7 +1651,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n68">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n68">
   <div class="card-top">
     <span class="num">٦٨</span>
     <span class="chip sev-low">منخفض</span>
@@ -1668,7 +1684,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n69">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n69">
   <div class="card-top">
     <span class="num">٦٩</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1701,7 +1717,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n70">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n70">
   <div class="card-top">
     <span class="num">٧٠</span>
     <span class="chip sev-low">منخفض</span>
@@ -1734,7 +1750,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n71">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n71">
   <div class="card-top">
     <span class="num">٧١</span>
     <span class="chip sev-high">عالي</span>
@@ -1767,7 +1783,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n72">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n72">
   <div class="card-top">
     <span class="num">٧٢</span>
     <span class="chip sev-low">منخفض</span>
@@ -1800,7 +1816,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n78">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n78">
   <div class="card-top">
     <span class="num">٧٨</span>
     <span class="chip sev-high">عالي</span>
@@ -1833,7 +1849,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="78"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-back.webp" alt="سهم «رجوع» والـbreadcrumb بيشاوروا شمال في واجهة RTL" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>زر «رجوع» في صفحة المنتج: السهم شمال.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n79">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n79">
   <div class="card-top">
     <span class="num">٧٩</span>
     <span class="chip sev-high">عالي</span>
@@ -1866,7 +1882,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="79"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-price.webp" alt="العملة على الجهة الغلط: «ج.م ٣٢٠» بدل «٣٢٠ ج.م»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>كروت المنتجات: رمز العملة قبل الرقم.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n81">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n81">
   <div class="card-top">
     <span class="num">٨١</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1899,7 +1915,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n83">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n83">
   <div class="card-top">
     <span class="num">٨٣</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1932,7 +1948,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="83"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-filters.webp" alt="صف الفلاتر وتابات الحساب مش متوزعة صح ومقطوعة على ٣٩٠" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>صف الفلاتر على أقصى الشمال مع قطع في الشرائح.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n84">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n84">
   <div class="card-top">
     <span class="num">٨٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1965,7 +1981,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n85">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n85">
   <div class="card-top">
     <span class="num">٨٥</span>
     <span class="chip sev-mid">متوسط</span>
@@ -1998,7 +2014,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="85"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-mheader.webp" alt="أيقونات الهيدر ٣٦ بكسل والبراند مش في نص الشاشة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>هيدر الموبايل: أيقونات صغيرة والبراند مش في النص.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" id="n98">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n98">
   <div class="card-top">
     <span class="num">٩٨</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2031,7 +2047,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n99">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n99">
   <div class="card-top">
     <span class="num">٩٩</span>
     <span class="chip sev-low">منخفض</span>
@@ -2064,7 +2080,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" id="n100">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n100">
   <div class="card-top">
     <span class="num">١٠٠</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2097,7 +2113,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" id="n102">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n102">
   <div class="card-top">
     <span class="num">١٠٢</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2130,7 +2146,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n103">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n103">
   <div class="card-top">
     <span class="num">١٠٣</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2163,7 +2179,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" id="n104">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n104">
   <div class="card-top">
     <span class="num">١٠٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2196,7 +2212,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n105">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n105">
   <div class="card-top">
     <span class="num">١٠٥</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2229,7 +2245,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="105"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/e1-wordmark.webp" alt="وردمارك «حدوتة» بيتفصل في الهيدر وبيترسم صح في الفوتر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>وردمارك الهيدر مقسوم على الموبايل.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" id="n107">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n107">
   <div class="card-top">
     <span class="num">١٠٧</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2262,7 +2278,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n108">
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n108">
   <div class="card-top">
     <span class="num">١٠٨</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2295,7 +2311,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" id="n109">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n109">
   <div class="card-top">
     <span class="num">١٠٩</span>
     <span class="chip sev-high">عالي</span>
@@ -2328,7 +2344,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="109"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/phone.webp" alt="خانة التليفون LTR بقيمة وهمية بتتبعت لو ما اتغيرتش" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>خانة الهاتف بقيمة وهمية جاهزة.</figcaption></figure>
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n110">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n110">
   <div class="card-top">
     <span class="num">١١٠</span>
     <span class="chip sev-low">منخفض</span>
@@ -2361,7 +2377,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n112">
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n112">
   <div class="card-top">
     <span class="num">١١٢</span>
     <span class="chip sev-low">منخفض</span>
@@ -2398,9 +2414,9 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </section>
 
   <section id="dash">
-    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٢ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
+    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٣ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
     <div id="dash-list">
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n15">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n15">
   <div class="card-top">
     <span class="num">١٥</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2433,7 +2449,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="15"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="بانل الطلب كامل، لكن مفيش رابط/صفحة مستقلة ولا طباعة فاتورة أو بوليصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الشريط الجماعي هو الطريق الوحيد لتغيير الحالة، ولا يوجد فتح لأي طلب.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" id="n16">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n16">
   <div class="card-top">
     <span class="num">١٦</span>
     <span class="chip sev-high">عالي</span>
@@ -2466,7 +2482,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="16"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/storefront-404-product.webp" alt="منتج جديد منشور لا يظهر على الموقع: صفحته 404 وغير موجود في المتجر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>المنتج منشور ومخزونه ٢٠ في الداشبورد، والموقع يرجع 404.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" id="n17">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n17">
   <div class="card-top">
     <span class="num">١٧</span>
     <span class="chip sev-high">عالي</span>
@@ -2499,7 +2515,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="17"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-finance.webp" alt="تكلفة البضاعة صفر، فيظهر ربح ٥٬٣٩١ جنيهًا وهامش ٨٩٪" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الهامش ٨٩٪ ناتج عن تكلفة صفرية، لا عن ربح فعلي.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n18">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n18">
   <div class="card-top">
     <span class="num">١٨</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2532,7 +2548,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="18"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-coupon.webp" alt="كوبون بخصم ١٥٠٪ يُنشأ ويُقبل بدون أي تحقق" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الكوبون محفوظ وفعّال بخصم ١٥٠٪.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n19">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n19">
   <div class="card-top">
     <span class="num">١٩</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2565,7 +2581,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="19"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-product-validation.webp" alt="رسائل خطأ النموذج تظهر في أعلى النافذة خارج الشاشة، فيبدو الزر معطلًا" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الخطأ أعلى النافذة والنافذة ممررة لأسفل: لا شيء يظهر للمستخدم.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n20">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n20">
   <div class="card-top">
     <span class="num">٢٠</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2598,7 +2614,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" id="n21">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="1" data-status="جديد" id="n21">
   <div class="card-top">
     <span class="num">٢١</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2631,7 +2647,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="21"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-reviews.webp" alt="متوسط التقييم ٥ بينما التقييم الوحيد مخفي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>تقييم واحد مخفي، والمتوسط يظهر ٥.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n22">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n22">
   <div class="card-top">
     <span class="num">٢٢</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2664,7 +2680,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="22"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-banners.webp" alt="مدة تبديل البنرات تظهر «٠ ث» والترتيب فيه فجوة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الرقم المعروض صفر، والمعنى الحقيقي خمس ثوانٍ.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n23">
+<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n23">
   <div class="card-top">
     <span class="num">٢٣</span>
     <span class="chip sev-low">منخفض</span>
@@ -2697,7 +2713,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n24">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n24">
   <div class="card-top">
     <span class="num">٢٤</span>
     <span class="chip sev-low">منخفض</span>
@@ -2730,7 +2746,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="24"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-overview.webp" alt="رقم المبيعات يختلف بين الشاشتين بلا توضيح" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الإيرادات هنا ٦٬٠٨٣، وفي الطلبات ٦٬٦٢٣ بدون تفسير الفرق.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n25">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n25">
   <div class="card-top">
     <span class="num">٢٥</span>
     <span class="chip sev-low">منخفض</span>
@@ -2763,7 +2779,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n26">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n26">
   <div class="card-top">
     <span class="num">٢٦</span>
     <span class="chip sev-low">منخفض</span>
@@ -2796,7 +2812,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="26"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-staff.webp" alt="لا يوجد أي إجراء على صف الموظف: لا تعديل دور ولا تعطيل ولا إعادة إرسال دعوة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>صف الموظف بلا أزرار: لا تعديل ولا تعطيل.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n27">
+<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n27">
   <div class="card-top">
     <span class="num">٢٧</span>
     <span class="chip sev-low">منخفض</span>
@@ -2829,7 +2845,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" data-deliver="0" id="n28">
+<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n28">
   <div class="card-top">
     <span class="num">٢٨</span>
     <span class="chip sev-low">منخفض</span>
@@ -2862,7 +2878,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="28"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-shipping.webp" alt="مندوب واحد بس معرّف في النظام ومفيش طريقة تضيف مندوبين من الداشبورد" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الخانة المحددة في عمود «المندوب» مكتوب فيها «تم التسليم» والطلب حالته «في الشحن».</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n29">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n29">
   <div class="card-top">
     <span class="num">٢٩</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2895,7 +2911,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="29"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-import-error.webp" alt="ملف CSV محفوظ من إكسل (UTF-8 BOM) يُرفض برسالة تقول إن الأعمدة ناقصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>نفس الملف بدون BOM اتقبل وعرض الصفين. المشكلة في ترميز الملف لا في أعمدته.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n30">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n30">
   <div class="card-top">
     <span class="num">٣٠</span>
     <span class="chip sev-mid">متوسط</span>
@@ -2928,7 +2944,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="30"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-settings.webp" alt="إيميل الدعم وتليفون الدعم فاضيين، والموقع ليس فيه صفحة تواصل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>إيميل الدعم وتليفون الدعم فاضيين في الإعدادات.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n31">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n31">
   <div class="card-top">
     <span class="num">٣١</span>
     <span class="chip sev-low">منخفض</span>
@@ -2961,7 +2977,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="31"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-mobile-orders.webp" alt="الجداول تُقص على الموبايل بلا أي إشارة إلى وجود تمرير جانبي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الأعمدة المهمة (الإجمالي والحالة) خارج الشاشة، والجدول بلا إشارة تمرير.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="اقتراح" data-sev="عالي" data-deliver="0" id="n41">
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="عالي" data-deliver="0" data-status="جديد" id="n41">
   <div class="card-top">
     <span class="num">٤١</span>
     <span class="chip sev-high">عالي</span>
@@ -2994,7 +3010,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="41"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="لوحة تفاصيل الطلب مع طباعة بوليصة الشحن" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" data-deliver="0" id="n42">
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n42">
   <div class="card-top">
     <span class="num">٤٢</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3027,7 +3043,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="42"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-finance.webp" alt="تحذير «الربح غير محسوب» لما التكلفة تكون صفر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" data-deliver="0" id="n43">
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n43">
   <div class="card-top">
     <span class="num">٤٣</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3060,7 +3076,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="43"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/storefront-404-product.webp" alt="زر «حدّث الموقع» بعد أي تعديل في المنتجات" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" data-deliver="0" id="n44">
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n44">
   <div class="card-top">
     <span class="num">٤٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3093,7 +3109,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n45">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n45">
   <div class="card-top">
     <span class="num">٤٥</span>
     <span class="chip sev-low">منخفض</span>
@@ -3126,7 +3142,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="45"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-overview.webp" alt="مؤشرات من غير بيانات: نسبة التحويل «—» ومقارنات فاضية" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n46">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n46">
   <div class="card-top">
     <span class="num">٤٦</span>
     <span class="chip sev-low">منخفض</span>
@@ -3159,7 +3175,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="46"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-shipping.webp" alt="الشحن الافتراضي ٦٠ جنيه وسعر المناطق غير معروض" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n59">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n59">
   <div class="card-top">
     <span class="num">٥٩</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3192,7 +3208,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n60">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n60">
   <div class="card-top">
     <span class="num">٦٠</span>
     <span class="chip sev-low">منخفض</span>
@@ -3225,7 +3241,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n61">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n61">
   <div class="card-top">
     <span class="num">٦١</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3258,7 +3274,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n62">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n62">
   <div class="card-top">
     <span class="num">٦٢</span>
     <span class="chip sev-low">منخفض</span>
@@ -3291,7 +3307,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" id="n73">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n73">
   <div class="card-top">
     <span class="num">٧٣</span>
     <span class="chip sev-high">عالي</span>
@@ -3324,7 +3340,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" id="n74">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n74">
   <div class="card-top">
     <span class="num">٧٤</span>
     <span class="chip sev-high">عالي</span>
@@ -3357,7 +3373,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n75">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n75">
   <div class="card-top">
     <span class="num">٧٥</span>
     <span class="chip sev-low">منخفض</span>
@@ -3390,7 +3406,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n76">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n76">
   <div class="card-top">
     <span class="num">٧٦</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3423,7 +3439,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n77">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n77">
   <div class="card-top">
     <span class="num">٧٧</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3456,7 +3472,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n80">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n80">
   <div class="card-top">
     <span class="num">٨٠</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3489,7 +3505,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="80"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-returns.webp" alt="كارت المرتجعات بيعرض نفس النسبة مرتين وعلامة النسبة في المكان الغلط" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>كارت المرتجعات: النسبة مكررة وعلامة ٪ قبل الرقم.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n82">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n82">
   <div class="card-top">
     <span class="num">٨٢</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3522,7 +3538,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" id="n86">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n86">
   <div class="card-top">
     <span class="num">٨٦</span>
     <span class="chip sev-high">عالي</span>
@@ -3555,7 +3571,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="86"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/oa-order.webp" alt="«حذف الطلب» جنب «إلغاء» و«تسليم للشحن» بنفس الوزن البصري" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>إجراءات الطلب: الحذف بنفس وزن الإلغاء والتسليم.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n87">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n87">
   <div class="card-top">
     <span class="num">٨٧</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3588,7 +3604,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="87"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/oa-prod.webp" alt="شريط أدوات المنتجات على أقصى الشمال والعنوان على اليمين (عكس الطلبات)" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>شريط أدوات المنتجات على أقصى الشمال.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n88">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n88">
   <div class="card-top">
     <span class="num">٨٨</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3621,7 +3637,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n89">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n89">
   <div class="card-top">
     <span class="num">٨٩</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3654,7 +3670,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n90">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n90">
   <div class="card-top">
     <span class="num">٩٠</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3687,7 +3703,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" id="n91">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n91">
   <div class="card-top">
     <span class="num">٩١</span>
     <span class="chip sev-high">عالي</span>
@@ -3720,7 +3736,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="91"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-orders.webp" alt="جدول الطلبات أوسع من الشاشة وأول عمود خارجها بدون مؤشر سحب" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>جدول الطلبات على ٣٩٠: أعمدة خارج الشاشة.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n92">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n92">
   <div class="card-top">
     <span class="num">٩٢</span>
     <span class="chip sev-low">منخفض</span>
@@ -3753,7 +3769,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="92"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/avatar.webp" alt="أفاتار الموظف بحرف لاتيني S وحساب العميل بحرف عربي م" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>أفاتار الموظف بحرف لاتيني.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n93">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n93">
   <div class="card-top">
     <span class="num">٩٣</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3786,7 +3802,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n94">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n94">
   <div class="card-top">
     <span class="num">٩٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3819,7 +3835,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="94"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/totals.webp" alt="أرقام الطلبات والتليفونات لاتينية وسط جدول عربي-هندي وبادئة الطلب مقصوصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>جدول الطلبات: أرقام لاتينية وسط جدول عربي.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n95">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n95">
   <div class="card-top">
     <span class="num">٩٥</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3852,7 +3868,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n96">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n96">
   <div class="card-top">
     <span class="num">٩٦</span>
     <span class="chip sev-low">منخفض</span>
@@ -3885,7 +3901,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" id="n97">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n97">
   <div class="card-top">
     <span class="num">٩٧</span>
     <span class="chip sev-mid">متوسط</span>
@@ -3918,7 +3934,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="97"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/c5-empty.webp" alt="إمبري ستيت مضلّل: «جرّب تغيير الفلتر أو البحث» في صفحة مفيهاش فلتر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>حالة فاضية بتدعو لتغيير فلتر غير موجود.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="عالي" data-deliver="0" id="n101">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="عالي" data-deliver="0" data-status="جديد" id="n101">
   <div class="card-top">
     <span class="num">١٠١</span>
     <span class="chip sev-high">عالي</span>
@@ -3951,7 +3967,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   <figure class="shot"><button class="shot-btn" type="button" data-full="101"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/d1-text.webp" alt="أحجام خطوط صغيرة جدًا في الداشبورد على الموبايل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>خطوط صغيرة في الطلبات على الموبايل.</figcaption></figure>
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n106">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n106">
   <div class="card-top">
     <span class="num">١٠٦</span>
     <span class="chip sev-low">منخفض</span>
@@ -3984,7 +4000,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n111">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n111">
   <div class="card-top">
     <span class="num">١١١</span>
     <span class="chip sev-mid">متوسط</span>
@@ -4017,7 +4033,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" id="n113">
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n113">
   <div class="card-top">
     <span class="num">١١٣</span>
     <span class="chip sev-low">منخفض</span>
@@ -4050,7 +4066,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" id="n114">
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n114">
   <div class="card-top">
     <span class="num">١١٤</span>
     <span class="chip sev-mid">متوسط</span>
@@ -4083,7 +4099,7 @@ body.only-deliver .card[data-deliver="0"]{display:none}
   </div>
   
 </article>
-<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" id="n115">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n115">
   <div class="card-top">
     <span class="num">١١٥</span>
     <span class="chip sev-high">عالي</span>
@@ -4113,6 +4129,39 @@ body.only-deliver .card[data-deliver="0"]{display:none}
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-115" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-115" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n116">
+  <div class="card-top">
+    <span class="num">١١٦</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>زرارين تيست («فحص الإلغاء الجماعي» و«فحص زرار الإلغاء») لسه ظاهرين على صفحة الطلبات</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد ← الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة الطلبات في الداشبورد وبصيت على أزرار الصفوف.</dd></div>
+    <div><dt>المتوقع</dt><dd>صفحة الطلبات فيها أدوات الإدارة الحقيقية بس (فتح الطلب، تجهيز، إلغاء).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>فيه زرارين اسمهم «فحص الإلغاء الجماعي» و«فحص زرار الإلغاء» — دول بقايا تيست من غير أي وظيفة (onclick فاضي). لازم يتشالوا قبل التسليم، وأي عميل أو موظف يشوفهم هياخد فكرة غلط عن اللوحة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-116" data-n="116"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="dash-116" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="dash-116"></span>
+      <span class="chip back-badge" data-back="dash-116" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="dash-116" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="dash-116" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
 </article></div>
@@ -4361,7 +4410,9 @@ window.HDQA_ROOM=(function(){
     document.querySelectorAll('.pick-status').forEach(function(sel){
       var id=sel.dataset.id, s=statusOf(id);
       if(sel.value!==s) sel.value=s;
+      var card=sel.closest('.card'); if(card) card.dataset.status=s;
     });
+    (function(){ var counts={}; document.querySelectorAll('.card').forEach(function(c){ var st=c.dataset.status||'جديد'; counts[st]=(counts[st]||0)+1; }); document.querySelectorAll('[data-stn]').forEach(function(el){ el.textContent=ar(counts[el.dataset.stn]||0); }); })();
     if(window.__stRefresh) window.__stRefresh();
     document.querySelectorAll('.pick-meta').forEach(function(m){
       var id=m.dataset.meta, v=st[id];
@@ -4576,6 +4627,15 @@ window.HDQA_ROOM=(function(){
     if(all) all.addEventListener('click', function(){ setMode('all'); });
     if(dlv) dlv.addEventListener('click', function(){ setMode('deliver'); });
     setMode('all');
+  })();
+  (function(){
+    var bar=document.getElementById('statusBar'); if(!bar) return;
+    bar.addEventListener('click', function(e){
+      var b=e.target.closest && e.target.closest('.stf-btn'); if(!b) return;
+      var v=b.dataset.st;
+      bar.querySelectorAll('.stf-btn').forEach(function(x){ x.classList.toggle('on', x===b); });
+      if(v==='all') document.body.removeAttribute('data-stf'); else document.body.setAttribute('data-stf', v);
+    });
   })();
   var _sy=document.getElementById('syncBtn');
   if(_sy) _sy.addEventListener('click', function(){
