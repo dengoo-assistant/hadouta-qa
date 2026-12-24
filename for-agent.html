@@ -244,6 +244,13 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
 .fa-note{margin:.6rem 0 0;background:var(--sand);border:1px solid #EAD7C7;border-radius:12px;padding:.55rem .7rem;font-size:.85rem;color:#5A3A2A;white-space:pre-wrap}
 .fa-note b{display:block;font-size:.72rem;color:var(--burgundy);margin-bottom:.15rem}
 .fa-img{display:block;width:100%;max-width:520px;border-radius:12px;border:1px solid var(--line);margin:.6rem 0 0}
+.fa-filters{display:flex;flex-direction:column;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.6rem .7rem;margin:0 0 1rem;position:sticky;top:0;z-index:26}
+.ff-group{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.ff-lbl{font-size:.74rem;font-weight:800;color:var(--muted);min-width:3.6rem}
+.ff-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.24rem .6rem;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
+.ff-btn.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.ff-btn b{font-weight:900;opacity:.85}
+@media(max-width:560px){ .fa-filters{padding:.5rem .55rem} .ff-lbl{min-width:3rem;font-size:.7rem} .ff-btn{font-size:.72rem;padding:.22rem .5rem} }
 .fa-ctl{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .2rem}
 .fa-note-edit-l{display:block;margin:.55rem 0 0;font-size:.82rem;font-weight:800;color:var(--burgundy)}
 .fa-note-edit{width:100%;margin-top:.35rem;font-family:inherit;font-size:.9rem;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;min-height:60px;resize:vertical}
@@ -325,6 +332,33 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       <input type="file" id="importFile" accept=".json,application/json">
       <button class="fa-btn primary" id="merge" type="button">ادمج</button>
       <button class="fa-btn" id="importCancel" type="button">إلغاء</button>
+    </div>
+  </div>
+  <div class="fa-filters" id="faFilters">
+    <div class="ff-group"><span class="ff-lbl">الحالة</span>
+      <button type="button" class="ff-btn on" data-f="st" data-v="all">الكل <b data-fc="st:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="جديد">جديد <b data-fc="st:جديد">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="اتسلّم">اتسلّم <b data-fc="st:اتسلّم">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="إعادة اختبار">إعادة اختبار <b data-fc="st:إعادة اختبار">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="اتحلت">اتحلت <b data-fc="st:اتحلت">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="لسه فيها مشكلة">لسه فيها مشكلة <b data-fc="st:لسه فيها مشكلة">٠</b></button>
+    </div>
+    <div class="ff-group"><span class="ff-lbl">القسم</span>
+      <button type="button" class="ff-btn on" data-f="area" data-v="all">الكل <b data-fc="area:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="area" data-v="site">الموقع <b data-fc="area:site">٠</b></button>
+      <button type="button" class="ff-btn" data-f="area" data-v="dash">الداشبورد <b data-fc="area:dash">٠</b></button>
+    </div>
+    <div class="ff-group"><span class="ff-lbl">النوع</span>
+      <button type="button" class="ff-btn on" data-f="kind" data-v="all">الكل <b data-fc="kind:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="kind" data-v="بج">بج <b data-fc="kind:بج">٠</b></button>
+      <button type="button" class="ff-btn" data-f="kind" data-v="ملاحظة">ملاحظة <b data-fc="kind:ملاحظة">٠</b></button>
+      <button type="button" class="ff-btn" data-f="kind" data-v="اقتراح">اقتراح <b data-fc="kind:اقتراح">٠</b></button>
+    </div>
+    <div class="ff-group"><span class="ff-lbl">الخطورة</span>
+      <button type="button" class="ff-btn on" data-f="sev" data-v="all">الكل <b data-fc="sev:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="sev" data-v="عالي">عالي <b data-fc="sev:عالي">٠</b></button>
+      <button type="button" class="ff-btn" data-f="sev" data-v="متوسط">متوسط <b data-fc="sev:متوسط">٠</b></button>
+      <button type="button" class="ff-btn" data-f="sev" data-v="منخفض">منخفض <b data-fc="sev:منخفض">٠</b></button>
     </div>
   </div>
   <div id="list"></div>
@@ -550,7 +584,7 @@ window.HDQA_ROOM=(function(){
     }
     list.innerHTML = sel.map(function(it){
       var note = (st[it.id] && st[it.id].note || '').trim();
-      return '<article class="fa-item">'
+      return '<article class="fa-item" data-st="'+((st[it.id]&&st[it.id].status)||'جديد')+'" data-area="'+it.area+'" data-kind="'+it.kind+'" data-sev="'+it.sev+'">'
         + '<div class="card-top"><span class="num">'+ar(it.n)+'</span>'
         + '<span class="chip '+sevClass(it.sev)+'">'+it.sev+'</span>'
         + '<span class="chip kind">'+it.kind+'</span>'
@@ -566,6 +600,7 @@ window.HDQA_ROOM=(function(){
         + ((st[it.id]&&st[it.id].retest) ? '<div class="fa-note"><b>ملاحظات إعادة الاختبار</b>'+esc(st[it.id].retest)+'</div>' : '')
         + '</article>';
     }).join('');
+    if(typeof applyFilters==='function') applyFilters();
   }
   function md(){
     var sel = picked();
@@ -781,6 +816,31 @@ window.HDQA_ROOM=(function(){
     var t=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
     if(roomState && !p.self) roomState.textContent = 'غرفة ' + R.code + ' · آخر تحديث من ' + (p.by||'حد') + ' الساعة ' + t;
   }
+  var F={st:'all',area:'all',kind:'all',sev:'all'};
+  function applyFilters(){
+    var cards=[].slice.call(document.querySelectorAll('.fa-item'));
+    cards.forEach(function(c){
+      var ok=(F.st==='all'||c.dataset.st===F.st)&&(F.area==='all'||c.dataset.area===F.area)&&(F.kind==='all'||c.dataset.kind===F.kind)&&(F.sev==='all'||c.dataset.sev===F.sev);
+      c.hidden=!ok;
+    });
+    document.querySelectorAll('[data-fc]').forEach(function(el){
+      var parts=el.dataset.fc.split(':'), g=parts[0], v=parts[1];
+      var n=cards.filter(function(c){
+        if(g!=='st' && F.st!=='all' && c.dataset.st!==F.st) return false;
+        if(g!=='area' && F.area!=='all' && c.dataset.area!==F.area) return false;
+        if(g!=='kind' && F.kind!=='all' && c.dataset.kind!==F.kind) return false;
+        if(g!=='sev' && F.sev!=='all' && c.dataset.sev!==F.sev) return false;
+        return v==='all'||c.dataset[g]===v;
+      }).length;
+      el.textContent=ar(n);
+    });
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest && e.target.closest('.ff-btn'); if(!b) return;
+    F[b.dataset.f]=b.dataset.v;
+    document.querySelectorAll('.ff-btn[data-f="'+b.dataset.f+'"]').forEach(function(x){ x.classList.toggle('on', x===b); });
+    applyFilters();
+  });
   var openMenu=null;
   function closeStMenu(){ if(openMenu){ openMenu.classList.remove('open'); var m=openMenu.querySelector('.st-menu'); if(m) m.hidden=true; openMenu=null; } }
   function placeSt(menu, btn){
