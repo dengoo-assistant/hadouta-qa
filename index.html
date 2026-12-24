@@ -247,6 +247,13 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
 .fa-note{margin:.6rem 0 0;background:var(--sand);border:1px solid #EAD7C7;border-radius:12px;padding:.55rem .7rem;font-size:.85rem;color:#5A3A2A;white-space:pre-wrap}
 .fa-note b{display:block;font-size:.72rem;color:var(--burgundy);margin-bottom:.15rem}
 .fa-img{display:block;width:100%;max-width:520px;border-radius:12px;border:1px solid var(--line);margin:.6rem 0 0}
+.fa-filters{display:flex;flex-direction:column;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.6rem .7rem;margin:0 0 1rem;position:sticky;top:0;z-index:26}
+.ff-group{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.ff-lbl{font-size:.74rem;font-weight:800;color:var(--muted);min-width:3.6rem}
+.ff-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.24rem .6rem;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
+.ff-btn.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.ff-btn b{font-weight:900;opacity:.85}
+@media(max-width:560px){ .fa-filters{padding:.5rem .55rem} .ff-lbl{min-width:3rem;font-size:.7rem} .ff-btn{font-size:.72rem;padding:.22rem .5rem} }
 .fa-ctl{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .2rem}
 .fa-note-edit-l{display:block;margin:.55rem 0 0;font-size:.82rem;font-weight:800;color:var(--burgundy)}
 .fa-note-edit{width:100%;margin-top:.35rem;font-family:inherit;font-size:.9rem;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;min-height:60px;resize:vertical}
@@ -326,7 +333,6 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     </div>
     <div class="frow" role="group" aria-label="الخطورة">
       <button class="fbtn" type="button" data-group="sev" data-value="all" aria-pressed="true">كل الخطورة <small data-count="all"></small></button><button class="fbtn" type="button" data-group="sev" data-value="عالي" aria-pressed="false">عالي <small data-count="عالي"></small></button><button class="fbtn" type="button" data-group="sev" data-value="متوسط" aria-pressed="false">متوسط <small data-count="متوسط"></small></button><button class="fbtn" type="button" data-group="sev" data-value="منخفض" aria-pressed="false">منخفض <small data-count="منخفض"></small></button>
-      <button class="fbtn" type="button" data-group="status" data-value="all" aria-pressed="true">كل الحالات <small data-count="all"></small></button><button class="fbtn" type="button" data-group="status" data-value="جديد" aria-pressed="false">جديد <small data-count="جديد"></small></button><button class="fbtn" type="button" data-group="status" data-value="اتسلّم" aria-pressed="false">اتسلّم <small data-count="اتسلّم"></small></button><button class="fbtn" type="button" data-group="status" data-value="إعادة اختبار" aria-pressed="false">إعادة اختبار <small data-count="إعادة اختبار"></small></button><button class="fbtn" type="button" data-group="status" data-value="لسه فيها مشكلة" aria-pressed="false">رجع <small data-count="لسه فيها مشكلة"></small></button>
     </div>
   </div>
 
@@ -4251,22 +4257,44 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       btn.textContent='عرض المزيد ('+toAr(left)+' كمان)';
     });
     window.__qaFilter=function(k,v){ state[k]=v; render(); };
-    document.querySelectorAll('[data-count]').forEach(function(el){
-      var k=el.dataset.count;
-      var n=cards.filter(function(c){
-        if(k==='all') return true;
-        if(k==='high'||k==='mid'||k==='low') return c.dataset.sev==={high:'عالي',mid:'متوسط',low:'منخفض'}[k];
-        if(k==='site'||k==='dash') return c.dataset.area===k;
-        return c.dataset.kind===k;
-      }).length;
-      el.textContent=toAr(n);
-    });
+    window.__qaCounts();
     document.querySelectorAll('.empty').forEach(function(e){e.hidden=true;});
     if(visible.length===0){
       var t=document.querySelector('.empty'); if(t) t.hidden=false;
     }
   }
   function toAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  window.__qaCounts=function(){
+    var cs=[].slice.call(document.querySelectorAll('.card'));
+    function base(c,skip){
+      return (skip==='area'||state.area==='all'||c.dataset.area===state.area)
+        && (skip==='kind'||state.kind==='all'||c.dataset.kind===state.kind)
+        && (skip==='sev'||state.sev==='all'||c.dataset.sev===state.sev)
+        && (skip==='st'||state.st==='all'||(c.dataset.status||'جديد')===state.st)
+        && (state.dlv==='all'||(state.dlv==='deliver'&&c.dataset.deliver==='1'));
+    }
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var k=el.dataset.count, b=el.parentNode, g=(b&&b.dataset)?b.dataset.group:'';
+      var n=cs.filter(function(c){
+        if(!base(c,g)) return false;
+        if(k==='all') return true;
+        if(g==='sev') return c.dataset.sev===k;
+        if(g==='area') return c.dataset.area===k;
+        if(g==='kind') return c.dataset.kind===k;
+        return true;
+      }).length;
+      el.textContent=toAr(n);
+    });
+    document.querySelectorAll('[data-stn]').forEach(function(el){
+      var v=el.dataset.stn;
+      el.textContent=toAr(cs.filter(function(c){return base(c,'st')&&(c.dataset.status||'جديد')===v;}).length);
+    });
+    var dn=document.getElementById('dlvAllN'), dd=document.getElementById('dlvDeliverN');
+    if(dn) dn.textContent=toAr(cs.filter(function(c){return base(c,'dlv');}).length);
+    if(dd) dd.textContent=toAr(cs.filter(function(c){return base(c,'dlv')&&c.dataset.deliver==='1';}).length);
+    var pc=document.getElementById('pickCount');
+    if(pc) pc.textContent=toAr(cs.filter(function(c){return c.dataset.deliver==='1'&&(state.st==='all'||(c.dataset.status||'جديد')===state.st);}).length);
+  };
   document.querySelectorAll('.fbtn').forEach(function(b){
     b.addEventListener('click',function(){
       var g=b.dataset.group,v=b.dataset.value;
@@ -4450,14 +4478,7 @@ window.HDQA_ROOM=(function(){
       var sec=document.getElementById('resolved');
       if(sec) sec.hidden = rl.querySelectorAll('.card').length===0;
     }
-    document.querySelectorAll('[data-count]').forEach(function(el){
-      var k=el.dataset.count, n2=0;
-      if(k==='all') n2=document.querySelectorAll('.card').length;
-      else if(k==='high'||k==='mid'||k==='low') n2=document.querySelectorAll('.card[data-sev="'+{high:'عالي',mid:'متوسط',low:'منخفض'}[k]+'"]').length;
-      else if(k==='site'||k==='dash') n2=document.querySelectorAll('.card[data-area="'+k+'"]').length;
-      else n2=document.querySelectorAll('.card[data-kind="'+k+'"]').length;
-      el.textContent=ar(n2);
-    });
+    if(window.__qaCounts) window.__qaCounts();
     document.querySelectorAll('[data-status-count]').forEach(function(el){
       var v=el.dataset.statusCount, n3=0;
       document.querySelectorAll('.pick-status').forEach(function(sel){ if(sel.value===v) n3++; });
