@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حدوتة — تيست الموقع والداشبورد</title>
-<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١١٦ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١١٧ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="١١٦ ملاحظة: ١٩ عالي، ٥٧ متوسط، ٤٠ منخفض.">
+<meta property="og:description" content="١١٧ ملاحظة: ١٩ عالي، ٥٨ متوسط، ٤٠ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,10 @@ section{scroll-margin-top:190px}
 .sev-mid{background:var(--warn-soft);color:var(--warn);border-color:#F4DEBE}
 .sev-low{background:#EEF2F6;color:#4A627A;border-color:#DDE6EE}
 .chip.kind{background:var(--rose-soft);color:var(--burgundy)}
+.chip.kind.sec{background:#E8EEFF;color:#1B3FA0;border-color:#C3D2FA;font-weight:800}
+.chip.kind.sec:before{content:'🔒 ';font-size:.72em}
+.fbtn[data-v='سيكيورتي'][aria-pressed='true']{background:#1B3FA0;border-color:#1B3FA0}
+.fbtn[data-v='سيكيورتي']{color:#1B3FA0;border-color:#C3D2FA;background:#F3F6FF}
 .chip.area{background:transparent;color:var(--muted);border-color:var(--line);margin-inline-start:auto}
 .card h3{margin:.15rem 0 .35rem;font-size:1.03rem;line-height:1.5;font-weight:800}
 .screen{display:flex;align-items:center;gap:.35rem;margin:0 0 .7rem;color:var(--muted);font-size:.8rem}
@@ -312,16 +316,17 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
-      <div class="stat"><b>١١٦</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>١١٧</b><span>إجمالي الملاحظات</span></div>
       <div class="stat"><b>١٩</b><span>عالي الخطورة</span></div>
-      <div class="stat"><b>٥٧</b><span>متوسط</span></div>
+      <div class="stat"><b>٥٨</b><span>متوسط</span></div>
       <div class="stat"><b>٤٠</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
-      <span>بج: ٥٩</span>
+      <span>بج: ٦٠</span>
       <span>ملاحظة: ٤٤</span>
       <span>اقتراح: ١٣</span>
-      <span>الموقع: ٦٣</span>
+      <span>سيكيورتي: ٠</span>
+      <span>الموقع: ٦٤</span>
       <span>الداشبورد: ٥٣</span>
     </div>
   </section>
@@ -329,18 +334,17 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   <div class="filters">
     <div class="frow" role="group" aria-label="القسم">
       <button class="fbtn" type="button" data-group="area" data-value="all" aria-pressed="true">الكل <small data-count="all"></small></button><button class="fbtn" type="button" data-group="area" data-value="site" aria-pressed="false">الموقع <small data-count="site"></small></button><button class="fbtn" type="button" data-group="area" data-value="dash" aria-pressed="false">الداشبورد <small data-count="dash"></small></button>
-      <button class="fbtn" type="button" data-group="kind" data-value="all" aria-pressed="true">كل الأنواع <small data-count="all"></small></button><button class="fbtn" type="button" data-group="kind" data-value="بج" aria-pressed="false">بج <small data-count="بج"></small></button><button class="fbtn" type="button" data-group="kind" data-value="ملاحظة" aria-pressed="false">ملاحظة <small data-count="ملاحظة"></small></button><button class="fbtn" type="button" data-group="kind" data-value="اقتراح" aria-pressed="false">اقتراح <small data-count="اقتراح"></small></button>
+      <button class="fbtn" type="button" data-group="kind" data-value="all" aria-pressed="true">كل الأنواع <small data-count="all"></small></button><button class="fbtn" type="button" data-group="kind" data-value="بج" aria-pressed="false">بج <small data-count="بج"></small></button><button class="fbtn" type="button" data-group="kind" data-value="ملاحظة" aria-pressed="false">ملاحظة <small data-count="ملاحظة"></small></button><button class="fbtn" type="button" data-group="kind" data-value="اقتراح" aria-pressed="false">اقتراح <small data-count="اقتراح"></small></button><button class="fbtn" type="button" data-group="kind" data-value="سيكيورتي" aria-pressed="false">سيكيورتي <small data-count="سيكيورتي"></small></button>
     </div>
     <div class="frow" role="group" aria-label="الخطورة">
       <button class="fbtn" type="button" data-group="sev" data-value="all" aria-pressed="true">كل الخطورة <small data-count="all"></small></button><button class="fbtn" type="button" data-group="sev" data-value="عالي" aria-pressed="false">عالي <small data-count="عالي"></small></button><button class="fbtn" type="button" data-group="sev" data-value="متوسط" aria-pressed="false">متوسط <small data-count="متوسط"></small></button><button class="fbtn" type="button" data-group="sev" data-value="منخفض" aria-pressed="false">منخفض <small data-count="منخفض"></small></button>
-      <button class="fbtn" type="button" data-group="status" data-value="all" aria-pressed="true">كل الحالات <small data-count="all"></small></button><button class="fbtn" type="button" data-group="status" data-value="جديد" aria-pressed="false">جديد <small data-count="جديد"></small></button><button class="fbtn" type="button" data-group="status" data-value="اتسلّم" aria-pressed="false">اتسلّم <small data-count="اتسلّم"></small></button><button class="fbtn" type="button" data-group="status" data-value="إعادة اختبار" aria-pressed="false">إعادة اختبار <small data-count="إعادة اختبار"></small></button><button class="fbtn" type="button" data-group="status" data-value="لسه فيها مشكلة" aria-pressed="false">رجع <small data-count="لسه فيها مشكلة"></small></button>
     </div>
   </div>
 
   <p class="note-box empty" hidden>مفيش ملاحظات مطابقة للفلتر ده. جرّب «الكل».</p>
 
   <section id="site">
-    <div class="sec-head"><h2>الموقع</h2><p>hadota-shop.com — ٦٣ ملاحظة · <span data-shown="site">بيظهر ٦</span></p></div>
+    <div class="sec-head"><h2>الموقع</h2><p>hadota-shop.com — ٦٤ ملاحظة · <span data-shown="site">بيظهر ٦</span></p></div>
     <div id="site-list">
 <article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n1">
   <div class="card-top">
@@ -2420,6 +2424,39 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <textarea class="pick-note" rows="2" data-id="site-112" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n117">
+  <div class="card-top">
+    <span class="num">١١٧</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>صفحة البحث بترجع ٤٠٤ — مفيش طريقة يوصل العميل للمنتج بالكود</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الموقع ← البحث</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>كتبت كود منتج موجود ومنشور (QATEST-24) في خانة البحث، وجرّبت أفتح رابط البحث مباشرة /search?q=QATEST-24.</dd></div>
+    <div><dt>المتوقع</dt><dd>صفحة نتائج بحث فيها المنتجات المطابقة، أو على الأقل رسالة «مفيش نتائج» جوه المتجر.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الرابط /search?q=... بيرجع صفحة 404 «الصفحة غير موجودة». يعني العميل اللي معاه كود منتج من كتالوج أو إعلان مش هيقدر يوصله غير لو عنده اللينك الكامل، وأي بحث من برّه المتجر (جوجل أو لينك قديم) بيقع على 404.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-117" data-n="117"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="site-117" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="site-117"></span>
+      <span class="chip back-badge" data-back="site-117" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="site-117" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="site-117" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
 </article></div>
     <button class="more" type="button" data-area="site">عرض المزيد</button>
   </section>
@@ -4258,22 +4295,44 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       btn.textContent='عرض المزيد ('+toAr(left)+' كمان)';
     });
     window.__qaFilter=function(k,v){ state[k]=v; render(); };
-    document.querySelectorAll('[data-count]').forEach(function(el){
-      var k=el.dataset.count;
-      var n=cards.filter(function(c){
-        if(k==='all') return true;
-        if(k==='high'||k==='mid'||k==='low') return c.dataset.sev==={high:'عالي',mid:'متوسط',low:'منخفض'}[k];
-        if(k==='site'||k==='dash') return c.dataset.area===k;
-        return c.dataset.kind===k;
-      }).length;
-      el.textContent=toAr(n);
-    });
+    window.__qaCounts();
     document.querySelectorAll('.empty').forEach(function(e){e.hidden=true;});
     if(visible.length===0){
       var t=document.querySelector('.empty'); if(t) t.hidden=false;
     }
   }
   function toAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  window.__qaCounts=function(){
+    var cs=[].slice.call(document.querySelectorAll('.card'));
+    function base(c,skip){
+      return (skip==='area'||state.area==='all'||c.dataset.area===state.area)
+        && (skip==='kind'||state.kind==='all'||c.dataset.kind===state.kind)
+        && (skip==='sev'||state.sev==='all'||c.dataset.sev===state.sev)
+        && (skip==='st'||state.st==='all'||(c.dataset.status||'جديد')===state.st)
+        && (state.dlv==='all'||(state.dlv==='deliver'&&c.dataset.deliver==='1'));
+    }
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var k=el.dataset.count, b=el.parentNode, g=(b&&b.dataset)?b.dataset.group:'';
+      var n=cs.filter(function(c){
+        if(!base(c,g)) return false;
+        if(k==='all') return true;
+        if(g==='sev') return c.dataset.sev===k;
+        if(g==='area') return c.dataset.area===k;
+        if(g==='kind') return c.dataset.kind===k;
+        return true;
+      }).length;
+      el.textContent=toAr(n);
+    });
+    document.querySelectorAll('[data-stn]').forEach(function(el){
+      var v=el.dataset.stn;
+      el.textContent=toAr(cs.filter(function(c){return base(c,'st')&&(c.dataset.status||'جديد')===v;}).length);
+    });
+    var dn=document.getElementById('dlvAllN'), dd=document.getElementById('dlvDeliverN');
+    if(dn) dn.textContent=toAr(cs.filter(function(c){return base(c,'dlv');}).length);
+    if(dd) dd.textContent=toAr(cs.filter(function(c){return base(c,'dlv')&&c.dataset.deliver==='1';}).length);
+    var pc=document.getElementById('pickCount');
+    if(pc) pc.textContent=toAr(cs.filter(function(c){return c.dataset.deliver==='1'&&(state.st==='all'||(c.dataset.status||'جديد')===state.st);}).length);
+  };
   document.querySelectorAll('.fbtn').forEach(function(b){
     b.addEventListener('click',function(){
       var g=b.dataset.group,v=b.dataset.value;
@@ -4457,14 +4516,7 @@ window.HDQA_ROOM=(function(){
       var sec=document.getElementById('resolved');
       if(sec) sec.hidden = rl.querySelectorAll('.card').length===0;
     }
-    document.querySelectorAll('[data-count]').forEach(function(el){
-      var k=el.dataset.count, n2=0;
-      if(k==='all') n2=document.querySelectorAll('.card').length;
-      else if(k==='high'||k==='mid'||k==='low') n2=document.querySelectorAll('.card[data-sev="'+{high:'عالي',mid:'متوسط',low:'منخفض'}[k]+'"]').length;
-      else if(k==='site'||k==='dash') n2=document.querySelectorAll('.card[data-area="'+k+'"]').length;
-      else n2=document.querySelectorAll('.card[data-kind="'+k+'"]').length;
-      el.textContent=ar(n2);
-    });
+    if(window.__qaCounts) window.__qaCounts();
     document.querySelectorAll('[data-status-count]').forEach(function(el){
       var v=el.dataset.statusCount, n3=0;
       document.querySelectorAll('.pick-status').forEach(function(sel){ if(sel.value===v) n3++; });
