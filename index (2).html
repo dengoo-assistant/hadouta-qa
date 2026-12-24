@@ -1,0 +1,2588 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حدوتة — تيست الموقع والداشبورد</title>
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١١٠ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
+<meta property="og:description" content="١١٠ ملاحظة: ١٩ عالي، ٥٥ متوسط، ٣٦ منخفض.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burgundy:#5A0F2E; --burgundy-2:#7A1740; --plum:#3B0A1E; --rose:#C2386A; --rose-soft:#F7DCE5;
+  --cream:#FFF8F4; --sand:#F5E9DF; --card:#FFFFFF; --ink:#2A0D1A; --muted:#8A6B78; --line:#EDE0D6;
+  --ok:#2E7D5B; --ok-soft:#E6F3EC; --warn:#B96A16; --warn-soft:#FDF0DF; --bad:#B3261E; --bad-soft:#FCE9E7;
+  --shadow:0 1px 2px rgba(42,13,26,.06),0 8px 24px rgba(42,13,26,.06);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:190px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Almarai","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.85}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 2rem);margin-inline:auto}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,248,244,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:.75rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,var(--burgundy),var(--plum));color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05rem;letter-spacing:-.5px;box-shadow:var(--shadow)}
+.brand-txt strong{display:block;font-size:1.02rem;font-weight:800;line-height:1.2}
+.brand-txt span{display:block;font-size:.72rem;color:var(--muted);line-height:1.4}
+.top-meta{margin-inline-start:auto;display:flex;align-items:center;gap:.5rem}
+.pill{font-size:.75rem;padding:.35rem .7rem;border-radius:999px;background:var(--sand);color:var(--burgundy);font-weight:700;white-space:nowrap}
+.pill.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:400}
+nav.jump{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem 0 .6rem;scrollbar-width:none}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump a{flex:0 0 auto;text-decoration:none;font-size:.82rem;font-weight:700;color:var(--muted);padding:.35rem .8rem;border-radius:999px;border:1px solid transparent}
+nav.jump a:hover,nav.jump a.on{background:var(--rose-soft);color:var(--burgundy);border-color:#F0C6D4}
+.hero{margin:1.1rem 0 1.4rem;border-radius:26px;padding:1.6rem 1.4rem;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(120% 120% at 100% 0%,#8C1E4B 0%,var(--burgundy) 45%,var(--plum) 100%)}
+.hero:after{content:"";position:absolute;inset:auto -60px -120px auto;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero h1{margin:.2rem 0 .5rem;font-size:clamp(1.45rem,4.6vw,2.1rem);line-height:1.35;font-weight:800}
+.hero p{margin:0;color:#F3D9E2;font-size:.94rem;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.2rem;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:.6rem .75rem}
+.stat b{display:block;font-size:1.5rem;font-weight:800;line-height:1.1}
+.stat span{font-size:.74rem;color:#F0D2DC}
+.kinds{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;position:relative;z-index:1}
+.kinds span{font-size:.76rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:.25rem .6rem;border-radius:999px}
+.filters{position:sticky;top:104px;z-index:20;background:rgba(255,248,244,.96);backdrop-filter:blur(10px);padding:.7rem 0;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
+.frow{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.frow+.frow{margin-top:.4rem}
+.fbtn{flex:0 0 auto;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--burgundy);background:#fff;border:1px solid var(--line);
+  padding:.45rem .85rem;border-radius:999px;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:.35rem}
+.fbtn small{font-weight:400;color:var(--muted);font-size:.72rem}
+.fbtn[aria-pressed="true"]{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.fbtn[aria-pressed="true"] small{color:#F0CBD8}
+section{margin:1.6rem 0}
+.sec-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.2rem}
+.sec-head h2{margin:0;font-size:1.2rem;font-weight:800}
+.sec-head p{margin:0;color:var(--muted);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem 1rem;margin-bottom:1rem;box-shadow:var(--shadow);scroll-margin-top:190px}
+section{scroll-margin-top:190px}
+.card[hidden]{display:none}
+.card-top{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-bottom:.5rem}
+.num{width:30px;height:30px;border-radius:10px;background:var(--sand);color:var(--burgundy);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.chip{font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;border:1px solid transparent}
+.sev-high{background:var(--bad-soft);color:var(--bad);border-color:#F6CFCB}
+.sev-mid{background:var(--warn-soft);color:var(--warn);border-color:#F4DEBE}
+.sev-low{background:#EEF2F6;color:#4A627A;border-color:#DDE6EE}
+.chip.kind{background:var(--rose-soft);color:var(--burgundy)}
+.chip.area{background:transparent;color:var(--muted);border-color:var(--line);margin-inline-start:auto}
+.card h3{margin:.15rem 0 .35rem;font-size:1.03rem;line-height:1.5;font-weight:800}
+.screen{display:flex;align-items:center;gap:.35rem;margin:0 0 .7rem;color:var(--muted);font-size:.8rem}
+.screen svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;flex:0 0 auto}
+dl{margin:0;display:grid;gap:.55rem}
+dl>div{background:#FCF8F5;border:1px solid #F2E7DE;border-radius:14px;padding:.55rem .7rem}
+dl>div.actual{background:#FFF6F4;border-color:#F6DCD6}
+dt{font-size:.72rem;font-weight:800;color:var(--burgundy);letter-spacing:.2px}
+dd{margin:.1rem 0 0;font-size:.9rem;color:#3A2130}
+.shot{margin:.8rem 0 0}
+.shot-btn{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sand);cursor:zoom-in}
+.shot-btn img{width:100%;height:auto}
+.zoom{position:absolute;inset-inline-start:.6rem;bottom:.6rem;background:rgba(42,13,26,.78);color:#fff;font-size:.72rem;padding:.25rem .6rem;border-radius:999px}
+figcaption{margin-top:.4rem;font-size:.76rem;color:var(--muted)}
+.more{display:block;width:100%;font-family:inherit;font-size:.9rem;font-weight:800;color:var(--burgundy);background:#fff;border:1px dashed #E2C9B9;border-radius:16px;padding:.85rem;cursor:pointer;min-height:48px}
+.more:hover{background:#FFF3EE}
+.works-grid{display:grid;gap:1rem}
+.works-block{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.works-block h3{margin:0 0 .5rem;font-size:.98rem;font-weight:800;color:var(--burgundy)}
+ul.works{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+ul.works li{display:flex;gap:.5rem;font-size:.88rem;line-height:1.75}
+.tick{flex:0 0 auto;width:22px;height:22px;border-radius:8px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:.2rem}
+ul.untested{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+ul.untested li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.65rem .8rem;font-size:.86rem}
+ul.untested li strong{display:block;color:var(--burgundy);font-size:.86rem}
+ul.untested li span{color:var(--muted);font-size:.82rem}
+.note-box{background:var(--sand);border:1px solid #EAD7C7;border-radius:var(--radius);padding:.9rem 1rem;font-size:.85rem;color:#5A3A2A}
+footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:center;line-height:1.9}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(20,6,12,.9);display:none;place-items:center;padding:1rem}
+.lightbox.on{display:grid}
+.lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
+.lightbox button{position:absolute;top:1rem;inset-inline-end:1rem;background:#fff;border:0;border-radius:12px;padding:.6rem .9rem;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;min-height:44px}
+@media (min-width:720px){
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .card{padding:1.25rem 1.3rem}
+  body{font-size:16.5px}
+}
+@media (min-width:960px){
+  .card h3{font-size:1.1rem}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-items:start}
+}
+@media (max-width:640px){
+  header.top{position:static}
+  .top-in{padding:.55rem 0}
+  .brand-mark{width:38px;height:38px;border-radius:12px;font-size:.95rem}
+  nav.jump{padding-bottom:.45rem}
+  html{scroll-padding-top:120px}
+  .card,section{scroll-margin-top:120px}
+  .filters{top:0;padding:.55rem 0;margin-bottom:1.15rem}
+  .frow{flex-wrap:wrap;overflow:visible}
+  .fbtn{font-size:.76rem;padding:.35rem .6rem;min-height:34px}
+  .fbtn small{font-size:.68rem}
+  .hero{margin:.9rem 0 1rem}
+}
+@media (max-width:420px){
+  .hero{padding:1.3rem 1rem;border-radius:20px}
+  .card{padding:.9rem .8rem}
+  dd{font-size:.87rem}
+  .brand-txt span{display:none}
+  .top-meta .pill.ghost{display:none}
+  .stats{gap:.45rem}
+  .stat b{font-size:1.3rem}
+}
+.pick{margin-top:.85rem;border-top:1px dashed var(--line);padding-top:.7rem;display:grid;gap:.45rem}
+.pick-l{display:inline-flex;align-items:center;gap:.5rem;font-size:.86rem;font-weight:800;color:var(--burgundy);cursor:pointer;min-height:44px}
+.pick-l input{width:22px;height:22px;accent-color:var(--burgundy);cursor:pointer;margin:0}
+.pick-note{width:100%;font-family:inherit;font-size:.85rem;line-height:1.7;color:var(--ink);background:#FCF8F5;border:1px solid #F2E7DE;border-radius:12px;padding:.5rem .6rem;resize:vertical;min-height:52px}
+.pick-note:focus{outline:2px solid var(--burgundy);outline-offset:1px}
+.card.picked{border-color:#E7B9C8;box-shadow:0 6px 18px rgba(140,30,75,.10)}
+.pick-pill{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;background:var(--burgundy);color:#fff;font-size:.76rem;font-weight:800;padding:.4rem .7rem;border-radius:999px;white-space:nowrap}
+.pick-pill b{background:rgba(255,255,255,.22);border-radius:999px;padding:0 .35rem;min-width:1.1rem;text-align:center}
+.pick-pill.zero{background:var(--sand);color:var(--burgundy)}
+.fa-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.2rem}
+.fa-btn{font-family:inherit;font-size:.86rem;font-weight:800;border-radius:999px;padding:.6rem 1rem;min-height:44px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--burgundy)}
+.fa-btn.primary{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.fa-btn.danger{color:#B3261E;border-color:#F1CFCB}
+.fa-btn:active{transform:translateY(1px)}
+.fa-share{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:var(--rose-soft);border:1px solid #F0C6D4;border-radius:14px;padding:.6rem .8rem;margin:0 0 1rem;font-size:.84rem;font-weight:700;color:var(--burgundy)}
+.fa-import{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.9rem;margin:0 0 1rem}
+.fa-import p{margin:0 0 .5rem;font-size:.85rem;color:var(--muted)}
+.fa-import textarea{width:100%;font-family:inherit;font-size:.82rem;border:1px solid var(--line);border-radius:10px;padding:.5rem;min-height:90px;direction:ltr;text-align:left}
+.fa-empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:1.4rem 1.1rem;text-align:center;color:var(--muted);font-size:.9rem}
+.fa-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin-bottom:.9rem;box-shadow:var(--shadow)}
+.fa-item h3{margin:.15rem 0 .4rem;font-size:1.02rem;line-height:1.5;font-weight:800}
+.fa-note{margin:.6rem 0 0;background:var(--sand);border:1px solid #EAD7C7;border-radius:12px;padding:.55rem .7rem;font-size:.85rem;color:#5A3A2A;white-space:pre-wrap}
+.fa-note b{display:block;font-size:.72rem;color:var(--burgundy);margin-bottom:.15rem}
+.fa-img{display:block;width:100%;max-width:520px;border-radius:12px;border:1px solid var(--line);margin:.6rem 0 0}
+.fa-steps{margin:.35rem 0 0;font-size:.86rem;color:#3A2A2E;line-height:1.8}
+@media(max-width:420px){ .pick-pill{font-size:.72rem;padding:.35rem .55rem} }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <a class="brand" href="#top">
+        <span class="brand-mark">ح</span>
+        <span class="brand-txt"><strong>حدوتة</strong><span>تيست الموقع والداشبورد</span></span>
+      </a>
+      <div class="top-meta">
+        <span class="pill">٢٣ ديسمبر ٢٠٢٦</span>
+        <a class="pick-pill zero" id="pickPill" href="for-agent.html">للتسليم <b id="pickCount">٠</b></a>
+        <span class="pill ghost">نسخة محدّثة</span>
+      </div>
+    </div>
+    <nav class="jump" aria-label="أقسام التقرير">
+      <a href="#summary">الحصيلة</a>
+      <a href="#site">الموقع</a>
+      <a href="#dash">الداشبورد</a>
+      <a href="#works">شغال كويس</a>
+      <a href="#untested">لم يُختبر</a>
+      <a href="for-agent.html">For agent</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero" id="summary">
+    <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
+    <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
+    <div class="stats">
+      <div class="stat"><b>١١٠</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>١٩</b><span>عالي الخطورة</span></div>
+      <div class="stat"><b>٥٥</b><span>متوسط</span></div>
+      <div class="stat"><b>٣٦</b><span>منخفض</span></div>
+    </div>
+    <div class="kinds">
+      <span>بج: ٥٦</span>
+      <span>ملاحظة: ٤١</span>
+      <span>اقتراح: ١٣</span>
+      <span>الموقع: ٦٢</span>
+      <span>الداشبورد: ٤٨</span>
+    </div>
+  </section>
+
+  <div class="filters">
+    <div class="frow" role="group" aria-label="القسم">
+      <button class="fbtn" type="button" data-group="area" data-value="all" aria-pressed="true">الكل <small data-count="all"></small></button><button class="fbtn" type="button" data-group="area" data-value="site" aria-pressed="false">الموقع <small data-count="site"></small></button><button class="fbtn" type="button" data-group="area" data-value="dash" aria-pressed="false">الداشبورد <small data-count="dash"></small></button>
+      <button class="fbtn" type="button" data-group="kind" data-value="all" aria-pressed="true">كل الأنواع <small data-count="all"></small></button><button class="fbtn" type="button" data-group="kind" data-value="بج" aria-pressed="false">بج <small data-count="بج"></small></button><button class="fbtn" type="button" data-group="kind" data-value="ملاحظة" aria-pressed="false">ملاحظة <small data-count="ملاحظة"></small></button><button class="fbtn" type="button" data-group="kind" data-value="اقتراح" aria-pressed="false">اقتراح <small data-count="اقتراح"></small></button>
+    </div>
+    <div class="frow" role="group" aria-label="الخطورة">
+      <button class="fbtn" type="button" data-group="sev" data-value="all" aria-pressed="true">كل الخطورة <small data-count="all"></small></button><button class="fbtn" type="button" data-group="sev" data-value="عالي" aria-pressed="false">عالي <small data-count="عالي"></small></button><button class="fbtn" type="button" data-group="sev" data-value="متوسط" aria-pressed="false">متوسط <small data-count="متوسط"></small></button><button class="fbtn" type="button" data-group="sev" data-value="منخفض" aria-pressed="false">منخفض <small data-count="منخفض"></small></button>
+    </div>
+  </div>
+
+  <p class="note-box empty" hidden>مفيش ملاحظات مطابقة للفلتر ده. جرّب «الكل».</p>
+
+  <section id="site">
+    <div class="sec-head"><h2>الموقع</h2><p>hadota-shop.com — ٦٢ ملاحظة · <span data-shown="site">بيظهر ٦</span></p></div>
+    <div id="site-list">
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n1">
+  <div class="card-top">
+    <span class="num">١</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>لا توجد صفحات سياسات ولا شروط استخدام ولا تواصل</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الموقع بالكامل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت الروابط المتوقعة في أي متجر: عن المتجر، اتصل بنا، سياسة الخصوصية، الشروط، الأسئلة الشائعة، وتتبع الطلب.</dd></div>
+    <div><dt>المتوقع</dt><dd>صفحة لكل واحدة منها، وروابط لها في تذييل الموقع.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كل هذه المسارات ترجع صفحة 404. سياسة الخصوصية الوحيدة موجودة داخل تبويب «حسابك» بعد تسجيل الدخول، أي أنها غير متاحة لزائر لم يشترِ بعد، ولا توجد صفحة لسياسة الاستبدال والاسترجاع رغم ذكرها في التذييل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-1" data-n="1"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-1" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="1"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders.webp" alt="لا توجد صفحات سياسات ولا شروط استخدام ولا تواصل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>سياسة الخصوصية تظهر كأحد تبويبات الحساب بعد تسجيل الدخول، وليست صفحة عامة.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n2">
+  <div class="card-top">
+    <span class="num">٢</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>خطأ React #418 (اختلاف بين HTML الآتي من السيرفر وما يرسمه المتصفح)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>كل الصفحات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت الرئيسية والمتجر وصفحة منتج وصفحة قسم، وقرأت رسائل الكونسول في كل صفحة.</dd></div>
+    <div><dt>المتوقع</dt><dd>كونسول نظيف بدون أخطاء.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>أربعة أخطاء React #418 في كل صفحة مفحوصة، مع رسائل console.log من كود الإنتاج («mn-card-img is-ready» وغيرها). الأثر: إعادة رسم كامل الصفحة بعد التحميل، ووميض في الأسعار والعدادات، واحتمال اختلاف ما تراه محركات البحث عن الصفحة الحقيقية.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-2" data-n="2"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-2" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n3">
+  <div class="card-top">
+    <span class="num">٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>عنوان التبويب والرابط لا يتغيران في صفحات الطلب</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب وتأكيد الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>من صفحة المنتج «روج مخملي بحكاية» ضغطت «إتمام الطلب»، ثم أكملت طلبًا حتى شاشة التأكيد.</dd></div>
+    <div><dt>المتوقع</dt><dd>عنوان تبويب يعبّر عن الصفحة الحالية، ورابط مستقل لكل خطوة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>العنوان بقي «روج مخملي بحكاية | حدوتة» في شاشة إتمام الطلب وشاشة التأكيد، والرابط أصبح /shop#/checkout، أي أن صفحات الطلب ليست صفحات مستقلة ولا يمكن مشاركتها أو فهرستها.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-3" data-n="3"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-3" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="3"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/order-confirmation.webp" alt="عنوان التبويب والرابط لا يتغيران في صفحات الطلب" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>شاشة التأكيد تعمل وتصدر رقم طلب صحيح، لكن عنوان التبويب بقي عنوان صفحة المنتج.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n4">
+  <div class="card-top">
+    <span class="num">٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>لا يوجد «نسيت كلمة المرور»</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نافذة تسجيل الدخول</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت «تسجيل الدخول» وقرأت النموذج كاملًا، ثم جربت بريدًا وكلمة مرور غير صحيحة.</dd></div>
+    <div><dt>المتوقع</dt><dd>رابط لاستعادة كلمة المرور، أو أي طريق بديل للعميل الذي نسيها.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>لا يوجد أي رابط استعادة. العميل الذي نسي كلمة المرور لا يستطيع الوصول لطلباته مرة أخرى إلا بإنشاء حساب جديد ببريد آخر. رسالة الخطأ نفسها واضحة وصحيحة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-4" data-n="4"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-4" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="4"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/login-modal.webp" alt="لا يوجد «نسيت كلمة المرور»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>النموذج كامل: بريد وكلمة مرور وزر دخول، بلا رابط استعادة.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n5">
+  <div class="card-top">
+    <span class="num">٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>لا يوجد تتبع للطلب، وكارت الطلب داخل الحساب غير قابل للفتح</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>تأكيد الطلب و«طلباتي»</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أكملت طلبًا كزائر، ثم أنشأت حسابًا بنفس رقم الهاتف، وفتحت تبويب «طلباتي».</dd></div>
+    <div><dt>المتوقع</dt><dd>صفحة تتبع برقم الطلب، وعلى الأقل تفاصيل الطلب عند الضغط عليه.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>شاشة التأكيد تعرض الرقم والإجمالي فقط بلا أي طريق للتتبع. الطلب ظهر في «طلباتي» كبطاقة غير قابلة للفتح وبحالة «تم التسجيل»، وهي صياغة غير مفهومة للعميل. لاحظت أيضًا أن ١٦٠ نقطة احتُسبت للطلب الذي تم قبل إنشاء الحساب، وهذا يحتاج تأكيد أنه سلوك مقصود.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-5" data-n="5"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-5" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="5"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders.webp" alt="لا يوجد تتبع للطلب، وكارت الطلب داخل الحساب غير قابل للفتح" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الطلب مرتبط بالحساب بعد إنشائه بنفس رقم الهاتف، لكن البطاقة لا تُفتح.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n6">
+  <div class="card-top">
+    <span class="num">٦</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>اختيار الدرجة لا يغيّر صورة المنتج</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>صفحة المنتج</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>في صفحة «روج مخملي بحكاية» اخترت الدرجة «توتي» بعد أن كانت «وردة»، وراقبت الصورة الرئيسية.</dd></div>
+    <div><dt>المتوقع</dt><dd>تتغير الصورة الرئيسية إلى لون الدرجة المختارة، خصوصًا أن الشريط المصغر يعرض ثلاثة ألوان مختلفة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الصورة بقيت كما هي، والتغيير الوحيد هو تمييز الزر المختار. النتيجة أن العميل لا يرى اللون الذي سيشتريه.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-6" data-n="6"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-6" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="6"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/product-desktop.webp" alt="اختيار الدرجة لا يغيّر صورة المنتج" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>ثلاث درجات معروضة، وصورة واحدة لا تتبدل مع الاختيار.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" id="n7">
+  <div class="card-top">
+    <span class="num">٧</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>السلة لا تعرض الإجمالي النهائي</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>السلة الجانبية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أضفت منتجًا وزدت الكمية إلى خمس قطع، ثم فتحت السلة على الديسكتوب والموبايل.</dd></div>
+    <div><dt>المتوقع</dt><dd>سطر «الإجمالي» أسفل الشحن، حتى لا يضطر العميل لحسابه بنفسه.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>تعرض السلة الإجمالي الفرعي والشحن فقط، والإجمالي يظهر لأول مرة في صفحة إتمام الطلب. حساب الشحن نفسه صحيح: ٦٠ جنيهًا تحت ١٥٠٠، ومجاني عند ١٦٠٠.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-7" data-n="7"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-7" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="7"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/cart-desktop.webp" alt="السلة لا تعرض الإجمالي النهائي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الإجمالي الفرعي والشحن ظاهران، وسطر الإجمالي غائب.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" id="n8">
+  <div class="card-top">
+    <span class="num">٨</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>رسالة «أُضيف إلى السلة» تغطي أول منتج</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>السلة على الموبايل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أضفت منتجًا من صفحة المنتج على شاشة بعرض ٣٩٠ بكسل.</dd></div>
+    <div><dt>المتوقع</dt><dd>الرسالة تظهر في مساحة لا تحجب المحتوى.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الرسالة تغطي اسم المنتج والسعر داخل السلة لعدة ثوانٍ.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-8" data-n="8"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-8" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="8"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-cart.webp" alt="رسالة «أُضيف إلى السلة» تغطي أول منتج" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الرسالة أعلى السلة تتداخل مع صف المنتج الأول.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" id="n9">
+  <div class="card-top">
+    <span class="num">٩</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>عنوان القسم يتداخل مع صورة الغلاف</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>صفحة القسم على الموبايل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة قسم «الشفايف» على شاشة بعرض ٣٩٠ بكسل.</dd></div>
+    <div><dt>المتوقع</dt><dd>عنوان القسم داخل الغلاف أو أسفله بمسافة واضحة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كلمة «الشفايف» تجلس على الحافة السفلية للصورة وتُقص مع بداية المحتوى التالي.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-9" data-n="9"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-9" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="9"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-category.webp" alt="عنوان القسم يتداخل مع صورة الغلاف" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>العنوان يخرج من حدود صورة الغلاف.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n10">
+  <div class="card-top">
+    <span class="num">١٠</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>السعر بعيد عن اسم المنتج، والكلمة المبحوث عنها غير مظللة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نافذة البحث</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>بحثت عن «روج» ثم عن كلمة لا وجود لها.</dd></div>
+    <div><dt>المتوقع</dt><dd>السعر بجوار اسم المنتج، وتظليل الكلمة المطابقة داخل النتيجة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>السعر يظهر في الطرف الآخر من الصف بعيدًا عن الاسم، والكلمة غير مظللة. النتائج نفسها صحيحة: ستة منتجات لـ«روج»، ورسالة «لا توجد نتائج» تظهر بشكل سليم.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-10" data-n="10"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-10" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="10"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/search-results.webp" alt="السعر بعيد عن اسم المنتج، والكلمة المبحوث عنها غير مظللة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>ست نتائج صحيحة، لكن الصف يقرأ كأن السعر منفصل عن المنتج.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n11">
+  <div class="card-top">
+    <span class="num">١١</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صياغة عربية غير متسقة وعدّاد بصيغة خاطئة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الرئيسية وصفحة القسم</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قرأت نصوص الرئيسية وصفحة القسم والتذييل.</dd></div>
+    <div><dt>المتوقع</dt><dd>عربية فصيحة ومتسقة في كل الصفحات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>عدّاد قسم الهدايا مكتوب «منتجين» بدل «منتجان». نص غلاف قسم الشفايف «كل منتجات قسم الشفايف من حدوتة، مع الدفع عند الاستلام» جملة ضعيفة. وصف المتجر يختلف بين الرئيسية («عطور ومستحضرات تجميل وفرش وهدايا») وغلاف المتجر («عطور ومكياج وفرش وهدايا») لنفس المعنى.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-11" data-n="11"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-11" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="11"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-category.webp" alt="صياغة عربية غير متسقة وعدّاد بصيغة خاطئة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>نص الغلاف كما يظهر على الموبايل.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n12">
+  <div class="card-top">
+    <span class="num">١٢</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>شاشة تحميل كاملة قبل ظهور أي محتوى</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المتجر</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت /shop أكثر من مرة على اتصال سريع.</dd></div>
+    <div><dt>المتوقع</dt><dd>هيكل الصفحة يظهر أولًا ثم تمتلئ المنتجات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>شعار وحده في منتصف شاشة فارغة لأكثر من ثانيتين قبل ظهور المتجر، والقراءة الأولى للصفحة ترجع فارغة. المنتجات نفسها تُحمّل كسولًا بشكل سليم بعد ذلك.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-12" data-n="12"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-12" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="12"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-loading.webp" alt="شاشة تحميل كاملة قبل ظهور أي محتوى" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>أول ما يراه الزائر عند فتح المتجر.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n13">
+  <div class="card-top">
+    <span class="num">١٣</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صور المنتجات تُخدم من دومين لوحة التحكم</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>كل الصفحات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فحصت مصادر الصور في الصفحة الرئيسية والمتجر.</dd></div>
+    <div><dt>المتوقع</dt><dd>صور المتجر من دومين المتجر أو من خدمة صور مخصصة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كل صور المنتجات تُحمّل من app.hadota-shop.com، وهو دومين لوحة التحكم. الملفات بامتداد .jpg لكنها ترجع image/webp. يعمل حاليًا، لكنه يربط سرعة المتجر واستقراره بدومين الإدارة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-13" data-n="13"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-13" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="13"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-desktop.webp" alt="صور المنتجات تُخدم من دومين لوحة التحكم" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الصور تُعرض بشكل سليم، والمشكلة في مصدرها لا في ظهورها.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n14">
+  <div class="card-top">
+    <span class="num">١٤</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>تبويب «طلباتي» يعلق على «جارٍ تحميل طلباتك…» ولا يعرض الطلبات</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الحساب ← طلباتي</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>سجلت الدخول بحساب العميل، وفتحت تبويب «طلباتي» في الحساب، وانتظرت أكثر من عشر ثوانٍ، وأعدت تحميل الصفحة وكررت المحاولة.</dd></div>
+    <div><dt>المتوقع</dt><dd>تظهر قائمة طلبات العميل وحالة كل طلب.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>التبويب يظل على «جارٍ تحميل طلباتك…» إلى ما لا نهاية، بلا رسالة خطأ وبلا زر إعادة محاولة، فلا يجد العميل طلباته إطلاقًا. (في جلسة سابقة من نفس اليوم كان الكارت يظهر، أي أن العطل متقطع ويظهر بعد تغيير حالة الطلب من الداشبورد.)</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-14" data-n="14"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-14" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="14"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/account-orders-loading.webp" alt="تبويب «طلباتي» يعلق على «جارٍ تحميل طلباتك…» ولا يعرض الطلبات" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>لا مؤشر خطأ ولا مهلة: التحميل يستمر بلا نهاية.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="عالي" id="n32">
+  <div class="card-top">
+    <span class="num">٣٢</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صفحة «تتبع طلبك» برقم الطلب والموبايل من غير تسجيل دخول</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الموقع بالكامل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>جرّبت أوصل لحالة طلبي كزائر عندي رقم الطلب بس.</dd></div>
+    <div><dt>المتوقع</dt><dd>صفحة تتبع بسيطة: رقم الطلب + رقم الموبايل، تعرض الحالة وخطوات الشحن.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>لا توجد أي وسيلة لتتبع الطلب غير تسجيل الدخول، وتبويب «طلباتي» نفسه عالق على التحميل. الأغلب إن العميل هيسأل على واتساب أو فيسبوك عن كل أوردر، وده شغل يدوي على الفريق.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-32" data-n="32"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-32" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="عالي" id="n33">
+  <div class="card-top">
+    <span class="num">٣٣</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>وسيلة تواصل واضحة: واتساب عائم أو صفحة «اتصل بنا»</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الموقع بالكامل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>دورت على أي وسيلة تواصل غير رابط فيسبوك في التذييل.</dd></div>
+    <div><dt>المتوقع</dt><dd>زرار واتساب عائم أو صفحة تواصل فيها رقم وتليفون وإيميل، مع مواعيد الرد.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>مفيش أي وسيلة تواصل داخل المتجر، وإيميل وتليفون الدعم في إعدادات الداشبورد فاضيين أصلًا. أول سؤال بعد أي مشكلة هيبقى «أكلم مين؟».</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-33" data-n="33"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-33" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" id="n34">
+  <div class="card-top">
+    <span class="num">٣٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>شريط سلة ثابت في الموبايل فيه الإجمالي وزر الإتمام</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>السلة وإتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت السلة على ٣٩٠ بكسل وأنا في نص الصفحة.</dd></div>
+    <div><dt>المتوقع</dt><dd>شريط سفلي ثابت: عدد القطع + الإجمالي + «إتمام الطلب».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الإجمالي غير معروض أصلًا في السلة، وزر الإتمام تحت آخر صنف، فالعميل لازم يمرّر لآخر الصفحة عشان يعرف الإجمالي أو يكمّل. شريط ثابت بيقلل التشتت وبيرفع نسبة إتمام الطلب.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-34" data-n="34"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-34" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="34"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-cart.webp" alt="شريط سلة ثابت في الموبايل فيه الإجمالي وزر الإتمام" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" id="n35">
+  <div class="card-top">
+    <span class="num">٣٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>«كمّل اللوك» تحت المنتج بدل الفراغ</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>صفحة المنتج</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة منتج وراجعت المساحة تحت الوصف.</dd></div>
+    <div><dt>المتوقع</dt><dd>٣ منتجات مقترحة من نفس القسم أو من نفس الدرجة اللونية.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>المساحة تحت المنتج فاضية تمامًا بعد الوصف. أي متجر ميكاب بيبيع باقة مش منتج واحد، وده أرخص مكان لزيادة متوسط الطلب.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-35" data-n="35"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-35" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" id="n36">
+  <div class="card-top">
+    <span class="num">٣٦</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>إظهار آخر الكميات و«نفد» بشكل صريح</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>صفحة المنتج</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت منتجات مخزونها قليل ومنتج مخزونه صفر.</dd></div>
+    <div><dt>المتوقع</dt><dd>عند آخر ٥ قطع تظهر رسالة «باقي ٤ قطع»، والمنتج النافد يظهر بشريط «نفد» وزرار «عرّفني لما يرجع».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>المنتج بيظهر عادي جدًا لحد ما الكمية تخلص، وبعدها بيختفي من غير أي إشارة. ده بيخسر عميل كان مستعد يشتري.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-36" data-n="36"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-36" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" id="n37">
+  <div class="card-top">
+    <span class="num">٣٧</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>تطبيع البحث العربي وإبراز الكلمة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>البحث</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>بحثت بكلمات فيها همزات وتاء مربوطة وأسماء عربية.</dd></div>
+    <div><dt>المتوقع</dt><dd>البحث يتجاهل الهمزات والتاء المربوطة والتشكيل، ويبرز الكلمة المطابقة، ويرتب النتائج بالأقرب.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>البحث بيعتمد على التطابق الحرفي تقريبًا، ونتائج البحث مش فيها إبراز للكلمة، والسعر بعيد عن اسم المنتج. عميل بيكتب «روج» أو «رُوج» المفروض يوصل لنفس الحاجة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-37" data-n="37"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-37" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="37"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/search-results.webp" alt="تطبيع البحث العربي وإبراز الكلمة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="متوسط" id="n38">
+  <div class="card-top">
+    <span class="num">٣٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صفحات المحتوى اللي التذييل بيوعد بها</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>التذييل والتنقل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت روابط التذييل واحد واحد.</dd></div>
+    <div><dt>المتوقع</dt><dd>«عن حدوتة»، «الاستبدال والاسترجاع»، «سياسة الخصوصية»، «الأسئلة الشائعة» كصفحات حقيقية.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>التذييل بيربط لصفحات مش موجودة، وده بيكسر ثقة العميل وبيمنع المحتوى إنه يظهر في جوجل. أسهل مكسب في المشروع كله.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-38" data-n="38"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-38" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="منخفض" id="n39">
+  <div class="card-top">
+    <span class="num">٣٩</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صور المنتجات من دومين الموقع بصيغة حديثة وأحجام متعددة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الأداء والصور</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت مصادر صور المنتجات من الشبكة.</dd></div>
+    <div><dt>المتوقع</dt><dd>الصور تخرج من دومين المتجر نفسه، WebP/AVIF، وبأحجام مناسبة للموبايل والديسكتوب.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الصور بتتخدم من دومين لوحة التحكم، من غير نسخ مصغّرة، فكل موبايل بينزّل صورة بحجم الديسكتوب. ده أبطأ تحميل وأسوأ نتيجة في جوجل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-39" data-n="39"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-39" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="39"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/shop-desktop.webp" alt="صور المنتجات من دومين الموقع بصيغة حديثة وأحجام متعددة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="site" data-kind="اقتراح" data-sev="منخفض" id="n40">
+  <div class="card-top">
+    <span class="num">٤٠</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>«باقي X جنيه وتاخد شحن مجاني»</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>السلة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>جربت سلة قيمتها أقل من ١٥٠٠ جنيه.</dd></div>
+    <div><dt>المتوقع</dt><dd>شريط يقول الفرق المتبقي للشحن المجاني مع شريط تقدّم.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الشحن المجاني مذكور في الشريط العلوي بس، ومش بيقول للعميل هو ناقص كام. الرسالة دي بترفع متوسط الطلب بشكل ملموس.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-40" data-n="40"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-40" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="40"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/cart-desktop.webp" alt="«باقي X جنيه وتاخد شحن مجاني»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n47">
+  <div class="card-top">
+    <span class="num">٤٧</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صورة مكسورة في قسم الأكثر طلباً (/assets/p-h3.jpg)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الصفحة الرئيسية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت الرئيسية ورصدت الصور اللي معهاش أبعاد محمّلة (naturalWidth = 0)، وبعدها طلبت المسار مباشرة.</dd></div>
+    <div><dt>المتوقع</dt><dd>كل صورة في الرئيسية تتحمل من نفس السيرفر أو من مسار موجود.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>صورة واحدة مسارها /assets/p-h3.jpg بترجع ملف مش صورة (المتصفح بيعرضها مكسورة)، بينما باقي الصور بتتحمل من app.hadota-shop.com/photos. أول صورة في قسم «الأكثر طلباً» ممكن تظهر مكسورة عند أي زائر.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-47" data-n="47"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-47" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n48">
+  <div class="card-top">
+    <span class="num">٤٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>«دمياط» مكررة مرتين في قائمة المحافظات</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت اختيار المحافظة في صفحة الطلب وعددت الخيارات.</dd></div>
+    <div><dt>المتوقع</dt><dd>٢٧ محافظة، كل واحدة مرة واحدة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>القائمة فيها ٢٨ خيار لأن «دمياط» موجودة في الأول وفي السابع. العميل ممكن يختار نفس المحافظة مرتين ويشك إن فيه فرق.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-48" data-n="48"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-48" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n49">
+  <div class="card-top">
+    <span class="num">٤٩</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>رقم الموبايل بالأرقام العربية مرفوض برسالة عامة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>كتبت ٠١٠٠٠٠٠٠٠٠٠ (أرقام عربية) في خانة الهاتف وضغطت تأكيد الطلب.</dd></div>
+    <div><dt>المتوقع</dt><dd>يتقبل الأرقام العربية زي الإنجليزية، أو على الأقل يوضح الصيغة المطلوبة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>رسالة «أدخل رقم هاتف صحيح» فقط، بدون أي توضيح. أغلب العملاء على كيبورد عربي هيكتبوا أرقام عربية، وهيفضلوا يحاولوا من غير ما يعرفوا السبب.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-49" data-n="49"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-49" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n50">
+  <div class="card-top">
+    <span class="num">٥٠</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>إرسال الطلب بيفشل ويقول للعميل «انقطع الاتصال»</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أرسلت طلب كامل ببيانات صحيحة ٣ مرات متتالية، ورصدت الطلب الشبكي من داخل الصفحة.</dd></div>
+    <div><dt>المتوقع</dt><dd>الطلب يتسجل، أو رسالة توضح إن فيه مشكلة في المتجر مع إعادة محاولة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الطلب على /api/v1/orders بيفضل معلّق حوالي ١٠ ثوانٍ وبعدها يفشل، والرسالة اللي بتظهر للعميل «انقطع الاتصال قبل تسجيل الطلب» رغم إن النت كان شغال. بعد دقيقتين نفس الطلب نجح ٣ مرات، يعني المشكلة عدم ثبات في السيرفر، لكن اللي بيشوفه العميل إن اتصاله هو اللي وحش.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-50" data-n="50"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-50" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n51">
+  <div class="card-top">
+    <span class="num">٥١</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>السلة بدون إجمالي نهائي وبدون تعديل كمية</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>السلة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت السلة وفيها صنفين وضغطت على كل عناصرها.</dd></div>
+    <div><dt>المتوقع</dt><dd>إجمالي نهائي (مع الشحن) وزر + و− لكل صنف.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>السلة بتعرض «الإجمالي الفرعي» و«الشحن» وبعدهم زرار إتمام الطلب، لكن مفيش سطر «الإجمالي». وتعديل الكمية متاح في صفحة المنتج فقط؛ جوه السلة مفيش غير «حذف»، فالعميل اللي عايز ٣ بدل ١ لازم يرجع للمنتج.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-51" data-n="51"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-51" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" id="n52">
+  <div class="card-top">
+    <span class="num">٥٢</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>نفس الصورة مستخدمة لثلاث أقسام (العطور، الفرش، الهدايا)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الصفحة الرئيسية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت صور كروت الأقسام الستة في الرئيسية.</dd></div>
+    <div><dt>المتوقع</dt><dd>صورة مختلفة لكل قسم.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>العطور والفرش والأدوات والهدايا كلهم بيستخدموا نفس الصورة p-h6.jpg، فالعميل بيفتكر إنه نفس القسم متكرر.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-52" data-n="52"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-52" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" id="n53">
+  <div class="card-top">
+    <span class="num">٥٣</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>خطأ لغوي: «منتجين» بدل «منتجان» في كارت الهدايا</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الصفحة الرئيسية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قرأت عدّاد المنتجات تحت كل كارت قسم.</dd></div>
+    <div><dt>المتوقع</dt><dd>«منتجان» للمثنى.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الكارت مكتوب فيه «منتجين» لعدد ٢، وباقي الكروت مكتوبة صح «٥ منتجات / ٤ منتجات».</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-53" data-n="53"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-53" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n54">
+  <div class="card-top">
+    <span class="num">٥٤</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>نقاط الولاء معروضة بدون أي تفسير</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>صفحة المنتج والحساب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قرأت «تكسب ٣٢ نقطة على كل طلب» في صفحة المنتج، و«نقاطك ٢٣٩» في حسابي.</dd></div>
+    <div><dt>المتوقع</dt><dd>شرح مختصر: النقطة بكام، وإمتى تُستخدم، وفي صفحة مستقلة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>النقاط بتظهر في مكانين ومفيش أي صفحة أو رابط يوضح قيمتها أو طريقة استبدالها، فالعميل مش هيفهم يستفيد بيها إزاي.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-54" data-n="54"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-54" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n55">
+  <div class="card-top">
+    <span class="num">٥٥</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>الرجوع من صفحة المنتج بيفقد مكانك في قائمة المتجر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المتجر</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت المتجر، نزلت لقسم تاني، دخلت منتج، وضغطت رجوع في المتصفح.</dd></div>
+    <div><dt>المتوقع</dt><dd>ترجع لنفس مكانك في القائمة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>ترجع لأول القائمة (scroll = 0) والقائمة بتتبني من جديد، فبتضيع مكانك كل مرة مع ٢٤ منتج.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-55" data-n="55"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-55" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n56">
+  <div class="card-top">
+    <span class="num">٥٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>رسالة «لسه مفيش تقييمات» مكررة مرتين</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>صفحة المنتج</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت منتج بدون تقييمات وراجعت أعلى الصفحة وتبويب التقييمات.</dd></div>
+    <div><dt>المتوقع</dt><dd>رسالة واحدة في مكان واحد.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الجملة نفسها بتظهر تحت اسم المنتج وفي تبويب التقييمات، وده بيكرر نفس المعلومة مرتين في شاشة واحدة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-56" data-n="56"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-56" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n57">
+  <div class="card-top">
+    <span class="num">٥٧</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صور بدون نص بديل وأزرار هيدر أصغر من ٤٤ بكسل</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الأكسيسيبليتي</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فحصت alt لكل صورة، وقِست مساحة كل زر على عرض ٣٩٠ بكسل.</dd></div>
+    <div><dt>المتوقع</dt><dd>نص بديل لكل صورة معبّرة، ومساحة لمس ٤٤×٤٤ على الأقل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>٦ صور كروت الأقسام بـ alt فاضي (مقبول كديكور لكنها روابط أقسام)، وأزرار القائمة والبحث والحساب والسلة ٣٦×٣٦ بكسل. مش حائل لكنه أقل من المعتاد للموبايل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-57" data-n="57"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-57" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n58">
+  <div class="card-top">
+    <span class="num">٥٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>الشحن ٦٠ جنيه لكل محافظات مصر بنفس القيمة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>غيّرت المحافظة في الطلب إلى القاهرة، الجيزة، أسوان، مرسى مطروح، دمياط وقارنت الشحن.</dd></div>
+    <div><dt>المتوقع</dt><dd>سعر مختلف حسب المحافظة أو إقليم، أو إخفاء اختيار المحافظة لو الشحن موحّد.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الشحن ثابت ٦٠ جنيه في الخمس محافظات اللي جربتها (والمجاني فوق ١٥٠٠)، فاختيار المحافظة ملوش أي تأثير على السعر. ده قرار تسعير لازم يتحدد قبل الإطلاق.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-58" data-n="58"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-58" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n63">
+  <div class="card-top">
+    <span class="num">٦٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>المخزون بينقص فعلاً، لكن قراءته من الـAPI بترجع رقم قديم (كاش)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المخزون وواجهة المنتج</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قرأت /api/v1/products/1 قبل الطلب وبعده فرجع ٢٧ في المرتين، وبعدها بفترة قرأته بباراميتر مختلف فرجع ٢١.</dd></div>
+    <div><dt>المتوقع</dt><dd>الرقم يتحدّث مع كل طلب فورًا في كل القراءات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>المخزون بينقص على السيرفر فعلًا (٢٧ → ٢١ بعد الطلبات)، لكن نفس المسار بيرجّع رد متخزّن في كاش، فأي شاشة أو تكامل بيقرأ منه بيشوف رقم قديم وممكن يعرض «متوفر» على منتج قارب يخلص.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-63" data-n="63"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-63" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n64">
+  <div class="card-top">
+    <span class="num">٦٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>تحقق رقم الهاتف ضعيف: بيقبل أرقام مش صحيحة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>جرّبت ١٠ أرقام (0100000000)، و١٢ رقم (011111111111)، و+201000000000، و00000000000.</dd></div>
+    <div><dt>المتوقع</dt><dd>موبايل مصري = ١١ رقم يبدأ بـ010/011/012/015.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كل الحالات دي عدّت ووصلت لمرحلة إرسال الطلب، وأرقام كلها صفر كمان عدّت. الرسالة بتظهر بس لو الحقل فاضي أو فيه حروف.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-64" data-n="64"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-64" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" id="n65">
+  <div class="card-top">
+    <span class="num">٦٥</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>مفيش حد أقصى لطول الاسم والعنوان</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>كتبت اسم ١٢٠ حرف وعنوان ٤٠٠ حرف وضغطت تأكيد.</dd></div>
+    <div><dt>المتوقع</dt><dd>حد أقصى معقول (٦٠–٨٠ للاسم، ٣٠٠ للعنوان) وعدّاد أو قص تلقائي.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الاسم والعنوان الطويلين عدّوا بدون أي تحذير، والأوردر بيتسجل بيهم — ده بيكسر شكل جدول الطلبات في اللوحة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-65" data-n="65"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-65" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="منخفض" id="n66">
+  <div class="card-top">
+    <span class="num">٦٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>إيموجي بس في الاسم والعنوان بيعدّي</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>كتبت 😀😀😀 في خانة الاسم، و😀 لوحده في العنوان.</dd></div>
+    <div><dt>المتوقع</dt><dd>رفض المحتوى اللي مش نص حقيقي (أو على الأقل تحذير).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الاتنين عدّوا ووصلوا لإرسال الطلب، فممكن يتسجل أوردر باسم إيموجي.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-66" data-n="66"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-66" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n67">
+  <div class="card-top">
+    <span class="num">٦٧</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>الـAPI العام بيكشف مخزون كل منتج</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الأمان</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>طلبت /api/v1/products و/api/v1/products/1 من غير أي تسجيل دخول.</dd></div>
+    <div><dt>المتوقع</dt><dd>الواجهة العامة تعرض المتوفر/غير المتوفر فقط، مش الرقم الفعلي.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الرد فيه total_stock بالرقم الحقيقي (٢٧) لكل منتج، وأي حد يقدر يتابع مخزونك ويستغل نفاده.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-67" data-n="67"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-67" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n68">
+  <div class="card-top">
+    <span class="num">٦٨</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>التحميل على شبكة ٣G: تقدير ٥–٨ ثواني للرئيسية</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الأداء</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قِست التحميل الفعلي على الشبكة الحالية: TTFB ٣٩٢ms، وdomContentLoaded ١.١ ثانية، وتحميل كامل ١.١٦ ثانية، ٢٩ طلب بحجم ٤٩٤ كيلو.</dd></div>
+    <div><dt>المتوقع</dt><dd>رئيسية تحت ٣ ثواني على ٣G.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الحجم معقول لكنه ٤٩٤ كيلو + ٢٩ طلب يعني على ٣G (حوالي ١.٦ ميجا/ث و٤٠٠ms تأخير) التقدير ٥–٨ ثواني قبل ما الصفحة تبقى قابلة للاستخدام. أكبر صورة ٩٣ كيلو، وفيه ٣ خطوط عربية (~١٤٠ كيلو).</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-68" data-n="68"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-68" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n69">
+  <div class="card-top">
+    <span class="num">٦٩</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>البحث مش بيلاقي الكلمات الشائعة اللي مكتوبة بشكل مختلف</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>البحث</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>بحثت في المتجر عن «ماسكرا»، ثم «روچ» (بچ فارسی)، ثم «روج» للمقارنة.</dd></div>
+    <div><dt>المتوقع</dt><dd>«ماسكرا» توصل لمنتج «مسكرة تكثيف ورفع»، و«روچ» توصل لـ«روج» (تطبيع الحروف چ/ج).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الاتنين رجعوا «لا توجد نتائج»، بينما «روج» بيلاقي المنتجات. يعني العميل اللي بيكتب الكلمة بالطريقة الشائعة بيطلع من غير نتيجة ويظن إن المنتج مش موجود.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-69" data-n="69"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-69" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n70">
+  <div class="card-top">
+    <span class="num">٧٠</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>البحث بمسافات فقط بيرجع كل المنتجات بدون أي رسالة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>البحث</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>كتبت ثلاث مسافات في خانة البحث.</dd></div>
+    <div><dt>المتوقع</dt><dd>يتعامل معاها كبحث فاضي (يعرض كل حاجة) أو يوضح «اكتب كلمة للبحث».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>القائمة بتفضل زي ما هي بدون أي رسالة أو توضيح، فالعميل مش فاهم إذا كان البحث اتنفّذ ولا لأ.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-70" data-n="70"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-70" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n71">
+  <div class="card-top">
+    <span class="num">٧١</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>منتج منشور في اللوحة بيرجع 404 على الموقع</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات الجديدة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت /p/qa-mah-1 (منتج أنشأته ونشرته من اللوحة) و/p/h25 مباشرة.</dd></div>
+    <div><dt>المتوقع</dt><dd>المنتج المنشور يفتح على الموقع فورًا، أو يظهر في المتجر.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الاتنين بيرجعوا صفحة «الصفحة غير موجودة»، وأقصى منتج متاح على الموقع h24. يعني أي منتج جديد بيتضاف في اللوحة مش موجود للعميل لحد ما الموقع يتبني من جديد — واللوحة مش بتقول ده للمدير.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-71" data-n="71"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-71" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n72">
+  <div class="card-top">
+    <span class="num">٧٢</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>رقم الموبايل بأرقام لاتينية وسط موقع كله أرقام عربية</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الحساب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة حسابي وقارنت الأرقام فيها بأرقام الأسعار والتواريخ.</dd></div>
+    <div><dt>المتوقع</dt><dd>توحيد شكل الأرقام في كل الصفحات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الأسعار والتواريخ والتقييمات كلها أرقام عربية (٣٢٠ ج.م / ٢٣ ديسمبر)، لكن رقم الموبايل في حسابي وفي صفحة الطلب بيتعرض 01000000000 لاتيني — تفصيلة صغيرة لكنها بتكسر الاتساق.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-72" data-n="72"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-72" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n78">
+  <div class="card-top">
+    <span class="num">٧٨</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>سهم «رجوع» والـbreadcrumb بيشاوروا شمال في واجهة RTL</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>صفحة المنتج</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة منتج وضغطت زر «رجوع» وراجعت سهمه، وكمان الـchevron في مسار التنقل.</dd></div>
+    <div><dt>المتوقع</dt><dd>في RTL زر الرجوع لازم يشاور يمين (اتجاه العودة)، والـchevron كمان.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>السهم بيشاور شمال، وده في العُرف معناه «التالي» أو «امضي قدمًا»، فالمستخدم بيتلخبط بين الرجوع والتقدم.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-78" data-n="78"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-78" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="78"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-back.webp" alt="سهم «رجوع» والـbreadcrumb بيشاوروا شمال في واجهة RTL" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>زر «رجوع» في صفحة المنتج: السهم شمال.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n79">
+  <div class="card-top">
+    <span class="num">٧٩</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>العملة على الجهة الغلط: «ج.م ٣٢٠» بدل «٣٢٠ ج.م»</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>كل الموقع + الداشبورد</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت صيغة السعر في كروت المنتجات وصفحة المنتج ودرج السلة وصفحة الدفع وجداول الداشبورد.</dd></div>
+    <div><dt>المتوقع</dt><dd>الرقم الأول وبعده رمز العملة: «٣٢٠ ج.م».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الرمز بيظهر قبل الرقم «ج.م ٣٢٠» في كل الأماكن دي. المشكلة بترجع لطريقة عرض الرقم والرمز مع اتجاه RTL، وممكن توصل لدرجة إن السعر يتقرأ غلط في الفواتير.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-79" data-n="79"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-79" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="79"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-price.webp" alt="العملة على الجهة الغلط: «ج.م ٣٢٠» بدل «٣٢٠ ج.م»" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>كروت المنتجات: رمز العملة قبل الرقم.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n81">
+  <div class="card-top">
+    <span class="num">٨١</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>درج السلة بيفتح من اليمين لكن حركته جاية من الشمال</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>السلة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت السلة وراقبت حركة الدرج وهو بيفتح.</dd></div>
+    <div><dt>المتوقع</dt><dd>الحركة تيجي من نفس الجهة اللي الدرج فيها (يمين).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الدرج ثابت على اليمين لكن الأنيميشن بيتحرك من translate(-24px) يعني من الشمال، فالعين شايفة حاجة داخلة من عكس اتجاهها.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-81" data-n="81"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-81" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n83">
+  <div class="card-top">
+    <span class="num">٨٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>صف الفلاتر وتابات الحساب مش متوزعة صح ومقطوعة على ٣٩٠</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المتجر وحسابي</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت المتجر على ١٤٤٠ وعلى ٣٩٠، وراجعت تابات حساب العميل على ٣٩٠.</dd></div>
+    <div><dt>المتوقع</dt><dd>الفلاتر متوزعة مع المحتوى، والتابات كلها ظاهرة أو بتتمرر بوضوح.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>صف الفلاتر قاعد على أقصى شمال الصفحة والعنوان على اليمين فبقى فيه فراغ في النص، وعلى ٣٩٠ الشرائح مقطوعة. ونفس الحكاية في تابات حسابي: «سياسة الخصوصية» مقطوعة من الطرف.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-83" data-n="83"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-83" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="83"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-filters.webp" alt="صف الفلاتر وتابات الحساب مش متوزعة صح ومقطوعة على ٣٩٠" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>صف الفلاتر على أقصى الشمال مع قطع في الشرائح.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n84">
+  <div class="card-top">
+    <span class="num">٨٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>كاروسيلات المنتجات بتطلع بره الشاشة على ٣٩٠ بدون أي مؤشر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الصفحة الرئيسية وصفحة المنتج</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت الرئيسية وصفحة المنتج على ٣٩٠ وقِست مواضع عناصر الكاروسيل.</dd></div>
+    <div><dt>المتوقع</dt><dd>العناصر تتمرر أفقيًا داخل الشاشة، أو يبان مؤشر إن فيه محتوى إضافي.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>عناصر اتقاست عند x = −١٤٤ و−٣٢١ يعني بره الشاشة من الشمال، ومفيش أي سهم أو نقط تدل إن فيه محتوى تاني — فالعميل مش هيعرف إن فيه منتجات زيادة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-84" data-n="84"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-84" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n85">
+  <div class="card-top">
+    <span class="num">٨٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>أيقونات الهيدر ٣٦ بكسل والبراند مش في نص الشاشة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>هيدر الموبايل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قِست أزرار الهيدر على عرض ٣٩٠ وراجعت تمركز اسم البراند.</dd></div>
+    <div><dt>المتوقع</dt><dd>أيقونات ٤٤×٤٤ على الأقل والبراند في النص.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>القائمة والبحث والحساب والسلة كلهم ٣٦×٣٦، واسم «حدوتة» مش متمركز في الشاشة، فالهيدر شكله مايل ومش مريح للمس.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-85" data-n="85"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-85" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="85"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-mheader.webp" alt="أيقونات الهيدر ٣٦ بكسل والبراند مش في نص الشاشة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>هيدر الموبايل: أيقونات صغيرة والبراند مش في النص.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n98">
+  <div class="card-top">
+    <span class="num">٩٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>ستيبر الكمية بترتيبين مختلفين في نفس الرحلة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتج والسلة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت ترتيب أزرار الكمية في صفحة المنتج ودرج السلة.</dd></div>
+    <div><dt>المتوقع</dt><dd>نفس الترتيب في كل مكان.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>في صفحة المنتج الترتيب «+ ١ −» وفي درج السلة «− ١ +» — المستخدم اللي اتعود على واحد بيدوس الغلط في التاني.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-98" data-n="98"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-98" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n99">
+  <div class="card-top">
+    <span class="num">٩٩</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>نقطة إشعار حمرا دايمة على أيقونة الحساب بدون أي محتوى</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الهيدر</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>لاحظت نقطة حمرا على أيقونة الحساب ودخلت أشوف محتواها.</dd></div>
+    <div><dt>المتوقع</dt><dd>النقطة تظهر لما يبقى فيه جديد فعلًا، أو متبقاش موجودة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>النقطة موجودة دايمًا ومفيش وراها أي إشعار أو رسالة، فبتقلل الثقة في أي تنبيه تاني على الموقع.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-99" data-n="99"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-99" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n100">
+  <div class="card-top">
+    <span class="num">١٠٠</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>بيانات العميل للعرض فقط ومفيش أي زرار تعديل</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>حسابي</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت تبويب «بياناتك» في حسابي ودورت على طريقة تعديل الاسم أو الموبايل أو العنوان.</dd></div>
+    <div><dt>المتوقع</dt><dd>زرار «تعديل» لكل حقل أو للبيانات كلها.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>البيانات بتظهر كنص بس ومفيش أي طريقة لتعديلها، فأي عميل غلط في رقمه أو عنوانه لازم يتواصل مع الدعم — ومفيش وسيلة تواصل أصلًا.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-100" data-n="100"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-100" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n102">
+  <div class="card-top">
+    <span class="num">١٠٢</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>نصوص ١١–١٢ بكسل في التاجات والخصم والعدّادات وشريط الإعلان</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>كل الموقع</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قِست أحجام الخطوط في كروت المنتجات والشريط العلوي.</dd></div>
+    <div><dt>المتوقع</dt><dd>١٢ بكسل كحد أدنى للعناصر الثانوية، و١٤ للنص الأساسي.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>تاجات المنتج ونسبة الخصم وعدّادات الأقسام وشريط الإعلان (بارتفاع ٣٢ بكسل) كلهم ١١–١٢ بكسل، وده صغير على الموبايل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-102" data-n="102"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-102" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n103">
+  <div class="card-top">
+    <span class="num">١٠٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>السعر المشطوب تباينه ٣٫٦٢:١ (المطلوب ٤٫٥:١)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>كروت المنتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>حسبت نسبة التباين للسعر القديم المشطوب في كروت المنتجات.</dd></div>
+    <div><dt>المتوقع</dt><dd>٤٫٥:١ على الأقل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>النسبة ٣٫٦٢:١ — السعر القديم بيكاد يختفي، ومع إنه معلومة ثانوية لكنه جزء من قرار الشراء (بيوضح التوفير).</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-103" data-n="103"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-103" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n104">
+  <div class="card-top">
+    <span class="num">١٠٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>أهداف ضغط أقل من ٤٤ بكسل في أماكن كتير</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>كل الموقع</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قِست مساحة اللمس لعناصر تفاعلية على ٣٩٠.</dd></div>
+    <div><dt>المتوقع</dt><dd>٤٤×٤٤ كحد أدنى.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>أيقونات الهيدر ٣٦، لينكات العناوين ٢١، منيو الداشبورد ٤٢، ونقاط السلايدر ٩ — دي أهداف صغيرة بتزوّد الضغطات الغلط على الموبايل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-104" data-n="104"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-104" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n105">
+  <div class="card-top">
+    <span class="num">١٠٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>وردمارك «حدوتة» بيتفصل في الهيدر وبيترسم صح في الفوتر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الهيدر</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت شكل اسم البراند في الهيدر والفوتر على ٣٩٠.</dd></div>
+    <div><dt>المتوقع</dt><dd>الاسم يتكتب ككلمة واحدة في كل مكان.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>في الهيدر بيتقسم «حـدوتـة» بسبب الكشيدة/العرض، وفي الفوتر بيترسم صح — يعني الوردمارك مش مضبوط في أهم مكان في الموقع.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-105" data-n="105"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-105" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="105"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/e1-wordmark.webp" alt="وردمارك «حدوتة» بيتفصل في الهيدر وبيترسم صح في الفوتر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>وردمارك الهيدر مقسوم على الموبايل.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="متوسط" id="n107">
+  <div class="card-top">
+    <span class="num">١٠٧</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>«الرئيسية» مكررة في صفّي التنقل</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>التنقل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت روابط التنقل في الهيدر.</dd></div>
+    <div><dt>المتوقع</dt><dd>كل وجهة تظهر مرة واحدة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>«الرئيسية» موجودة في صفّين مختلفين في نفس الشاشة، فالمستخدم بيشوف نفس الرابط مرتين وبيسأل هل في فرق.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-107" data-n="107"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-107" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="متوسط" id="n108">
+  <div class="card-top">
+    <span class="num">١٠٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>عنوان «إتمام الطلب» مقطوع عند حرف الشاشة على ١٤٤٠</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة الطلب على ١٤٤٠ وراجعت العنوان.</dd></div>
+    <div><dt>المتوقع</dt><dd>العنوان كامل داخل حدود الصفحة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>العنوان بيتقطع عند حرف الشاشة على ١٤٤٠ — أول كلمة في أهم صفحة في المتجر مش مقروءة كاملة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-108" data-n="108"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-108" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="بج" data-sev="عالي" id="n109">
+  <div class="card-top">
+    <span class="num">١٠٩</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>خانة التليفون LTR بقيمة وهمية بتتبعت لو ما اتغيرتش</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة الطلب وقرأت قيمة خانة الهاتف قبل أي إدخال، وجرّبت الإرسال من غير تعديلها.</dd></div>
+    <div><dt>المتوقع</dt><dd>الخانة فاضية أو فيها placeholder فقط، والاتجاه LTR للأرقام بس من غير قيمة جاهزة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الخانة LTR بـplaceholder «01XXXXXXXXX» وفيها قيمة متعبّية 01000000000، والقيمة دي بتتبعت مع الطلب لو العميل ما غيّرهاش — يعني أوردرات بتتسجل برقم غلط ومش هيتوصل لها.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-109" data-n="109"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-109" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="109"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/phone.webp" alt="خانة التليفون LTR بقيمة وهمية بتتبعت لو ما اتغيرتش" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>خانة الهاتف بقيمة وهمية جاهزة.</figcaption></figure>
+</article>
+<article class="card" data-area="site" data-kind="ملاحظة" data-sev="منخفض" id="n110">
+  <div class="card-top">
+    <span class="num">١١٠</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الموقع</span>
+  </div>
+  <h3>راديو الدفع بعيد عن الليبل وسطر مكرر تحته</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>إتمام الطلب</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت قسم طريقة الدفع في صفحة الطلب.</dd></div>
+    <div><dt>المتوقع</dt><dd>الراديو ملزوق بالليبل، وسطر توضيحي واحد.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الراديو بعيد عن الليبل بمسافة كبيرة، وتحته سطر مكرر بيقول نفس الكلام — الشكل غير متماسك.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="site-110" data-n="110"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="site-110" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article></div>
+    <button class="more" type="button" data-area="site">عرض المزيد</button>
+  </section>
+
+  <section id="dash">
+    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٤٨ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
+    <div id="dash-list">
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n15">
+  <div class="card-top">
+    <span class="num">١٥</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>مفيش صفحة طلب مستقلة ولا طباعة فاتورة أو بوليصة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>دورت على طريقة تفتح طلب معيّن: ضغطت على رقم الطلب في الجدول، ودورت على زر «عرض/تفاصيل» في الصف، ودورت على رابط لصفحة طلب، ودورت على أي زرار طباعة أو ضريبة.</dd></div>
+    <div><dt>المتوقع</dt><dd>صفحة طلب مستقلة برابط تتبعت أو تتحفظ، وفيها طباعة فاتورة للعميل وبوليصة شحن للكورير، ونسبة ضريبة واضحة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>رقم الطلب في الجدول نص عادي مش رابط، ومفيش زر تفاصيل في الصف، ومفيش URL لطلب معيّن. التفاصيل بتظهر في بانل جانبي، لكن مفيش طباعة فاتورة ولا بوليصة شحن من أي مكان في اللوحة، ومفيش نسبة ضريبة في أي إعداد أو فاتورة — والعميل في مصر بيتوقع فاتورة فيها ضريبة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-15" data-n="15"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-15" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="15"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="مفيش صفحة طلب مستقلة ولا طباعة فاتورة أو بوليصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الشريط الجماعي هو الطريق الوحيد لتغيير الحالة، ولا يوجد فتح لأي طلب.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n16">
+  <div class="card-top">
+    <span class="num">١٦</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>منتج جديد منشور لا يظهر على الموقع: صفحته 404 وغير موجود في المتجر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات ← الموقع</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أنشأت منتجًا من الداشبورد (اسم «TEST منتج فحص»، كود qa-mah-1، سعر ١٩٩، حالة «منشور»)، ثم أضفت له اختيارًا «قياسي» بمخزون ٢٠، وفتحت /p/qa-mah-1 وصفحة /shop بعد دقائق.</dd></div>
+    <div><dt>المتوقع</dt><dd>المنتج يظهر في المتجر وتفتح صفحته فورًا بعد النشر.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>المنتج يظهر في الداشبورد بحالة «منشور» ومخزون ٢٠، لكن /p/qa-mah-1 يرجع صفحة 404، والمنتج غير موجود في /shop ولا في البحث. الأرجح أن صفحات المنتجات في الموقع تُبنى وقت النشر ولا تُقرأ من جديد، أي أن أي منتج جديد يبقى غير مرئي للعملاء حتى إعادة بناء الموقع.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-16" data-n="16"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-16" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="16"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/storefront-404-product.webp" alt="منتج جديد منشور لا يظهر على الموقع: صفحته 404 وغير موجود في المتجر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>المنتج منشور ومخزونه ٢٠ في الداشبورد، والموقع يرجع 404.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n17">
+  <div class="card-top">
+    <span class="num">١٧</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>تكلفة البضاعة صفر، فيظهر ربح ٥٬٣٩١ جنيهًا وهامش ٨٩٪</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المالية وقسم المالية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت شاشة المالية وقسم المالية وراجعت الأرقام مقابل المنتجات والطلبات.</dd></div>
+    <div><dt>المتوقع</dt><dd>الربح والهامش يُحسبان من تكلفة حقيقية لكل منتج.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كل المنتجات في الكتالوج حقل التكلفة فيها صفر، فالشاشة تعرض «تكلفة البضاعة ٠ ج.م» و«صافي الربح ٥٬٣٩١ ج.م» و«الهامش ٨٩٪». الرقم يبدو مطمئنًا لكنه غير حقيقي، وأي قرار تسعير أو خصم مبني عليه خاطئ. كذلك تُحسب «رسوم دفع ١٥٢ ج.م» على طلبات كلها «كاش عند الاستلام» ولا توجد بوابة دفع مفعّلة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-17" data-n="17"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-17" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="17"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-finance.webp" alt="تكلفة البضاعة صفر، فيظهر ربح ٥٬٣٩١ جنيهًا وهامش ٨٩٪" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الهامش ٨٩٪ ناتج عن تكلفة صفرية، لا عن ربح فعلي.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n18">
+  <div class="card-top">
+    <span class="num">١٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>كوبون بخصم ١٥٠٪ يُنشأ ويُقبل بدون أي تحقق</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>التسويق ← الكوبونات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أنشأت كوبونًا جديدًا بالكود QATEST150، النوع «نسبة ٪»، والقيمة ١٥٠، ثم حفظت.</dd></div>
+    <div><dt>المتوقع</dt><dd>رفض القيمة مع رسالة واضحة (الحد الأقصى ١٠٠٪)، أو تحويلها لخصم بقيمة ثابتة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>تم إنشاء الكوبون وحالته «شغال» والخصم يظهر ١٥٠٪. أي طلب يستخدمه سيحسب خصمًا أكبر من قيمة الطلب، أي أن العميل قد يدفع صفرًا أو يصبح رصيده سالبًا. الشاشة نفسها لا تعرض أي تحذير.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-18" data-n="18"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-18" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="18"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-coupon.webp" alt="كوبون بخصم ١٥٠٪ يُنشأ ويُقبل بدون أي تحقق" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الكوبون محفوظ وفعّال بخصم ١٥٠٪.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n19">
+  <div class="card-top">
+    <span class="num">١٩</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>رسائل خطأ النموذج تظهر في أعلى النافذة خارج الشاشة، فيبدو الزر معطلًا</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات ← نموذج الإضافة والتعديل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت «منتج جديد»، وتركت الكود فارغًا (أو استخدمت كودًا موجودًا)، ومرّرت النافذة لأسفل ثم ضغطت «إضافة المنتج».</dd></div>
+    <div><dt>المتوقع</dt><dd>رسالة الخطأ تحت الحقل نفسه، أو تمرير تلقائي إليها، أو تنبيه ظاهر في مكان الضغط.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الخطأ يظهر كسطر واحد في أعلى النافذة («هذا الكود مستخدم مسبقًا»)، والنافذة طويلة وموضع المستخدم أسفلها، فلا يرى أي شيء ولا يُعلَّم الحقل. النتيجة العملية: الموظف يضغط الزر عدة مرات ويظن أن الحفظ لا يعمل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-19" data-n="19"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-19" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="19"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-product-validation.webp" alt="رسائل خطأ النموذج تظهر في أعلى النافذة خارج الشاشة، فيبدو الزر معطلًا" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الخطأ أعلى النافذة والنافذة ممررة لأسفل: لا شيء يظهر للمستخدم.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n20">
+  <div class="card-top">
+    <span class="num">٢٠</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>خانة «المخزون الكلي» للقراءة فقط، ومنتج بدون اختيارات يبقى صفرًا و«نفد»</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات ← المخزون</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أنشأت منتجًا بدون اختيارات (مقاسات/ألوان)، ثم حاولت كتابة الكمية في خانة «المخزون الكلي».</dd></div>
+    <div><dt>المتوقع</dt><dd>إما أن تُكتب الكمية مباشرة لمنتج بسيط، أو أن توضح الخانة أنها محسوبة من الاختيارات وتوجّه لإضافة اختيار.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الخانة شكلها حقل إدخال عادي لكنها غير قابلة للكتابة (read-only)، وقيمتها الابتدائية «٠» بالأرقام العربية، ولا يوجد أي نص يوضح أنها محسوبة. النتيجة: المنتج يُحفظ بمخزون صفر ويُحسب «نفد»، فلا يظهر للبيع، والموظف لا يفهم السبب.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-20" data-n="20"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-20" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n21">
+  <div class="card-top">
+    <span class="num">٢١</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>متوسط التقييم ٥ بينما التقييم الوحيد مخفي</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>التقييمات وقسم خدمة العملاء</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت شاشة التقييمات وقسم خدمة العملاء، والتقييم الوحيد على «باليت ألوان الغروب» حالته «مخفي من الموقع».</dd></div>
+    <div><dt>المتوقع</dt><dd>المتوسط يُحسب من التقييمات المنشورة فقط، فيكون «—» عند عدم وجود تقييمات ظاهرة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الشاشة تعرض «متوسط التقييم ٥»، ونفس الصفحة تقول في شرحها إن إخفاء التقييم يخرجه من المتوسط وعدد التقييمات. أي أن الرقم لا يطابق القاعدة المكتوبة بجواره.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-21" data-n="21"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-21" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="21"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-reviews.webp" alt="متوسط التقييم ٥ بينما التقييم الوحيد مخفي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>تقييم واحد مخفي، والمتوسط يظهر ٥.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" id="n22">
+  <div class="card-top">
+    <span class="num">٢٢</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>مدة تبديل البنرات تظهر «٠ ث» والترتيب فيه فجوة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>البنرات الدعائية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت شاشة البنرات وراجعت كارت «مدة التبديل» وقيم الترتيب في الجدول.</dd></div>
+    <div><dt>المتوقع</dt><dd>الكارت يعرض القيمة الفعلية المستخدمة (٥ ثوانٍ) أو كلمة «افتراضي»، والترتيب متسلسل بلا فجوات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الكارت يعرض «٠ ث» بينما الشرح تحته يقول إن ٠ يعني الافتراضي ٥ ثوانٍ، فيقرأ المدير الرقم صفر ويظن أن السلايدر لا يتبدل. وترتيب البنرات ٠ ثم ١ ثم ٣ (لا يوجد ٢)، فلا يعرف أحد هل البنر الناقص محذوف أم مفقود.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-22" data-n="22"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-22" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="22"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-banners.webp" alt="مدة تبديل البنرات تظهر «٠ ث» والترتيب فيه فجوة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الرقم المعروض صفر، والمعنى الحقيقي خمس ثوانٍ.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" id="n23">
+  <div class="card-top">
+    <span class="num">٢٣</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>«عملاء متكررين ٠٪» رغم وجود عميل بثلاثة طلبات</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نظرة عامة والعملاء</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت كارت العملاء في نظرة عامة، ثم شاشة العملاء.</dd></div>
+    <div><dt>المتوقع</dt><dd>نسبة العملاء المتكررين تُحسب من العملاء الذين لديهم أكثر من طلب.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الكارت يعرض ٠٪، وشاشة العملاء تعرض عميلًا واحدًا على الأقل بثلاثة طلبات و١٬٤٧٠ جنيهًا. المؤشر إذن لا يعمل، وهو من أهم مؤشرات العودة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-23" data-n="23"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-23" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n24">
+  <div class="card-top">
+    <span class="num">٢٤</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>رقم المبيعات يختلف بين الشاشتين بلا توضيح</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نظرة عامة مقابل الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت «إيرادات آخر ٣٠ يوم» في نظرة عامة مع «إجمالي المبيعات» في شاشة الطلبات.</dd></div>
+    <div><dt>المتوقع</dt><dd>رقم واحد، أو توضيح أن أحدهما شامل الشحن والآخر بدونه.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>نظرة عامة: ٦٬٠٨٣ ج.م. الطلبات: ٦٬٦٢٣ ج.م (شامل الشحن). الفرق ٥٤٠ جنيهًا هو الشحن، لكن لا شيء على الشاشة يقول ذلك، فيظن المدير أن هناك خطأً في الأرقام.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-24" data-n="24"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-24" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="24"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-overview.webp" alt="رقم المبيعات يختلف بين الشاشتين بلا توضيح" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الإيرادات هنا ٦٬٠٨٣، وفي الطلبات ٦٬٦٢٣ بدون تفسير الفرق.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n25">
+  <div class="card-top">
+    <span class="num">٢٥</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>حالة «لا توجد حملات» تدعو لتغيير الفلتر أو البحث، ولا يوجد أي منهما</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>التسويق</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت شاشة التسويق وفيها صفر حملات.</dd></div>
+    <div><dt>المتوقع</dt><dd>نص فارغ يوجّه لإضافة حملة، أو وجود بحث وفلاتر فعلية.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الرسالة تقول «جرّب تغيّر الفلتر أو البحث»، ولا يوجد في الشاشة أي حقل بحث ولا أي فلتر. النص يربك المستخدم ويدفعه للبحث عن أدوات غير موجودة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-25" data-n="25"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-25" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n26">
+  <div class="card-top">
+    <span class="num">٢٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>لا يوجد أي إجراء على صف الموظف: لا تعديل دور ولا تعطيل ولا إعادة إرسال دعوة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الموظفين والصلاحيات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت شاشة الموظفين وفيها حساب واحد (Shahd، مدير عام، مفعّل)، وبحثت عن أي إجراء داخل الصف.</dd></div>
+    <div><dt>المتوقع</dt><dd>أزرار على صف الموظف لتعديل الدور والصلاحيات، وتعطيل الحساب، أو إعادة إرسال الدعوة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الصف يعرض الدور والصلاحيات والبراندات وآخر دخول والحالة كنصوص فقط، بلا أي زر. الطريقة الوحيدة للإضافة هي «دعوة موظف»، ولا توجد وسيلة لتغيير صلاحيات موظف موجود أو إيقافه.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-26" data-n="26"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-26" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="26"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-staff.webp" alt="لا يوجد أي إجراء على صف الموظف: لا تعديل دور ولا تعطيل ولا إعادة إرسال دعوة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>صف الموظف بلا أزرار: لا تعديل ولا تعطيل.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="منخفض" id="n27">
+  <div class="card-top">
+    <span class="num">٢٧</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>تغيير حالة الطلب يُنفَّذ فورًا بدون تأكيد</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>حددت طلب MN-000019 من الشريط الجماعي، ثم ضغطت «تجهيز».</dd></div>
+    <div><dt>المتوقع</dt><dd>تأكيد قبل تنفيذ التغيير، خصوصًا مع زر «إلغاء» الذي لا رجعة فيه.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الحالة تغيّرت مباشرة إلى «قيد التجهيز» بمجرد الضغط، بلا نافذة تأكيد وبلا رسالة نجاح واضحة، وزر «إلغاء» على نفس الشريط بنفس السلوك. ضغطة خاطئة واحدة تغيّر حالة طلب حقيقي.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-27" data-n="27"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-27" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n28">
+  <div class="card-top">
+    <span class="num">٢٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>عمود «المندوب» يعرض حالة الطلب «تم التسليم» بدل اسم مندوب</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الشحن</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت شاشة الشحن وطابور الشحن، وراجعت عمود المندوب في كل صف، ثم ضغطت على الخانة في الصف الذي يعرض «تم التسليم».</dd></div>
+    <div><dt>المتوقع</dt><dd>العمود يعرض اسم المندوب المسؤول عن الطلب، والقائمة تسمح بتغييره.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>في صف الطلب MN-000001 (وحالته «في الشحن») يظهر في عمود المندوب نص «تم التسليم» مكان اسم المندوب، أي أن الخانة تحمل حالة الطلب لا اسم المندوب. والضغط عليها لا يفتح أي قائمة اختيار، فلا يمكن تعيين مندوب من هذه الشاشة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-28" data-n="28"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-28" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="28"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-shipping.webp" alt="عمود «المندوب» يعرض حالة الطلب «تم التسليم» بدل اسم مندوب" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الخانة المحددة في عمود «المندوب» مكتوب فيها «تم التسليم» والطلب حالته «في الشحن».</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n29">
+  <div class="card-top">
+    <span class="num">٢٩</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>ملف CSV محفوظ من إكسل (UTF-8 BOM) يُرفض برسالة تقول إن الأعمدة ناقصة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات ← استيراد منتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>نزّلت قالب الاستيراد من الشاشة نفسها، عبّيت فيه صفين بمنتج TEST، حفظته CSV كما يحفظه إكسل (بـUTF-8 BOM)، ورفعته.</dd></div>
+    <div><dt>المتوقع</dt><dd>الملف يُقرأ ويظهر في المعاينة مثل أي ملف آخر.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الرفع يترفض برسالة «الملف لازم يكون فيه على الأقل: الاسم، القسم، السعر. نزّل القالب واستخدمه»، رغم أن الثلاثة موجودة بأسمائها الصحيحة من القالب. نفس الملف بالحرف بدون BOM اترفع وعرض الصفين بشكل سليم. أي حد هيجهّز الملف في إكسل هيقع في نفس الرسالة المضللة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-29" data-n="29"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-29" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="29"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-import-error.webp" alt="ملف CSV محفوظ من إكسل (UTF-8 BOM) يُرفض برسالة تقول إن الأعمدة ناقصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>نفس الملف بدون BOM اتقبل وعرض الصفين. المشكلة في ترميز الملف لا في أعمدته.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n30">
+  <div class="card-top">
+    <span class="num">٣٠</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>إيميل الدعم وتليفون الدعم فاضيين، والموقع ليس فيه صفحة تواصل</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الإعدادات ← بيانات المتجر</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت الإعدادات وراجعت بيانات المتجر، ثم راجعت تذييل الموقع وصفحاته.</dd></div>
+    <div><dt>المتوقع</dt><dd>بيانات تواصل مكتوبة يستخدمها العميل، أو على الأقل صفحة «اتصل بنا».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الحقلان فاضيان تمامًا، والموقع لا يحتوي أي صفحة تواصل ولا أسئلة شائعة (كلها 404 كما في ملاحظات الموقع). النتيجة: العميل اللي عنده مشكلة في طلب أو منتج لا يجد وسيلة تواصل واحدة غير رسالة فيسبوك.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-30" data-n="30"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-30" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="30"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-settings.webp" alt="إيميل الدعم وتليفون الدعم فاضيين، والموقع ليس فيه صفحة تواصل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>إيميل الدعم وتليفون الدعم فاضيين في الإعدادات.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n31">
+  <div class="card-top">
+    <span class="num">٣١</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>الجداول تُقص على الموبايل بلا أي إشارة إلى وجود تمرير جانبي</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد على الموبايل ٣٩٠</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت الداشبورد بعرض ٣٩٠ بكسل على الطلبات والمنتجات والإعدادات، وقِست عرض الصفحة والجداول.</dd></div>
+    <div><dt>المتوقع</dt><dd>إما جدول متكيّف يعرض الأعمدة المهمة، أو إشارة واضحة أن الجدول يُمرَّر جانبيًا.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الصفحة نفسها لا تُمرَّر أفقيًا (٣٩٠ = ٣٩٠)، وهذا جيد، لكن الجدول داخله عريض ٧٢٠ بكسل، فتظهر أعمدة الطلب والعميل والمحافظة فقط ويختفي الإجمالي والحالة والدفع خارج الشاشة، ولا يوجد أي ظل أو سهم يقول إن فيه باقي. على الموبايل يبدو الجدول ناقصًا لا قابلًا للتمرير.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-31" data-n="31"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-31" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="31"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-mobile-orders.webp" alt="الجداول تُقص على الموبايل بلا أي إشارة إلى وجود تمرير جانبي" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>الأعمدة المهمة (الإجمالي والحالة) خارج الشاشة، والجدول بلا إشارة تمرير.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="عالي" id="n41">
+  <div class="card-top">
+    <span class="num">٤١</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>لوحة تفاصيل الطلب مع طباعة بوليصة الشحن</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>حاولت أجهّز طلب من الداشبورد.</dd></div>
+    <div><dt>المتوقع</dt><dd>لوحة جانبية فيها الأصناف والعنوان والملاحظات وتايم لاين للحالة، وزرار «اطبع البوليصة».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الموظف بيغيّر الحالة من غير ما يشوف الأصناف ولا العنوان، ومفيش طباعة بوليصة. ده معناه إن التجهيز بيحصل من الذاكرة أو من رسالة واتساب.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-41" data-n="41"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-41" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="41"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-orders.webp" alt="لوحة تفاصيل الطلب مع طباعة بوليصة الشحن" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" id="n42">
+  <div class="card-top">
+    <span class="num">٤٢</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>تحذير «الربح غير محسوب» لما التكلفة تكون صفر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المالية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت المالية وفيها ٢٦ منتج بتكلفة صفر.</dd></div>
+    <div><dt>المتوقع</dt><dd>الشاشة تحذّر إن التكلفة ناقصة، وتعرض الربح كـ«—» بدل رقم مضلل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الشاشة بتعرض ربح وهامش واثقين جدًا رغم إن التكلفة صفر، وده أخطر رقم في المشروع لأنه اللي بيتبني عليه التسعير.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-42" data-n="42"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-42" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="42"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-finance.webp" alt="تحذير «الربح غير محسوب» لما التكلفة تكون صفر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" id="n43">
+  <div class="card-top">
+    <span class="num">٤٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>زر «حدّث الموقع» بعد أي تعديل في المنتجات</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>نشرت منتج جديد وانتظرت ظهوره.</dd></div>
+    <div><dt>المتوقع</dt><dd>بعد الحفظ، الموقع يتحدّث تلقائيًا أو يظهر زرار واضح «انشر التحديث على الموقع».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>المنتج بيتحفظ في الداشبورد وبيفضل مش موجود على الموقع. المدير مش هيبقى عنده أي فكرة إن فيه خطوة ناقصة، فالمشكلة هتتكرر مع كل منتج جديد.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-43" data-n="43"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-43" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="43"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/storefront-404-product.webp" alt="زر «حدّث الموقع» بعد أي تعديل في المنتجات" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="dash" data-kind="اقتراح" data-sev="متوسط" id="n44">
+  <div class="card-top">
+    <span class="num">٤٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">اقتراح</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>تقارير مخزون وتصدير فعلي</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المخزون</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت شاشة المخزون وأزرار التصدير.</dd></div>
+    <div><dt>المتوقع</dt><dd>تصدير Excel للمخزون، وتقرير حركة لكل منتج، وتنبيه عند الوصول لحد التنبيه.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الشاشة عرض حالة لحظية بس، والتصدير مش متأكد من ناتجه، ومفيش حركة مخزون مسجلة رغم وجود تاب «حركة المخزون» فاضي. المدير مش هيعرف مين خد ٥ قطع ولا إمتى.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-44" data-n="44"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-44" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n45">
+  <div class="card-top">
+    <span class="num">٤٥</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>مؤشرات من غير بيانات: نسبة التحويل «—» ومقارنات فاضية</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نظرة عامة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت كروت نظرة عامة.</dd></div>
+    <div><dt>المتوقع</dt><dd>إما تحسب نسبة التحويل من زوار حقيقيين، أو تتشال لحد ما يبقى فيه تحليلات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كارت «نسبة التحويل» بيعرض «—» وكل الكروت بتقول «لا توجد مقارنة»، فالشاشة شكلها ناقص. الأنسب إنها تعرض مؤشرات متاحة فعلًا أو تطلب ربط Google Analytics.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-45" data-n="45"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-45" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="45"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-overview.webp" alt="مؤشرات من غير بيانات: نسبة التحويل «—» ومقارنات فاضية" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n46">
+  <div class="card-top">
+    <span class="num">٤٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>الشحن الافتراضي ٦٠ جنيه وسعر المناطق غير معروض</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الإعدادات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت إعدادات الشحن وشاشة الشحن.</dd></div>
+    <div><dt>المتوقع</dt><dd>جدول أسعار لكل محافظة، مع الشحن المجاني واضح.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الشحن ٦٠ جنيه لكل المحافظات بلا استثناء، و«أسعار المناطق» تاب فاضي في شاشة الشحن. ده مش خطأ تقني لكنه قرار تسعير ناقص لازم يتحدد قبل الإطلاق.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-46" data-n="46"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-46" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="46"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/dash-shipping.webp" alt="الشحن الافتراضي ٦٠ جنيه وسعر المناطق غير معروض" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n59">
+  <div class="card-top">
+    <span class="num">٥٩</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>لوحة التحكم قابلة للأرشفة: robots.txt فاضي ومفيش noindex</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>لوحة التحكم</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>طلبت robots.txt على app.hadota-shop.com وراجعت وسم robots في صفحات اللوحة.</dd></div>
+    <div><dt>المتوقع</dt><dd>منع الأرشفة للوحة التحكم بالكامل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>robots.txt بيرد بـ «Disallow:» فاضي (يعني مسموح للكل)، ومفيش meta robots في صفحات اللوحة. صفحة الدخول ممكن تظهر في نتائج جوجل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-59" data-n="59"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-59" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n60">
+  <div class="card-top">
+    <span class="num">٦٠</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>كل صفحات اللوحة بنفس عنوان التاب + عدد إشعارات جوه العنوان</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>لوحة التحكم</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت نظرة عامة والطلبات والمنتجات وراجعت عنوان التاب في كل واحدة.</dd></div>
+    <div><dt>المتوقع</dt><dd>عنوان يعكس الصفحة: «الطلبات — حدوتة» وهكذا.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>العنوان واحد في كل الصفحات «(٤) حدوتة — لوحة التحكم»، ورقم الإشعارات ظاهر جوه العنوان، فمش بتعرف من التابات إنت فين ولا الرقم بيتحدّث إمتى.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-60" data-n="60"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-60" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n61">
+  <div class="card-top">
+    <span class="num">٦١</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>تحديث الجدول بيفشل بصمت: مفيش مؤشر تحميل ولا رسالة خطأ</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أوقفت طلبات Livewire وأنا بضغط «تحديث» في صفحة الطلبات.</dd></div>
+    <div><dt>المتوقع</dt><dd>مؤشر تحميل أثناء الطلب، ورسالة «تعذر التحديث، حاول تاني» لو فشل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الزرار بيفضل شكله عادي، مفيش أي لودينج، وبعد فشل الطلب مفيش أي رسالة. المدير هيضغط تاني وهو مش عارف إن فيه مشكلة أصلًا.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-61" data-n="61"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-61" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n62">
+  <div class="card-top">
+    <span class="num">٦٢</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>تباين ضعيف لنص رمادي صغير على خلفية وردية</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نظرة عامة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>حسبت نسبة التباين للنصوص في كروت نظرة عامة.</dd></div>
+    <div><dt>المتوقع</dt><dd>٤.٥:١ على الأقل للنص العادي.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>نصوص زي «٧ يوم» و«٩٠ يوم» و«عملاء متكررين» بنسبة ٤.١ و٤.٣ على ١ بحجم ١٢–١٣ بكسل. مش حائل، لكنها أقل من الحد الموصى به.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-62" data-n="62"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-62" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n73">
+  <div class="card-top">
+    <span class="num">٧٣</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>الكوبونات موجودة في اللوحة بس مفيش طريقة يستخدمها بيها العميل</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الكوبونات والسلة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>دورت في السلة وصفحة الطلب على أي خانة لكود الخصم، وراجعت فورم إنشاء الكوبون في اللوحة.</dd></div>
+    <div><dt>المتوقع</dt><dd>خانة «كود الخصم» في السلة وصفحة الطلب، وفورم كوبون بيرفض نسبة أكبر من ١٠٠٪ وقيمة أكبر من الطلب، ويطلب حد أدنى وتاريخ انتهاء.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>مفيش أي خانة لكود خصم في المتجر كله (صفر نتائج في ملفات الواجهة)، يعني كل الكوبونات اللي بتتعمل في اللوحة مش بتوصل للعميل. وفورم الكوبون نفسه بيقبل ١٥٠٪ و٥٠٠٠ ج.م بدون أي تحقق، ومفيش حد أدنى للطلب ولا تاريخ انتهاء.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-73" data-n="73"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-73" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n74">
+  <div class="card-top">
+    <span class="num">٧٤</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>«إلغاء الطلب» من داخل الطلب مش بيتنفّذ فعليًا</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>جرّبت إلغاء طلبين من داخل الطلب (MN-000024 وMN-000025)، وبعدها عملت ريفريش للصفحة وراجعت المخزون وحركة المخزون.</dd></div>
+    <div><dt>المتوقع</dt><dd>الطلب يتحول «ملغي»، والمخزون يرجع، وتتسجل حركة مخزون بسبب الإلغاء.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>بعد الريفريش الطلبين رجعوا لحالتهم الأولى، والمخزون مرجعش، ومفيش أي حركة مخزون اتسجلت — يعني الإلغاء بيبان كإنه نجح في اللحظة وبعدين بيتلغي من نفسه.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-74" data-n="74"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-74" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n75">
+  <div class="card-top">
+    <span class="num">٧٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>«إجمالي المبيعات» بيحسب الطلبات الملغية</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت رقم «إجمالي المبيعات» في شاشة الطلبات مع نفس الرقم في نظرة عامة لنفس الفترة.</dd></div>
+    <div><dt>المتوقع</dt><dd>الرقمين متطابقين، والملغي مستبعد.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>شاشة الطلبات بتقول ٧٦٤٣ ج.م ونظرة عامة بتقول ٧٠٤٣ ج.م لنفس الفترة، والفرق هو قيمة الطلبات الملغية — يعني تقرير المبيعات بيبالغ في الأرقام.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-75" data-n="75"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-75" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n76">
+  <div class="card-top">
+    <span class="num">٧٦</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>المالية بتخصم رسوم دفع ٢٫٥٪ على طلبات كلها كاش عند الاستلام</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المالية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت حساب الرسوم في شاشة المالية وقارنته بطريقة الدفع المسجلة في الطلبات.</dd></div>
+    <div><dt>المتوقع</dt><dd>رسوم الدفع تتحسب على الطلبات المدفوعة إلكترونيًا بس، أو تتصفّر مع الكاش.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كل الطلبات في المتجر كاش عند الاستلام، ومع ذلك بتتحسب عليها رسوم ٢٫٥٪، فصافي الربح اللي بيظهر أقل من الحقيقي.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-76" data-n="76"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-76" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n77">
+  <div class="card-top">
+    <span class="num">٧٧</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>مفيش حذف منتج في اللوحة — الإخفاء هو أقصى حاجة متاحة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت فورم تعديل منتج ودورت على زرار حذف أو أرشفة، وراجعت أزرار كل صف في جدول المنتجات.</dd></div>
+    <div><dt>المتوقع</dt><dd>زرار «حذف» أو «أرشفة» للمنتج اللي مش هيتباع تاني، مع تأكيد ورسالة توضح أثره على الطلبات القديمة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الفورم فيه «حفظ التعديلات» بس، والجدول فيه تعديل/نشر/إخفاء ومفيش حذف ولا أرشفة. يعني أي منتج بيتضاف بيفضل في الكتالوج للأبد، والمدير يقدر يخفيه من الموقع بس مش يشيله. ولو المنتج ده موجود في أوردر قديم، الأوردر بيفضل شايل اسمه وسعره، لكن صفحته على الموقع بتبقى ٤٠٤ بعد الإخفاء.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-77" data-n="77"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-77" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n80">
+  <div class="card-top">
+    <span class="num">٨٠</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>كارت المرتجعات بيعرض نفس النسبة مرتين وعلامة النسبة في المكان الغلط</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نظرة عامة والمالية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت نظرة عامة وراجعت كارت «المرتجعات»، وقارنته بجدول المالية.</dd></div>
+    <div><dt>المتوقع</dt><dd>النسبة تظهر مرة واحدة، وعلامة ٪ بعد الرقم، والمقارنة تكون واضحة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الكارت بيحط ٧٫٧٪ كرقم كبير وكمان بادج أحمر بنفس الرقم مع سهم لفوق، وباقي الكروت مكتوب فيها «لا توجد مقارنة». وعلامة النسبة بتظهر قبل الرقم (٪٧٫٧) في الكارت وفي جدول المالية (٪89) — في RTL المفروض تبقى بعد الرقم.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-80" data-n="80"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-80" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="80"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/rtl-returns.webp" alt="كارت المرتجعات بيعرض نفس النسبة مرتين وعلامة النسبة في المكان الغلط" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>كارت المرتجعات: النسبة مكررة وعلامة ٪ قبل الرقم.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n82">
+  <div class="card-top">
+    <span class="num">٨٢</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>درج تفاصيل الطلب بيعدّي حدود الشاشة عند ١٤٤٠ وزر الإغلاق على أقصى الشمال</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت درج تفاصيل الطلب على عرض ١٤٤٠ وراجعت حدوده وزر الإغلاق.</dd></div>
+    <div><dt>المتوقع</dt><dd>الدرج جوّه الشاشة وزر الإغلاق في مكان متوقع (فوق يمين).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>حرفه اليمين بيطلع بره حدود الشاشة، وزر الإغلاق اتنقل لأقصى الشمال، فالمستخدم بيدور عليه في المكان الغلط.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-82" data-n="82"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-82" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n86">
+  <div class="card-top">
+    <span class="num">٨٦</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>«حذف الطلب» جنب «إلغاء» و«تسليم للشحن» بنفس الوزن البصري</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت إجراءات الطلب في اللوحة وقارنت شكل الأزرار الثلاثة.</dd></div>
+    <div><dt>المتوقع</dt><dd>الحذف النهائي يبقى مختلف بصريًا (لون تحذيري أو داخل قائمة «المزيد») مع تأكيد صريح.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>التلاتة بنفس الشكل والوزن، فالحذف النهائي على بُعد ضغطة غلط واحدة من الإلغاء أو التسليم للشحن، ومفيش أي تمييز بصري بينهم.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-86" data-n="86"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-86" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="86"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/oa-order.webp" alt="«حذف الطلب» جنب «إلغاء» و«تسليم للشحن» بنفس الوزن البصري" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>إجراءات الطلب: الحذف بنفس وزن الإلغاء والتسليم.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" id="n87">
+  <div class="card-top">
+    <span class="num">٨٧</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>شريط أدوات المنتجات على أقصى الشمال والعنوان على اليمين (عكس الطلبات)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت مكان شريط الأدوات في صفحة المنتجات وصفحة الطلبات.</dd></div>
+    <div><dt>المتوقع</dt><dd>شريط الأدوات في نفس المكان في كل الصفحات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>في المنتجات الأزرار (منتج جديد/استيراد/تحديث/عرض) على أقصى شمال الصفحة والعنوان على اليمين، وفي الطلبات العكس — فالمستخدم بيدور على نفس الزرار في مكان مختلف كل صفحة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-87" data-n="87"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-87" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="87"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/oa-prod.webp" alt="شريط أدوات المنتجات على أقصى الشمال والعنوان على اليمين (عكس الطلبات)" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>شريط أدوات المنتجات على أقصى الشمال.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" id="n88">
+  <div class="card-top">
+    <span class="num">٨٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>مودال المنتج: حقول التكلفة وحد المخزون بتفصل مجموعتي التسعير والعرض</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت فورم المنتج وراجعت ترتيب الحقول.</dd></div>
+    <div><dt>المتوقع</dt><dd>تقسيم لسكشنات: بيانات أساسية، تسعير، مخزون، صور.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>حقول التكلفة وحد المخزون قاعدين في نص عمود واحد طويل، فبيقطعوا مجموعة التسعير عن مجموعة العرض، والمدير بيلف في الفورم بدل ما يلاقي كل حاجة في مكانها.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-88" data-n="88"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-88" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" id="n89">
+  <div class="card-top">
+    <span class="num">٨٩</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>أزرار الصف غير متسقة: الطلبات فيها حذف والمنتجات لأ</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات والطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت أزرار الصف في جدول المنتجات وجدول الطلبات.</dd></div>
+    <div><dt>المتوقع</dt><dd>نفس مجموعة الإجراءات لنفس النوع من الصفوف.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>صف الطلب فيه حذف، وصف المنتج فيه تعديل/نشر/إخفاء بس من غير حذف — سلوك مختلف لنفس النوع، ومفيش سبب واضح للفرق.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-89" data-n="89"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-89" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" id="n90">
+  <div class="card-top">
+    <span class="num">٩٠</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>الوزن البصري معكوس في صفحة التقييمات</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>التقييمات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحة التقييمات وراجعت أزرارها.</dd></div>
+    <div><dt>المتوقع</dt><dd>الإجراء الأساسي في الصفحة يبقى الأهم بصريًا.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الزرار الملوّن الأساسي هو «إرجاع للموقع» رغم إن التقييمات مخفية أصلًا، فالعين بتتشد لحاجة مش هي الهدف الأساسي من الصفحة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-90" data-n="90"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-90" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="عالي" id="n91">
+  <div class="card-top">
+    <span class="num">٩١</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>جدول الطلبات أوسع من الشاشة وأول عمود خارجها بدون مؤشر سحب</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات على الموبايل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت الطلبات على عرض ٣٩٠ وقِست عرض الجدول وموضع أول عمود.</dd></div>
+    <div><dt>المتوقع</dt><dd>الجدول يتحول لكروت أو يبقى فيه تمرير أفقي واضح.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>عرض الجدول ٦٦٠–٧٣٠ داخل صندوق عرضه ٣٢٨، وأول عمود عند x = −٣٧٣ يعني بره الشاشة، ومفيش أي مؤشر إن فيه سحب — فالمدير على الموبايل مش شايف نص الجدول ولا عارف إنه موجود.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-91" data-n="91"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-91" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="91"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/m-orders.webp" alt="جدول الطلبات أوسع من الشاشة وأول عمود خارجها بدون مؤشر سحب" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>جدول الطلبات على ٣٩٠: أعمدة خارج الشاشة.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n92">
+  <div class="card-top">
+    <span class="num">٩٢</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>أفاتار الموظف بحرف لاتيني S وحساب العميل بحرف عربي م</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الهيدر</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت أفاتار حساب الموظف «شهد» بأفاتار حساب العميل.</dd></div>
+    <div><dt>المتوقع</dt><dd>نفس قاعدة العرض في الاتنين.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الموظف بيظهر بحرف S لاتيني والعميل بحرف م عربي، فالشكل غير متسق ومش واضح إن الاتنين نفس نوع العنصر.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-92" data-n="92"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-92" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="92"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/avatar.webp" alt="أفاتار الموظف بحرف لاتيني S وحساب العميل بحرف عربي م" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>أفاتار الموظف بحرف لاتيني.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n93">
+  <div class="card-top">
+    <span class="num">٩٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>نسبة المرتجعات رقمين مختلفين لنفس المقياس</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المرتجعات والطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت نسبة المرتجعات في شاشة المرتجعات (٨٪) مع شاشة الطلبات (١ من ١٧ = ٥.٩٪).</dd></div>
+    <div><dt>المتوقع</dt><dd>رقم واحد محسوب بنفس الطريقة في كل الشاشات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>شاشة المرتجعات بتقول ٨٪ وشاشة الطلبات بتقول ٥.٩٪ لنفس الفترة ونفس البيانات — يعني فيه تقريرين بيتناقضوا والمدير مش هيعرف يصدّق مين.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-93" data-n="93"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-93" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" id="n94">
+  <div class="card-top">
+    <span class="num">٩٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>أرقام الطلبات والتليفونات لاتينية وسط جدول عربي-هندي وبادئة الطلب مقصوصة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت شكل الأرقام في جدول الطلبات.</dd></div>
+    <div><dt>المتوقع</dt><dd>كل الأرقام بنفس الشكل، ورقم الطلب كامل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>أرقام الطلبات والتليفونات لاتينية بينما باقي الجدول عربي-هندي، وبادئة رقم الطلب مقصوصة (MN-00002… بدل الرقم كامل) فمش بيفرّق بين طلبين متشابهين.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-94" data-n="94"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-94" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="94"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/totals.webp" alt="أرقام الطلبات والتليفونات لاتينية وسط جدول عربي-هندي وبادئة الطلب مقصوصة" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>جدول الطلبات: أرقام لاتينية وسط جدول عربي.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" id="n95">
+  <div class="card-top">
+    <span class="num">٩٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">بج</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>مفاتيح إنجليزي ظاهرة للمستخدم في الإعدادات</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الإعدادات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت إعدادات الدفع في اللوحة.</dd></div>
+    <div><dt>المتوقع</dt><dd>تسميات عربية واضحة لكل طريقة دفع.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>المفاتيح بتظهر بالشكل ده: cod / card / wallet_vodafone / instapay — يعني المستخدم بيشوف اسم المتغير البرمجي بدل «الدفع عند الاستلام» و«محفظة فودافون كاش».</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-95" data-n="95"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-95" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n96">
+  <div class="card-top">
+    <span class="num">٩٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>صيغ تواريخ مختلفة بين الشاشات وكروت بتعرض ٠ بدل «—»</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>نظرة عامة</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت صيغة التاريخ في الطلبات والمرتجعات ونظرة عامة.</dd></div>
+    <div><dt>المتوقع</dt><dd>صيغة تاريخ واحدة، والقيمة الفاضية تتعرض «—» مش صفر.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>التواريخ بتظهر بصيغ مختلفة من شاشة لشاشة، وكروت بتعرض ٠ بينما القايمة الفعلية فاضية — صفر معناها «فيه بيانات وقيمتها صفر»، مش «مفيش بيانات».</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-96" data-n="96"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-96" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="متوسط" id="n97">
+  <div class="card-top">
+    <span class="num">٩٧</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>إمبري ستيت مضلّل: «جرّب تغيير الفلتر أو البحث» في صفحة مفيهاش فلتر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>حالات فاضية</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت صفحات فاضية في اللوحة وراجعت الرسالة اللي بتظهر.</dd></div>
+    <div><dt>المتوقع</dt><dd>رسالة مناسبة للسياق: «لسه مفيش بيانات» مع الخطوة اللي تتعمل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الرسالة بتقول «جرّب تغيير الفلتر أو البحث» في صفحات مفيهاش فلتر ولا بحث أصلًا، وKPIs بتعرض أصفار بدل «—». العميل بيدور على فلتر مش موجود.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-97" data-n="97"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-97" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="97"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/c5-empty.webp" alt="إمبري ستيت مضلّل: «جرّب تغيير الفلتر أو البحث» في صفحة مفيهاش فلتر" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>حالة فاضية بتدعو لتغيير فلتر غير موجود.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="عالي" id="n101">
+  <div class="card-top">
+    <span class="num">١٠١</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>أحجام خطوط صغيرة جدًا في الداشبورد على الموبايل</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الطلبات على الموبايل</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قِست أحجام الخطوط في صفحة الطلبات على عرض ٣٩٠.</dd></div>
+    <div><dt>المتوقع</dt><dd>الحد الأدنى ١٤ بكسل للنص العادي.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>١١٢ عنصر نصي أصغر من ١٤ بكسل، أصغرهم ٩.٥ بكسل — يعني قراءة الجدول على الموبايل متعبة فعليًا.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-101" data-n="101"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-101" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  <figure class="shot"><button class="shot-btn" type="button" data-full="101"><img src="https://dengoo-assistant.github.io/hadouta-qa/img/d1-text.webp" alt="أحجام خطوط صغيرة جدًا في الداشبورد على الموبايل" loading="lazy" decoding="async"><span class="zoom">كبّر الصورة</span></button><figcaption>خطوط صغيرة في الطلبات على الموبايل.</figcaption></figure>
+</article>
+<article class="card" data-area="dash" data-kind="ملاحظة" data-sev="منخفض" id="n106">
+  <div class="card-top">
+    <span class="num">١٠٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind">ملاحظة</span>
+    <span class="chip area">الداشبورد</span>
+  </div>
+  <h3>«مسودة (غير ظاهر)» خلط مذكر ومؤنث</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>المنتجات</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت تسمية حالة المنتج في الجدول.</dd></div>
+    <div><dt>المتوقع</dt><dd>صياغة متسقة: «مسودة (غير ظاهرة)».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>المكتوب «مسودة (غير ظاهر)» — الصفة مش مطابقة للموصوف.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="dash-106" data-n="106"> <span>أضِف للتسليم</span></label>
+    <textarea class="pick-note" rows="2" data-id="dash-106" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article></div>
+    <button class="more" type="button" data-area="dash">عرض المزيد</button>
+  </section>
+
+  <section id="works">
+    <div class="sec-head"><h2>شغال كويس</h2><p>الحاجات اللي اتفحصت وطلعت سليمة</p></div>
+    <div class="works-grid">
+      
+<div class="works-block">
+  <h3>الموقع</h3>
+  <ul class="works"><li><span class="tick" aria-hidden="true">✓</span>البحث العربي بالاقتراحات، وحالة «لا توجد نتائج» مصممة وواضحة.</li><li><span class="tick" aria-hidden="true">✓</span>الفلاتر: «خصومات فقط» قلّل النتائج من ٢٤ إلى ٥ منتجات، وفلتر السعر أعطى ١٨ منتجًا تحت ٥٠٠، والترتيب بالسعر تصاعدي وتنازلي رتّب الأرقام فعليًا (من ١٥٠ إلى ٩٢٠).</li><li><span class="tick" aria-hidden="true">✓</span>إضافة للسلة كزائر، تعديل الكمية، والحذف من السلة.</li><li><span class="tick" aria-hidden="true">✓</span>الشحن: ٦٠ جنيهًا تحت ١٥٠٠، ومجاني عند ١٦٠٠، والرسالة في الشريط العلوي مطابقة.</li><li><span class="tick" aria-hidden="true">✓</span>التحقق من حقول الطلب: اسم وهاتف وعنوان، برسائل عربية واضحة وحدود حمراء.</li><li><span class="tick" aria-hidden="true">✓</span>إتمام طلب بالدفع عند الاستلام وتوليد رقم طلب (MN-000019) وتسجيله في الحساب.</li><li><span class="tick" aria-hidden="true">✓</span>إنشاء حساب جديد، تسجيل الدخول، ورسالة خطأ بيانات الدخول.</li><li><span class="tick" aria-hidden="true">✓</span>اتجاه RTL سليم، ولا يوجد تمرير أفقي على عرض ٣٩٠ بكسل في الصفحات المفحوصة.</li><li><span class="tick" aria-hidden="true">✓</span>صفحة 404 مصممة وواضحة وبرجوع للرئيسية والمتجر.</li><li><span class="tick" aria-hidden="true">✓</span>SEO كامل: عنوان ووصف وcanonical وog وtwitter لكل صفحة، وJSON-LD للمنتج ببيانات صحيحة (السعر والكود والتوفر)، وBreadcrumbList.</li><li><span class="tick" aria-hidden="true">✓</span>كل الروابط الداخلية سليمة: ٣٣ مسار (منها ٢٤ منتج و٦ أقسام) كلهم ٢٠٠، والمسارات غير الموجودة بترجع ٤٠٤ صح.</li><li><span class="tick" aria-hidden="true">✓</span>رسالة فشل الطلب موجودة وواضحة: «انقطع الاتصال قبل تسجيل الطلب، يرجى المحاولة مرة أخرى»، والزرار بيتقفل أثناء الإرسال (مفيش تكرار طلب).</li><li><span class="tick" aria-hidden="true">✓</span>ستيبر الكمية بيقف عند حد المخزون وبيتعطّل الزرار — ٢٥٠ ضغطة سريعة متجاوزتش المتاح.</li><li><span class="tick" aria-hidden="true">✓</span>الأداء: الرئيسية بتتحمل في ٢٣ طلب وحوالي ٥٠٠ كيلو، وأكبر صورة ٩٣ كيلو، ومفيش تمرير أفقي على ٣٩٠.</li><li><span class="tick" aria-hidden="true">✓</span>التقييم الفعلي للتحميل: TTFB ٣٩٢ms، وdomContentLoaded ١.١ ثانية، وتحميل كامل ١.١٦ ثانية على الشبكة الحالية.</li><li><span class="tick" aria-hidden="true">✓</span>الأمان: كل المسارات المحمية بترجع 401 بدون توكن (/api/v1/orders و/api/v1/auth/me)، وطلبات أرقام ١ و١٢ و١٩ بترجع 404 للزائر — يعني مفيش وصول لطلب حد تاني بتغيير الرقم.</li><li><span class="tick" aria-hidden="true">✓</span>رسائل التحقق العربية للحقول الفاضية والمسافات فقط: «أدخل الاسم» و«أدخل رقم هاتف صحيح» و«أدخل العنوان»، وبتظهر تحت الحقل مباشرة.</li><li><span class="tick" aria-hidden="true">✓</span>التوكن مش متخزّن في localStorage ولا sessionStorage، فمفيش توكن قابل للسرقة من أي سكربت في الصفحة.</li><li><span class="tick" aria-hidden="true">✓</span>الكيبورد: ترتيب التركيز منطقي (القائمة، الشعار، البحث، الحساب، السلة، الفلاتر، المنتجات)، وعند التركيز بـTab بيظهر إطار واضح ٢ بكسل بلون العلامة.</li><li><span class="tick" aria-hidden="true">✓</span>مفيش أي نص مقطوع في المتجر، ولا تمرير أفقي على ٣٩٠ (scrollWidth = clientWidth = ٣٩٠).</li><li><span class="tick" aria-hidden="true">✓</span>المخزون بينقص فعلاً مع كل طلب، والبيع الزيادة ممنوع: طلب كمية أكبر من المتاح (٥٠ لصنف مخزونه ٤) بيترفض برسالة واضحة من السيرفر.</li></ul>
+</div>
+      
+<div class="works-block">
+  <h3>الداشبورد</h3>
+  <ul class="works"><li><span class="tick" aria-hidden="true">✓</span>تسجيل الدخول بكلمة مرور صحيحة، والبقاء داخل الجلسة، ورابط «نسيت كلمة المرور» موجود في صفحة الدخول.</li><li><span class="tick" aria-hidden="true">✓</span>كل عناصر القائمة الـ١٧ تفتح صفحاتها بدون خطأ، والتصنيفات (العمليات، النمو، الأقسام، الإدارة) واضحة.</li><li><span class="tick" aria-hidden="true">✓</span>جداول الطلبات والمنتجات والمخزون والعملاء: ترقيم صفحات سليم، وبحث بالاسم أو الكود، وتبويبات حالة تعمل وتعرض العدّادات الصحيحة.</li><li><span class="tick" aria-hidden="true">✓</span>إنشاء منتج، تعديله، إخفاؤه، نشره، وإضافة اختيار بمخزون — والمخزون يتغير في الجدول فعلاً بعد الحفظ.</li><li><span class="tick" aria-hidden="true">✓</span>رفع صور المنتج يعمل، والصورة تظهر في جدول المنتجات بعد الحفظ.</li><li><span class="tick" aria-hidden="true">✓</span>استيراد المنتجات: معاينة قبل الاستيراد (عدد الصفوف والمنتجات والأخطاء صفًا صفًا)، والاستيراد أنشأ المنتج باختياراته ومخزونه الصحيح.</li><li><span class="tick" aria-hidden="true">✓</span>تسوية المخزون: النافذة تعرض الكمية الحالية والسبب والنتيجة قبل الحفظ.</li><li><span class="tick" aria-hidden="true">✓</span>تسجيل مرتجع: البحث برقم الطلب يعرض الطلب وأصنافه وسعره ثم يطلب سبب الإرجاع.</li><li><span class="tick" aria-hidden="true">✓</span>إنشاء كوبون جديد يظهر فورًا في الجدول، وتوقيفه يعمل.</li><li><span class="tick" aria-hidden="true">✓</span>الإشعارات: الطلبات الجديدة بالمبلغ والمحافظة والوقت النسبي، «تحديد الكل كمقروء»، وتنبيه المخزون القارب على النفاد.</li><li><span class="tick" aria-hidden="true">✓</span>حفظ الإعدادات يرجع رسالة «تم حفظ بيانات المتجر» بدون أخطاء.</li><li><span class="tick" aria-hidden="true">✓</span>الداشبورد على موبايل ٣٩٠: القائمة تتحول لزرار، والصفحة بلا تمرير أفقي، والفورمات تترتب في عمود واحد مقروء.</li></ul>
+</div>
+    </div>
+  </section>
+
+  <section id="untested">
+    <div class="sec-head"><h2>لم يُختبر</h2><p>وكل واحدة بسببها</p></div>
+    <ul class="untested"><li><strong>الدفع الإلكتروني</strong><span>المتجر لا يوفره؛ الدفع عند الاستلام فقط، وبوابة الدفع غير موصولة.</span></li><li><strong>تغيير كلمة المرور أو إعدادات الأسعار والشحن والدفع</strong><span>ممنوع في نطاق التيست، فلم ألمس أي قيمة.</span></li><li><strong>الصلاحيات بدور محدود</strong><span>يوجد حساب مدير عام واحد فقط، فلا يوجد موظف بصلاحيات ناقصة أجرّب بيه.</span></li><li><strong>إشعارات البريد والواتساب وPusher</strong><span>تحتاج مفاتيح خارجية ولم تُفعَّل.</span></li><li><strong>ترتيب الصور أو حذفها بعد الرفع، وحدود الحجم</strong><span>محتاجة ملفات وأحجام مختلفة، ومحاولة الحذف ممكن تبوّظ صور منتجات حقيقية.</span></li><li><strong>تصدير Excel من الطلبات والمخزون والعملاء والمالية</strong><span>الأزرار موجودة، لكن لم أفتح الملفات الناتجة.</span></li><li><strong>شبكة 3G حقيقية أو انقطاع فعلي</strong><span>حاكيت البطء وفشل الشبكة من داخل الصفحة (تأخير وإلغاء الطلبات)، لكن من غير تقييد شبكة حقيقي على الجهاز.</span></li></ul>
+  </section>
+
+  <p class="note-box">اختبار على نسخة تحت التيست: كل البيانات اللي اتُنشئت موسومة بكلمة TEST (حساب عميل، أوردر MN-000019، منتجات qa-mah-1 وqa-imp-mah، وكوبون QATEST150 موقوف). لم يُنفَّذ أي دفع حقيقي، ولم تُغيَّر كلمات المرور ولا إعدادات الأسعار والشحن.</p>
+
+  <footer>فُحصت النسخة الحية في ٢٣ ديسمبر ٢٠٢٦ · ديسكتوب ١٤٤٠ بكسل وموبايل ٣٩٠ بكسل</footer>
+</main>
+
+<div class="lightbox"><button type="button">إغلاق</button><img alt=""></div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var state={area:'all',kind:'all',sev:'all'};
+  var shown={};
+  var PAGE=6;
+  function match(c){
+    return (state.area==='all'||c.dataset.area===state.area)
+      && (state.kind==='all'||c.dataset.kind===state.kind)
+      && (state.sev==='all'||c.dataset.sev===state.sev);
+  }
+  function render(){
+    var visible=cards.filter(match);
+    var filtering = (state.area!=='all'||state.kind!=='all'||state.sev!=='all');
+    cards.forEach(function(c){c.hidden=true;});
+    var byArea={site:[],dash:[]};
+    visible.forEach(function(c){byArea[c.dataset.area].push(c);});
+    Object.keys(byArea).forEach(function(a){
+      var limit = filtering ? byArea[a].length : (shown[a]||PAGE);
+      byArea[a].forEach(function(c,i){c.hidden=i>=limit;});
+      var btn=document.querySelector('.more[data-area="'+a+'"]');
+      var lab=document.querySelector('[data-shown="'+a+'"]');
+      if(lab) lab.textContent='بيظهر '+toAr(Math.min(limit,byArea[a].length))+' من '+toAr(byArea[a].length);
+      if(!btn) return;
+      var left=byArea[a].length-limit;
+      btn.hidden=left<=0;
+      btn.textContent='عرض المزيد ('+toAr(left)+' كمان)';
+    });
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var k=el.dataset.count;
+      var n=cards.filter(function(c){
+        if(k==='all') return true;
+        if(k==='high'||k==='mid'||k==='low') return c.dataset.sev==={high:'عالي',mid:'متوسط',low:'منخفض'}[k];
+        if(k==='site'||k==='dash') return c.dataset.area===k;
+        return c.dataset.kind===k;
+      }).length;
+      el.textContent=toAr(n);
+    });
+    document.querySelectorAll('.empty').forEach(function(e){e.hidden=true;});
+    if(visible.length===0){
+      var t=document.querySelector('.empty'); if(t) t.hidden=false;
+    }
+  }
+  function toAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  document.querySelectorAll('.fbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var g=b.dataset.group,v=b.dataset.value;
+      state[g]=v;
+      document.querySelectorAll('.fbtn[data-group="'+g+'"]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+      shown={};render();
+    });
+  });
+  document.querySelectorAll('.more').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=b.dataset.area; shown[a]=(shown[a]||PAGE)+PAGE; render();
+    });
+  });
+  var lb=document.querySelector('.lightbox'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('.shot-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var img=b.querySelector('img'); lbImg.src=img.src; lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(e){ if(e.target!==lbImg) lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+  var links=[].slice.call(document.querySelectorAll('nav.jump a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){
+    var y=window.scrollY+140,idx=0;
+    secs.forEach(function(s,i){ if(s&&s.offsetTop<=y) idx=i; });
+    links.forEach(function(a,i){a.classList.toggle('on',i===idx);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  render();spy();
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='hadoutaQA.sel.v1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function ar(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
+  var st=load();
+  function count(){ return Object.keys(st).filter(function(k){return st[k];}).length; }
+  function paint(){
+    var n=count(), c=document.getElementById('pickCount'), p=document.getElementById('pickPill');
+    if(c) c.textContent=ar(n); if(p) p.classList.toggle('zero', n===0);
+    document.querySelectorAll('.pick-cb').forEach(function(cb){
+      var on=!!st[cb.dataset.id]; cb.checked=on;
+      var card=cb.closest('.card'); if(card) card.classList.toggle('picked',on);
+    });
+    document.querySelectorAll('.pick-note').forEach(function(t){
+      var v=(st[t.dataset.id]&&st[t.dataset.id].note)||'';
+      if(document.activeElement!==t && t.value!==v) t.value=v;
+    });
+  }
+  var timers={};
+  document.querySelectorAll('.pick-cb').forEach(function(cb){
+    cb.addEventListener('change',function(){
+      var id=cb.dataset.id;
+      if(cb.checked){ st[id]=st[id]||{note:''}; } else { delete st[id]; }
+      save(st); paint();
+    });
+  });
+  document.querySelectorAll('.pick-note').forEach(function(t){
+    t.addEventListener('input',function(){
+      var id=t.dataset.id;
+      clearTimeout(timers[id]);
+      timers[id]=setTimeout(function(){
+        if(!st[id]) st[id]={note:''};
+        st[id].note=t.value; save(st);
+        var cb=document.querySelector('.pick-cb[data-id="'+id+'"]');
+        if(cb && !cb.checked){ cb.checked=true; }
+        paint();
+      },350);
+    });
+  });
+  window.addEventListener('storage',function(e){ if(e.key===KEY){ st=load(); paint(); } });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ st=load(); paint(); } });
+  paint();
+})();
+</script>
+
+</body>
+</html>
