@@ -382,7 +382,7 @@ window.HDQA_ROOM=(function(){
     var items=[];
     Object.keys(map).forEach(function(id){ var v=map[id]; if(!v) return; items.push({i:id,n:(v.note||''),s:(v.status||''),r:(v.retest||''),by:(v.by||by||''),ts:(v.ts||Date.now())}); });
     if(!items.length) return false;
-    try{ R.mq.publish(R.topic, JSON.stringify({v:2,items:items,by:by||'زائر',ts:Date.now()}), {retain:true,qos:0}); return true; }catch(e){ return false; }
+    try{ R.mq.publish(R.topic, JSON.stringify({v:2,items:items,by:by||'',ts:Date.now()}), {retain:true,qos:0}); return true; }catch(e){ return false; }
   };
   return R;
 })();

@@ -1302,6 +1302,22 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 </main>
 
 <div class="lightbox"><button type="button">إغلاق</button><img alt=""></div>
+<div class="who-modal" id="whoModal" hidden>
+  <div class="who-card" role="dialog" aria-modal="true">
+    <h3>اسمك في الغرفة</h3>
+    <p>الاسم ده هيظهر لأي حد في الغرفة جنب أي تغيير تعمله.</p>
+    <input id="whoInput" maxlength="24" placeholder="اكتب اسمك">
+    <div class="who-sugg">
+      <button type="button" class="who-sugg-b" data-n="دنجو">دنجو</button>
+      <button type="button" class="who-sugg-b" data-n="انستنكت دنجو (التيستر)">انستنكت دنجو (التيستر)</button>
+      <button type="button" class="who-sugg-b" data-n="شهوده">شهوده</button>
+      <button type="button" class="who-sugg-b" data-n="انستنكت شهد (الديفلوبر)">انستنكت شهد (الديفلوبر)</button>
+    </div>
+    <div class="who-actions">
+      <button class="fa-btn primary" id="whoSave" type="button">احفظ الاسم</button>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.card'));
@@ -1447,7 +1463,7 @@ window.HDQA_ROOM=(function(){
     var items=[];
     Object.keys(map).forEach(function(id){ var v=map[id]; if(!v) return; items.push({i:id,n:(v.note||''),s:(v.status||''),r:(v.retest||''),by:(v.by||by||''),ts:(v.ts||Date.now())}); });
     if(!items.length) return false;
-    try{ R.mq.publish(R.topic, JSON.stringify({v:2,items:items,by:by||'زائر',ts:Date.now()}), {retain:true,qos:0}); return true; }catch(e){ return false; }
+    try{ R.mq.publish(R.topic, JSON.stringify({v:2,items:items,by:by||'',ts:Date.now()}), {retain:true,qos:0}); return true; }catch(e){ return false; }
   };
   return R;
 })();
@@ -1455,7 +1471,13 @@ window.HDQA_ROOM=(function(){
 <script>
 (function(){
   var KEY='hadoutaQA.sel.v1';
-  var WHO=(function(){ try{ var w=localStorage.getItem('hadoutaQA.who'); if(!w){ w='زائر-'+Math.random().toString(36).slice(2,6); localStorage.setItem('hadoutaQA.who',w);} return w; }catch(e){ return 'زائر'; } })();
+  var WHO=''; try{ WHO=localStorage.getItem('hadoutaQA.who')||''; }catch(e){}
+  function setWho(n){ n=(n||'').trim(); if(!n) return false; WHO=n; try{ localStorage.setItem('hadoutaQA.who',n); }catch(e){} paintWho(); return true; }
+  function askWho(){
+    var m=document.getElementById('whoModal'); if(!m) return;
+    var inp=document.getElementById('whoInput'); if(inp) inp.value=WHO||'';
+    m.hidden=false; setTimeout(function(){ if(inp){ inp.focus(); inp.select(); } },50);
+  }
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
   function ar(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
@@ -1524,10 +1546,11 @@ window.HDQA_ROOM=(function(){
     });
   }
   var timers={};
-  function touch(id){ if(!st[id]) st[id]={note:'',status:'جديد'}; st[id].by=WHO; st[id].ts=Date.now(); }
+  function touch(id){ if(!WHO){ askWho(); return; } if(!st[id]) st[id]={note:'',status:'جديد'}; st[id].by=WHO; st[id].ts=Date.now(); }
   document.querySelectorAll('.pick-cb').forEach(function(cb){
     cb.addEventListener('change',function(){
       var id=cb.dataset.id;
+      if(!WHO){ askWho(); cb.checked=false; return; }
       if(cb.checked){ touch(id); } else { delete st[id]; }
       save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO);
     });
@@ -1535,6 +1558,7 @@ window.HDQA_ROOM=(function(){
   document.querySelectorAll('.pick-status').forEach(function(sel){
     sel.addEventListener('change',function(){
       var id=sel.dataset.id;
+      if(!WHO){ askWho(); return; }
       if(!st[id]) st[id]={note:'',status:'جديد'};
       st[id].status=sel.value; st[id].by=WHO; st[id].ts=Date.now();
       save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO);
@@ -1542,13 +1566,13 @@ window.HDQA_ROOM=(function(){
   });
   document.querySelectorAll('.pick-note').forEach(function(t){
     t.addEventListener('input',function(){
-      var id=t.dataset.id; clearTimeout(timers[id]);
+      var id=t.dataset.id; if(!WHO){ askWho(); return; } clearTimeout(timers[id]);
       timers[id]=setTimeout(function(){ if(!st[id]) st[id]={note:'',status:'جديد'}; st[id].note=t.value; touch(id); save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO); },350);
     });
   });
   document.querySelectorAll('.pick-retest').forEach(function(t){
     t.addEventListener('input',function(){
-      var id=t.dataset.id; clearTimeout(timers['r'+id]);
+      var id=t.dataset.id; if(!WHO){ askWho(); return; } clearTimeout(timers['r'+id]);
       timers['r'+id]=setTimeout(function(){ if(!st[id]) st[id]={note:'',status:'إعادة اختبار'}; st[id].retest=t.value; touch(id); save(st); paint(); if(window.HDQA_ROOM) window.HDQA_ROOM.publish(st,WHO); },350);
     });
   });
@@ -1578,7 +1602,7 @@ window.HDQA_ROOM=(function(){
     window.HDQA_ROOM.onRemote=applyRemote;
     window.HDQA_ROOM.onStatus=function(s,code){
       setRoom(s==='on',code);
-      if(s==='on'){ window.HDQA_ROOM.say(WHO); paintWho(); if(!window.__hdqaIv){ window.__hdqaIv=setInterval(function(){ if(window.HDQA_ROOM && window.HDQA_ROOM.code){ window.HDQA_ROOM.say(WHO); paintWho(); } },25000); } }
+      if(s==='on'){ if(!WHO){ askWho(); } else { window.HDQA_ROOM.say(WHO); } paintWho(); if(!window.__hdqaIv){ window.__hdqaIv=setInterval(function(){ if(window.HDQA_ROOM && window.HDQA_ROOM.code && WHO){ window.HDQA_ROOM.say(WHO); paintWho(); } },25000); } }
     };
     var code=window.HDQA_ROOM.fromHash();
     if(code){ var iv=setInterval(function(){ if(window.mqtt){ clearInterval(iv); window.HDQA_ROOM.connect(code); } },200); setTimeout(function(){clearInterval(iv);},8000); }
@@ -1661,6 +1685,17 @@ window.HDQA_ROOM=(function(){
     window.addEventListener('resize', closeMenu);
     window.__stRefresh=function(){ document.querySelectorAll('select.pick-status').forEach(paintBtn); };
   })();
+  var _ws=document.getElementById('whoSave');
+  if(_ws) _ws.addEventListener('click', function(){
+    var v=(document.getElementById('whoInput')||{}).value||'';
+    if(!setWho(v)){ return; }
+    document.getElementById('whoModal').hidden=true;
+    if(window.HDQA_ROOM && window.HDQA_ROOM.code){ window.HDQA_ROOM.say(WHO); window.HDQA_ROOM.publish(st,WHO); }
+    paint();
+  });
+  document.querySelectorAll('.who-sugg-b').forEach(function(b){
+    b.addEventListener('click', function(){ var inp=document.getElementById('whoInput'); if(inp) inp.value=b.dataset.n; var sv=document.getElementById('whoSave'); if(sv) sv.click(); });
+  });
   paint();
 })();
 </script>
