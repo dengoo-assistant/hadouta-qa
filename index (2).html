@@ -166,6 +166,8 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .st-opt[aria-selected="true"] .st-check{opacity:1}
 .st-backdrop{position:fixed;inset:0;background:rgba(42,13,26,.3);z-index:55;display:none}
 .st-backdrop.on{display:block}
+.filters-wrap{position:sticky;top:0;z-index:28;background:rgba(255,248,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:.45rem 0 .35rem;margin:.2rem 0 .3rem}
+@media(max-width:560px){ .filters-wrap{top:0;padding:.35rem 0 .3rem} }
 .deliver-bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0 .2rem}
 .dlv-btn{border:1px solid var(--line);background:#fff;color:var(--burgundy);border-radius:999px;padding:.32rem .8rem;font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .dlv-btn.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
@@ -245,6 +247,13 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
 .fa-note{margin:.6rem 0 0;background:var(--sand);border:1px solid #EAD7C7;border-radius:12px;padding:.55rem .7rem;font-size:.85rem;color:#5A3A2A;white-space:pre-wrap}
 .fa-note b{display:block;font-size:.72rem;color:var(--burgundy);margin-bottom:.15rem}
 .fa-img{display:block;width:100%;max-width:520px;border-radius:12px;border:1px solid var(--line);margin:.6rem 0 0}
+.fa-filters{display:flex;flex-direction:column;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.6rem .7rem;margin:0 0 1rem;position:sticky;top:0;z-index:26}
+.ff-group{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.ff-lbl{font-size:.74rem;font-weight:800;color:var(--muted);min-width:3.6rem}
+.ff-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.24rem .6rem;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
+.ff-btn.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.ff-btn b{font-weight:900;opacity:.85}
+@media(max-width:560px){ .fa-filters{padding:.5rem .55rem} .ff-lbl{min-width:3rem;font-size:.7rem} .ff-btn{font-size:.72rem;padding:.22rem .5rem} }
 .fa-ctl{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .2rem}
 .fa-note-edit-l{display:block;margin:.55rem 0 0;font-size:.82rem;font-weight:800;color:var(--burgundy)}
 .fa-note-edit{width:100%;margin-top:.35rem;font-family:inherit;font-size:.9rem;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;min-height:60px;resize:vertical}
@@ -272,6 +281,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </div>
     </div>
     <div class="fa-room" id="roomBar" style="margin:.2rem 0 .4rem"><span id="roomState">شغال على جهازك</span></div>
+    <div class="filters-wrap">
     <div class="deliver-bar" id="deliverBar">
       <button type="button" class="dlv-btn on" data-dlv="all" id="dlvAll">الكل (<b id="dlvAllN">٠</b>)</button>
       <button type="button" class="dlv-btn" data-dlv="deliver" id="dlvDeliver">التسليم (<b id="dlvDeliverN">٠</b>)</button>
@@ -284,6 +294,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       <button type="button" class="stf-btn" data-st="إعادة اختبار">إعادة اختبار (<b data-stn="إعادة اختبار">٠</b>)</button>
       <button type="button" class="stf-btn" data-st="اتحلت">اتحلت (<b data-stn="اتحلت">٠</b>)</button>
       <button type="button" class="stf-btn" data-st="لسه فيها مشكلة">لسه فيها مشكلة (<b data-stn="لسه فيها مشكلة">٠</b>)</button>
+    </div>
     </div>
     <nav class="jump" aria-label="أقسام التقرير">
       <a href="#summary">الحصيلة</a>
