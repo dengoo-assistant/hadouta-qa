@@ -166,6 +166,8 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .st-opt[aria-selected="true"] .st-check{opacity:1}
 .st-backdrop{position:fixed;inset:0;background:rgba(42,13,26,.3);z-index:55;display:none}
 .st-backdrop.on{display:block}
+.filters-wrap{position:sticky;top:0;z-index:28;background:rgba(255,248,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:.45rem 0 .35rem;margin:.2rem 0 .3rem}
+@media(max-width:560px){ .filters-wrap{top:0;padding:.35rem 0 .3rem} }
 .deliver-bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0 .2rem}
 .dlv-btn{border:1px solid var(--line);background:#fff;color:var(--burgundy);border-radius:999px;padding:.32rem .8rem;font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .dlv-btn.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
@@ -272,6 +274,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </div>
     </div>
     <div class="fa-room" id="roomBar" style="margin:.2rem 0 .4rem"><span id="roomState">شغال على جهازك</span></div>
+    <div class="filters-wrap">
     <div class="deliver-bar" id="deliverBar">
       <button type="button" class="dlv-btn on" data-dlv="all" id="dlvAll">الكل (<b id="dlvAllN">٠</b>)</button>
       <button type="button" class="dlv-btn" data-dlv="deliver" id="dlvDeliver">التسليم (<b id="dlvDeliverN">٠</b>)</button>
@@ -284,6 +287,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       <button type="button" class="stf-btn" data-st="إعادة اختبار">إعادة اختبار (<b data-stn="إعادة اختبار">٠</b>)</button>
       <button type="button" class="stf-btn" data-st="اتحلت">اتحلت (<b data-stn="اتحلت">٠</b>)</button>
       <button type="button" class="stf-btn" data-st="لسه فيها مشكلة">لسه فيها مشكلة (<b data-stn="لسه فيها مشكلة">٠</b>)</button>
+    </div>
     </div>
     <nav class="jump" aria-label="أقسام التقرير">
       <a href="#summary">الحصيلة</a>

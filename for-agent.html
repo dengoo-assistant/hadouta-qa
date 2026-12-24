@@ -163,6 +163,8 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .st-opt[aria-selected="true"] .st-check{opacity:1}
 .st-backdrop{position:fixed;inset:0;background:rgba(42,13,26,.3);z-index:55;display:none}
 .st-backdrop.on{display:block}
+.filters-wrap{position:sticky;top:0;z-index:28;background:rgba(255,248,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:.45rem 0 .35rem;margin:.2rem 0 .3rem}
+@media(max-width:560px){ .filters-wrap{top:0;padding:.35rem 0 .3rem} }
 .deliver-bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0 .2rem}
 .dlv-btn{border:1px solid var(--line);background:#fff;color:var(--burgundy);border-radius:999px;padding:.32rem .8rem;font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .dlv-btn.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
