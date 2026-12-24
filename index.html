@@ -4219,17 +4219,19 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
 <script>
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.card'));
-  var state={area:'all',kind:'all',sev:'all'};
+  var state={area:'all',kind:'all',sev:'all',dlv:'all',st:'all'};
   var shown={};
   var PAGE=6;
   function match(c){
     return (state.area==='all'||c.dataset.area===state.area)
       && (state.kind==='all'||c.dataset.kind===state.kind)
-      && (state.sev==='all'||c.dataset.sev===state.sev);
+      && (state.sev==='all'||c.dataset.sev===state.sev)
+      && (state.dlv==='all'||(state.dlv==='deliver'&&c.dataset.deliver==='1'))
+      && (state.st==='all'||(c.dataset.status||'جديد')===state.st);
   }
   function render(){
     var visible=cards.filter(match);
-    var filtering = (state.area!=='all'||state.kind!=='all'||state.sev!=='all');
+    var filtering = (state.area!=='all'||state.kind!=='all'||state.sev!=='all'||state.dlv!=='all'||state.st!=='all');
     cards.forEach(function(c){c.hidden=true;});
     var byArea={site:[],dash:[]};
     visible.forEach(function(c){byArea[c.dataset.area].push(c);});
@@ -4244,6 +4246,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       btn.hidden=left<=0;
       btn.textContent='عرض المزيد ('+toAr(left)+' كمان)';
     });
+    window.__qaFilter=function(k,v){ state[k]=v; render(); };
     document.querySelectorAll('[data-count]').forEach(function(el){
       var k=el.dataset.count;
       var n=cards.filter(function(c){
@@ -4620,7 +4623,7 @@ window.HDQA_ROOM=(function(){
     var a=document.querySelectorAll('.card').length, d=document.querySelectorAll('.card[data-deliver="1"]').length;
     if(nAll) nAll.textContent=ar(a); if(nDlv) nDlv.textContent=ar(d);
     function setMode(m){
-      document.body.classList.toggle('only-deliver', m==='deliver');
+      if(window.__qaFilter) window.__qaFilter('dlv', m);
       if(all) all.classList.toggle('on', m!=='deliver');
       if(dlv) dlv.classList.toggle('on', m==='deliver');
     }
@@ -4634,7 +4637,7 @@ window.HDQA_ROOM=(function(){
       var b=e.target.closest && e.target.closest('.stf-btn'); if(!b) return;
       var v=b.dataset.st;
       bar.querySelectorAll('.stf-btn').forEach(function(x){ x.classList.toggle('on', x===b); });
-      if(v==='all') document.body.removeAttribute('data-stf'); else document.body.setAttribute('data-stf', v);
+      if(window.__qaFilter) window.__qaFilter('st', v);
     });
   })();
   var _sy=document.getElementById('syncBtn');
