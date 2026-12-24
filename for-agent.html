@@ -211,6 +211,9 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .who-card input{width:100%;font-family:inherit;font-size:1rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .who-card input:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:#E7B9CB}
 .who-actions{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+.who-sugg{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.who-sugg-b{border:1px solid var(--line);background:var(--sand);color:var(--burgundy);border-radius:999px;padding:.3rem .7rem;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.who-sugg-b:hover{background:var(--rose-soft);border-color:#E7B9CB}
 .fa-alert{border-radius:12px;padding:.6rem .8rem;margin:0 0 .9rem;font-size:.84rem;font-weight:800;line-height:1.7}
 .fa-alert.err{background:#FDEEF1;border:1px solid #F0C6D4;color:#9B1C34}
 .fa-alert.warn{background:#FFF7E6;border:1px solid #F3D9A4;color:#8A5A00}
@@ -269,6 +272,12 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
       <h3>اسمك في الغرفة</h3>
       <p>الاسم ده هيظهر لأي حد في الغرفة جنب أي تغيير تعمله.</p>
       <input id="whoInput" maxlength="24" placeholder="اكتب اسمك">
+      <div class="who-sugg">
+        <button type="button" class="who-sugg-b" data-n="دنجو">دنجو</button>
+        <button type="button" class="who-sugg-b" data-n="انستنكت دنجو (التيستر)">انستنكت دنجو (التيستر)</button>
+        <button type="button" class="who-sugg-b" data-n="شهوده">شهوده</button>
+        <button type="button" class="who-sugg-b" data-n="انستنكت شهد (الديفلوبر)">انستنكت شهد (الديفلوبر)</button>
+      </div>
       <div class="who-actions">
         <button class="fa-btn primary" id="whoSave" type="button">احفظ الاسم</button>
         <button class="fa-btn" id="whoSkip" type="button">بعدين</button>
@@ -818,6 +827,12 @@ window.HDQA_ROOM=(function(){
   });
   setInterval(function(){ if(R && R.code && R.mq && Object.keys(st).length){ R.publish(st, myName); } }, 45000);
   var whoBtn=document.getElementById('whoBtn'), whoSave=document.getElementById('whoSave'), whoSkip=document.getElementById('whoSkip');
+  document.querySelectorAll('.who-sugg-b').forEach(function(b){
+    b.addEventListener('click', function(){
+      var inp=document.getElementById('whoInput'); if(inp) inp.value=b.dataset.n;
+      var sv=document.getElementById('whoSave'); if(sv) sv.click();
+    });
+  });
   if(whoBtn) whoBtn.addEventListener('click', askName);
   if(whoSave) whoSave.addEventListener('click', function(){
     var v=(document.getElementById('whoInput')||{}).value||'';
