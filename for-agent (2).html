@@ -284,6 +284,33 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <h1>بنود التسليم</h1>
     <p>كل بند علّمت عليه «أضِف للتسليم» بيظهر هنا بترتيبه في الشيت، ومعاه ملاحظتك. انسخ القائمة أو نزّلها JSON وابعتها لأي وكيل.</p>
   </section>
+  <div class="fa-filters" id="faFilters">
+    <div class="ff-group"><span class="ff-lbl">الحالة</span>
+      <button type="button" class="ff-btn on" data-f="st" data-v="all">الكل <b data-fc="st:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="جديد">جديد <b data-fc="st:جديد">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="اتسلّم">اتسلّم <b data-fc="st:اتسلّم">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="إعادة اختبار">إعادة اختبار <b data-fc="st:إعادة اختبار">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="اتحلت">اتحلت <b data-fc="st:اتحلت">٠</b></button>
+      <button type="button" class="ff-btn" data-f="st" data-v="لسه فيها مشكلة">لسه فيها مشكلة <b data-fc="st:لسه فيها مشكلة">٠</b></button>
+    </div>
+    <div class="ff-group"><span class="ff-lbl">القسم</span>
+      <button type="button" class="ff-btn on" data-f="area" data-v="all">الكل <b data-fc="area:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="area" data-v="site">الموقع <b data-fc="area:site">٠</b></button>
+      <button type="button" class="ff-btn" data-f="area" data-v="dash">الداشبورد <b data-fc="area:dash">٠</b></button>
+    </div>
+    <div class="ff-group"><span class="ff-lbl">النوع</span>
+      <button type="button" class="ff-btn on" data-f="kind" data-v="all">الكل <b data-fc="kind:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="kind" data-v="بج">بج <b data-fc="kind:بج">٠</b></button>
+      <button type="button" class="ff-btn" data-f="kind" data-v="ملاحظة">ملاحظة <b data-fc="kind:ملاحظة">٠</b></button>
+      <button type="button" class="ff-btn" data-f="kind" data-v="اقتراح">اقتراح <b data-fc="kind:اقتراح">٠</b></button>
+    </div>
+    <div class="ff-group"><span class="ff-lbl">الخطورة</span>
+      <button type="button" class="ff-btn on" data-f="sev" data-v="all">الكل <b data-fc="sev:all">٠</b></button>
+      <button type="button" class="ff-btn" data-f="sev" data-v="عالي">عالي <b data-fc="sev:عالي">٠</b></button>
+      <button type="button" class="ff-btn" data-f="sev" data-v="متوسط">متوسط <b data-fc="sev:متوسط">٠</b></button>
+      <button type="button" class="ff-btn" data-f="sev" data-v="منخفض">منخفض <b data-fc="sev:منخفض">٠</b></button>
+    </div>
+  </div>
   <div class="fa-room" id="roomBar">
     <span class="fa-conn off" id="connChip">غير متصل — بتعمل على جهازك</span>
     <span id="roomState">شغال على جهازك</span>
@@ -332,33 +359,6 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       <input type="file" id="importFile" accept=".json,application/json">
       <button class="fa-btn primary" id="merge" type="button">ادمج</button>
       <button class="fa-btn" id="importCancel" type="button">إلغاء</button>
-    </div>
-  </div>
-  <div class="fa-filters" id="faFilters">
-    <div class="ff-group"><span class="ff-lbl">الحالة</span>
-      <button type="button" class="ff-btn on" data-f="st" data-v="all">الكل <b data-fc="st:all">٠</b></button>
-      <button type="button" class="ff-btn" data-f="st" data-v="جديد">جديد <b data-fc="st:جديد">٠</b></button>
-      <button type="button" class="ff-btn" data-f="st" data-v="اتسلّم">اتسلّم <b data-fc="st:اتسلّم">٠</b></button>
-      <button type="button" class="ff-btn" data-f="st" data-v="إعادة اختبار">إعادة اختبار <b data-fc="st:إعادة اختبار">٠</b></button>
-      <button type="button" class="ff-btn" data-f="st" data-v="اتحلت">اتحلت <b data-fc="st:اتحلت">٠</b></button>
-      <button type="button" class="ff-btn" data-f="st" data-v="لسه فيها مشكلة">لسه فيها مشكلة <b data-fc="st:لسه فيها مشكلة">٠</b></button>
-    </div>
-    <div class="ff-group"><span class="ff-lbl">القسم</span>
-      <button type="button" class="ff-btn on" data-f="area" data-v="all">الكل <b data-fc="area:all">٠</b></button>
-      <button type="button" class="ff-btn" data-f="area" data-v="site">الموقع <b data-fc="area:site">٠</b></button>
-      <button type="button" class="ff-btn" data-f="area" data-v="dash">الداشبورد <b data-fc="area:dash">٠</b></button>
-    </div>
-    <div class="ff-group"><span class="ff-lbl">النوع</span>
-      <button type="button" class="ff-btn on" data-f="kind" data-v="all">الكل <b data-fc="kind:all">٠</b></button>
-      <button type="button" class="ff-btn" data-f="kind" data-v="بج">بج <b data-fc="kind:بج">٠</b></button>
-      <button type="button" class="ff-btn" data-f="kind" data-v="ملاحظة">ملاحظة <b data-fc="kind:ملاحظة">٠</b></button>
-      <button type="button" class="ff-btn" data-f="kind" data-v="اقتراح">اقتراح <b data-fc="kind:اقتراح">٠</b></button>
-    </div>
-    <div class="ff-group"><span class="ff-lbl">الخطورة</span>
-      <button type="button" class="ff-btn on" data-f="sev" data-v="all">الكل <b data-fc="sev:all">٠</b></button>
-      <button type="button" class="ff-btn" data-f="sev" data-v="عالي">عالي <b data-fc="sev:عالي">٠</b></button>
-      <button type="button" class="ff-btn" data-f="sev" data-v="متوسط">متوسط <b data-fc="sev:متوسط">٠</b></button>
-      <button type="button" class="ff-btn" data-f="sev" data-v="منخفض">منخفض <b data-fc="sev:منخفض">٠</b></button>
     </div>
   </div>
   <div id="list"></div>
