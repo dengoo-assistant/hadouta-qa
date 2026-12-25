@@ -2053,7 +2053,7 @@
   "screen": "الداشبورد /livewire-d1714968/update (كل مكوّنات الأدمن)",
   "steps": "أخدت snapshot موقّع لمكوّن صفحة الموظفين (admin.management.staff) من الداشبورد، وبعدين بعت POST /livewire-d1714968/update من **جلسة ضيف جديدة تمامًا** (كوكي جديد من /admin/login، مفيش أي تسجيل دخول) مع CSRF بتاع نفس الجلسة، وطلبت تنفيذ openRow('5').",
   "expected": "401/302 لصفحة الدخول — الـroute محمي بـauth.",
-  "actual": "200 والمكوّن اتنفذ ورجّع 37 كيلو HTML فيهم بيانات الموظفين: الاسم، الإيميل، الدور، والصلاحيات (QA Security Test - limited / qa-security@hadouta-test.invalid / customer-service / customers,orders,returns,reviews). ونفس الشيء على مكوّن الإعدادات: saveStore وtoggleTax رجعوا 200 (لكن بحقل error=Unauthenticated. لأن الفعل نفسه بيتحقق). snapshot متلاعب فيه → 419 (checksum enforced). من غير CSRF → 419.\n\nالدليل: fresh guest session + admin.management.staff snapshot → openRow('5') = 200, htmlLen=37793, contains 'QA Security Test'. settings: saveStore/toggleTax = 200 مع error='Unauthenticated.'. tampered snapshot = 419.\nالأثر: الـupdate endpoint مش بيعيد تطبيق middleware الـauth، فالوصول بيعتمد على المكوّن نفسه. أي تسريب لـsnapshot (XSS، كاش، HAR، سكرين شوت HTML، إكستنشن) بيدي وصول دائم من غير تسجيل دخول: قراءة بيانات الأدمن/الموظفين، واستدعاء أي public method على المكوّن. الأفعال اللي بتكتب محمية حاليًا بفحص auth جوه الفعل (save/saveStore) — لكن أي method جديد يتكتب من غير الفحص هيبقى كتابة بدون تسجيل دخول.\nللإصلاح: سجّل auth (وغيره من middleware الحساسة) كـpersistent middleware في Livewire: Livewire::addPersistentMiddleware([...]) أو اعمل setUpdateRoute بمجموعة middleware فيها auth، وكمان خلي كل action بيتحقق من الصلاحية بنفسه.",
+  "actual": "200 والمكوّن اتنفذ ورجّع 37 كيلو HTML فيهم بيانات الموظفين: الاسم، الإيميل، الدور، والصلاحيات (QA Security Test - limited / qa-security@hadouta-test.invalid / customer-service / customers,orders,returns,reviews). ونفس الشيء على مكوّن الإعدادات: saveStore وtoggleTax رجعوا 200 (لكن بحقل error=Unauthenticated. لأن الفعل نفسه بيتحقق). snapshot متلاعب فيه → 419 (checksum enforced). من غير CSRF → 419.\n\nالدليل: fresh guest session + admin.management.staff snapshot → openRow('5') = 200, htmlLen=37793, contains 'QA Security Test'. settings: saveStore/toggleTax = 200 مع error='Unauthenticated.'. tampered snapshot = 419.\nالأثر: الـupdate endpoint مش بيعيد تطبيق middleware الـauth، فالوصول بيعتمد على المكوّن نفسه. أي تسريب لـsnapshot (XSS، كاش، HAR، سكرين شوت HTML، إكستنشن) بيدي وصول دائم من غير تسجيل دخول: قراءة بيانات الأدمن/الموظفين، واستدعاء أي public method على المكوّن. الأفعال اللي بتكتب محمية حاليًا بفحص auth جوه الفعل (save/saveStore) — لكن أي method جديد يتكتب من غير الفحص هيبقى كتابة بدون تسجيل دخول. [تحديث بعد اختبارات إضافية: البيانات اللي رجعت موجودة أصلًا جوه الـsnapshot نفسه، والأفعال اللي بتقرأ بيانات عملاء (openCustomer) والأفعال اللي بتكتب (save/saveStore/toggleBanner) كلها بترجع Unauthenticated. — يعني الأثر الفعلي دلوقتي: البيانات الموجودة في الـsnapshot + أي method جديد يتكتب من غير فحص. الفحص مش موحّد بين المكوّنات.]\nللإصلاح: سجّل auth (وغيره من middleware الحساسة) كـpersistent middleware في Livewire: Livewire::addPersistentMiddleware([...]) أو اعمل setUpdateRoute بمجموعة middleware فيها auth، وكمان خلي كل action بيتحقق من الصلاحية بنفسه.",
   "image": "",
   "deliver": false
  },
@@ -2079,7 +2079,7 @@
   "kind": "سيكيورتي",
   "title": "مفيش أي حد لمحاولات تسجيل دخول الأدمن — تخمين باسورد مفتوح على حساب المالك",
   "screen": "الداشبورد /admin/login (Livewire: admin.auth.login → login)",
-  "steps": "جبت snapshot صفحة الدخول (عامة) وبعت ٣٣ محاولة دخول بكلمات سر غلط على إيميل المالك shahdmohamed2632003@gmail.com عبر POST /livewire-d1714968/update (13 + 20).",
+  "steps": "جبت snapshot صفحة الدخول (عامة) وبعت ٣٣ محاولة دخول بكلمات سر غلط على إيميل المالك إيميل المالك (محجوب في النسخة المنشورة) عبر POST /livewire-d1714968/update (13 + 20).",
   "expected": "429 أو قفل تصاعدي بعد عدد محاولات (زي ما موجود على /api/v1/auth/login).",
   "actual": "٣٣ محاولة كلها 200 في ~٢٥ ثانية، بدون أي 429 ولا تأخير ولا قفل (زمن ثابت ~0.76 ثانية). نفس النتيجة على إيميل موظف وإيميل مش موجود (رسالة موحّدة). يعني تخمين مفتوح ١٠٠٪.\n\nالدليل: 13 rapid attempts → [200×13]; 20 more → [200×20] with latency 0.75–0.80s; staff email → 200; nonexistent → 200.\nالأثر: أي حد على الإنترنت يقدر يعمل brute-force/password-spray على حساب الأدمن (المالك) بأي سرعة (~80 محاولة/دقيقة، آلاف في الساعة). لو الباسورد ضعيف أو متكرر = استيلاء كامل على الداشبورد (طلبات، عملاء، أسعار، موظفين).\nللإصلاح: حد محاولات جوه الـaction نفسه (RateLimiter::attempt بمفتاح email+IP مع backoff تصاعدي وقفل مؤقت)، + سجّل throttle/auth كـpersistent middleware في Livewire، + كلمة سر قوية/2FA للأدمن.",
   "image": "",
@@ -2096,6 +2096,34 @@
   "steps": "قارنت: /api/v1/auth/login عليه حد (10) و429؛ لكن نفس الفعل من الداشبورد عبر Livewire مفيش عليه أي حد. وكمان استدعاء أفعال مكوّنات الأدمن اشتغل من جلسة ضيف.",
   "expected": "الـmiddleware (auth/throttle) يتطبق على كل update.",
   "actual": "الـupdate endpoint بيعتمد على المكوّن بس؛ أي middleware على الـroute (زي throttle) مش بيتطبق. النتيجة: حد الدخول غايب (بند ١٩) + أفعال الأدمن بتتنفذ بدون جلسة (بند ١٧).\n\nالدليل: ٣٣ محاولة دخول بدون 429 عبر Livewire، مقابل 429 على /api/v1/auth/login؛ وأفعال admin.management.staff بتشتغل من جلسة ضيف.\nالأثر: أي حماية معتمدة على route middleware في الداشبورد (throttle، auth، أي شرط) قابلة للتجاوز من مسار الـupdate.\nللإصلاح: Livewire::addPersistentMiddleware([...]) لكل middleware الحساسة (auth, throttle, verified) أو setUpdateRoute بمجموعة middleware كاملة، + فحص صلاحية جوه كل action.",
+  "image": "",
+  "deliver": false
+ },
+ {
+  "id": "sec-151",
+  "n": 151,
+  "area": "dash",
+  "severity": "متوسط",
+  "kind": "سيكيورتي",
+  "title": "نسيت كلمة السر (الداشبورد) بدون أي حد للمحاولات + 500 من غير تسجيل دخول في search-palette",
+  "screen": "/admin/forgot-password (Livewire) + admin.shell.search-palette",
+  "steps": "٦ طلبات إعادة تعيين ورا بعض لإيميل المالك عبر Livewire. وجرّبت تحديث q في مكوّن search-palette من جلسة ضيف.",
+  "expected": "429 بعد عدد محاولات؛ وتعامل آمن مع الطلبات غير الموثقة.",
+  "actual": "٦ طلبات كلها 200 بدون 429 (مفيش حد). والـsearch-palette رجّع HTTP 500 'Server Error' (بدون stack trace) لما اتنادى من غير جلسة.\n\nالدليل: 6 rapid forgot-password → [200×6]؛ POST /livewire/update على admin.shell.search-palette مع updates {q:'01'} → 500.\nالأثر: لو البريد اتفعّل، حد يقدر يغرق إنبوكس الأدمن برسائل إعادة تعيين بلا حد. والـ500 مؤشر على كود مش بيتحقق من الجلسة قبل ما ينفّذ (بيقع بدل ما يرفض).\nللإصلاح: نفس إصلاح البند ٢٠ (persistent middleware + حد جوه الـaction)، ولف الـ500 بفحص auth/تحقق من المدخلات.",
+  "image": "",
+  "deliver": false
+ },
+ {
+  "id": "sec-152",
+  "n": 152,
+  "area": "dash",
+  "severity": "متوسط",
+  "kind": "سيكيورتي",
+  "title": "الـAPI العام بيكشف منتجات براندات تانية، والطلبات عليها مش بتظهر في داشبورد حدوتة",
+  "screen": "API /api/v1/products + الداشبورد (brand-scoped)",
+  "steps": "جرّبت أعمل طلب على منتج b3 («شنطة سفر جلد», id 21) — الطلب اتعمل 201 برقم MN-000075. بعدها دورت عليه في داشبورد حدوتة (الطلبات/العملاء/المخزون) فمش موجود خالص، ولا حتى بالبحث.",
+  "expected": "أي منتج في كتالوج الـAPI يبقى قابل للإدارة في الداشبورد، وأي طلب يظهر للتاجر.",
+  "actual": "b3 تابع لبراند **«المنير شنط» (bags)** مش حدوتة. الداشبورد brand-scoped: المنتجات (٣٠) والمخزون (٣٠) كلهم حدوتة، b3 مش موجود، و/admin/products/21 بيرجع 404، ومفيش brand switcher. والطلب MN-000075 مش ظاهر في طلبات حدوتة (٦٣ طلب، أولهم MN-000073) ولا في العملاء. يعني الطلب موجود في الداتابيز بس التاجر مش شايفه.\n\nالدليل: POST /orders {product_id:'b3'} → 201 MN-000075؛ /api/v1/products/21 = brand 'bags'؛ داشبورد: منتجات ٣٠ (حدوتة) بلا b3؛ /admin/products/21 = 404؛ بحث MN-000075 في الطلبات = لا شيء.\nالأثر: أي حد يقدر يعمل طلبات على منتجات براندات تانية (bags/lingerie/casual/accessories) عبر الـAPI، والطلبات دي بتخصم مخزون ومش بتظهر للتاجر — إغراق طلبات غير مرئية + مخزون بيتحرك من غير رقابة. وكمان بيانات براندات قديمة (المنير) لسه مكشوفة في API متجر حدوتة.\nللإصلاح: اقصر /api/v1/products (وغيرها) على براند المتجر أو على قائمة براندات مسموحة، وأخفِ البراندات غير المستخدمة، وخلي الطلبات تتحقق إن المنتج تابع للمتجر.",
   "image": "",
   "deliver": false
  }
