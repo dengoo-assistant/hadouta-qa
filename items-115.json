@@ -2042,5 +2042,61 @@
   "actual": "٤ حسابات مكررة (ids 38–41) لسه موجودة على الرقم 01000000070 من جولة تيست سابقة. مفيش أداة دمج حسابات في الداشبورد، فالتنضيف لازم يدوي أو بسكربت من المطوّر.\n\nالأثر: تقارير العملاء ونقاط الولاء بتتحسب غلط، ونفس العميل ممكن يشوف تاريخ جزئي حسب الحساب اللي دخل بيه.\nللإصلاح: أداة دمج/حذف حسابات مكررة في الداشبورد، أو سكربت من شهد يدمجهم على أقدم حساب ويجمع النقاط.",
   "image": "",
   "deliver": false
+ },
+ {
+  "id": "sec-147",
+  "n": 147,
+  "area": "dash",
+  "severity": "عالي",
+  "kind": "سيكيورتي",
+  "title": "تنفيذ Livewire update بدون أي جلسة — أفعال مكوّنات الأدمن بتشتغل من غير تسجيل دخول",
+  "screen": "الداشبورد /livewire-d1714968/update (كل مكوّنات الأدمن)",
+  "steps": "أخدت snapshot موقّع لمكوّن صفحة الموظفين (admin.management.staff) من الداشبورد، وبعدين بعت POST /livewire-d1714968/update من **جلسة ضيف جديدة تمامًا** (كوكي جديد من /admin/login، مفيش أي تسجيل دخول) مع CSRF بتاع نفس الجلسة، وطلبت تنفيذ openRow('5').",
+  "expected": "401/302 لصفحة الدخول — الـroute محمي بـauth.",
+  "actual": "200 والمكوّن اتنفذ ورجّع 37 كيلو HTML فيهم بيانات الموظفين: الاسم، الإيميل، الدور، والصلاحيات (QA Security Test - limited / qa-security@hadouta-test.invalid / customer-service / customers,orders,returns,reviews). ونفس الشيء على مكوّن الإعدادات: saveStore وtoggleTax رجعوا 200 (لكن بحقل error=Unauthenticated. لأن الفعل نفسه بيتحقق). snapshot متلاعب فيه → 419 (checksum enforced). من غير CSRF → 419.\n\nالدليل: fresh guest session + admin.management.staff snapshot → openRow('5') = 200, htmlLen=37793, contains 'QA Security Test'. settings: saveStore/toggleTax = 200 مع error='Unauthenticated.'. tampered snapshot = 419.\nالأثر: الـupdate endpoint مش بيعيد تطبيق middleware الـauth، فالوصول بيعتمد على المكوّن نفسه. أي تسريب لـsnapshot (XSS، كاش، HAR، سكرين شوت HTML، إكستنشن) بيدي وصول دائم من غير تسجيل دخول: قراءة بيانات الأدمن/الموظفين، واستدعاء أي public method على المكوّن. الأفعال اللي بتكتب محمية حاليًا بفحص auth جوه الفعل (save/saveStore) — لكن أي method جديد يتكتب من غير الفحص هيبقى كتابة بدون تسجيل دخول.\nللإصلاح: سجّل auth (وغيره من middleware الحساسة) كـpersistent middleware في Livewire: Livewire::addPersistentMiddleware([...]) أو اعمل setUpdateRoute بمجموعة middleware فيها auth، وكمان خلي كل action بيتحقق من الصلاحية بنفسه.",
+  "image": "",
+  "deliver": false
+ },
+ {
+  "id": "sec-148",
+  "n": 148,
+  "area": "dash",
+  "severity": "متوسط",
+  "kind": "سيكيورتي",
+  "title": "snapshot المكوّنات بيحتوي بيانات حساسة وبيفضل صالح (مفيش انتهاء)",
+  "screen": "Livewire snapshots",
+  "steps": "قرأت wire:snapshot من صفحات الأدمن.",
+  "expected": "الـsnapshot يحمل حالة الواجهة بس.",
+  "actual": "snapshot صفحة الموظفين فيه صفوف الموظفين كاملة (اسم/إيميل/دور/صلاحيات) — يعني الـHTML نفسه بيحمل البيانات دي، والـsnapshot صالح للاستخدام من أي جلسة ومش بيبطل.\n\nالدليل: admin.management.staff snapshot data.rows[0][0] = {id:5,name:'QA Security Test - limited',email:'qa-security@hadouta-test.invalid',role:'customer-service',perms:[...]}\nالأثر: أي تسريب لصفحة أدمن (حتى محفوظة كملف HTML) = تسريب بيانات الموظفين + مفتاح تنفيذ للأفعال.\nللإصلاح: قلّل البيانات اللي بتتحمل في الـpublic properties (اجلبها في render أو actions بصلاحية)، وحدّد عمر للـsnapshot لو ممكن.",
+  "image": "",
+  "deliver": false
+ },
+ {
+  "id": "sec-149",
+  "n": 149,
+  "area": "dash",
+  "severity": "عالي",
+  "kind": "سيكيورتي",
+  "title": "مفيش أي حد لمحاولات تسجيل دخول الأدمن — تخمين باسورد مفتوح على حساب المالك",
+  "screen": "الداشبورد /admin/login (Livewire: admin.auth.login → login)",
+  "steps": "جبت snapshot صفحة الدخول (عامة) وبعت ٣٣ محاولة دخول بكلمات سر غلط على إيميل المالك shahdmohamed2632003@gmail.com عبر POST /livewire-d1714968/update (13 + 20).",
+  "expected": "429 أو قفل تصاعدي بعد عدد محاولات (زي ما موجود على /api/v1/auth/login).",
+  "actual": "٣٣ محاولة كلها 200 في ~٢٥ ثانية، بدون أي 429 ولا تأخير ولا قفل (زمن ثابت ~0.76 ثانية). نفس النتيجة على إيميل موظف وإيميل مش موجود (رسالة موحّدة). يعني تخمين مفتوح ١٠٠٪.\n\nالدليل: 13 rapid attempts → [200×13]; 20 more → [200×20] with latency 0.75–0.80s; staff email → 200; nonexistent → 200.\nالأثر: أي حد على الإنترنت يقدر يعمل brute-force/password-spray على حساب الأدمن (المالك) بأي سرعة (~80 محاولة/دقيقة، آلاف في الساعة). لو الباسورد ضعيف أو متكرر = استيلاء كامل على الداشبورد (طلبات، عملاء، أسعار، موظفين).\nللإصلاح: حد محاولات جوه الـaction نفسه (RateLimiter::attempt بمفتاح email+IP مع backoff تصاعدي وقفل مؤقت)، + سجّل throttle/auth كـpersistent middleware في Livewire، + كلمة سر قوية/2FA للأدمن.",
+  "image": "",
+  "deliver": false
+ },
+ {
+  "id": "sec-150",
+  "n": 150,
+  "area": "dash",
+  "severity": "عالي",
+  "kind": "سيكيورتي",
+  "title": "middleware الحماية مش بيتطبق على Livewire update — أي throttle/auth على مستوى الـroute ملوش لازمة",
+  "screen": "/livewire-d1714968/update",
+  "steps": "قارنت: /api/v1/auth/login عليه حد (10) و429؛ لكن نفس الفعل من الداشبورد عبر Livewire مفيش عليه أي حد. وكمان استدعاء أفعال مكوّنات الأدمن اشتغل من جلسة ضيف.",
+  "expected": "الـmiddleware (auth/throttle) يتطبق على كل update.",
+  "actual": "الـupdate endpoint بيعتمد على المكوّن بس؛ أي middleware على الـroute (زي throttle) مش بيتطبق. النتيجة: حد الدخول غايب (بند ١٩) + أفعال الأدمن بتتنفذ بدون جلسة (بند ١٧).\n\nالدليل: ٣٣ محاولة دخول بدون 429 عبر Livewire، مقابل 429 على /api/v1/auth/login؛ وأفعال admin.management.staff بتشتغل من جلسة ضيف.\nالأثر: أي حماية معتمدة على route middleware في الداشبورد (throttle، auth، أي شرط) قابلة للتجاوز من مسار الـupdate.\nللإصلاح: Livewire::addPersistentMiddleware([...]) لكل middleware الحساسة (auth, throttle, verified) أو setUpdateRoute بمجموعة middleware كاملة، + فحص صلاحية جوه كل action.",
+  "image": "",
+  "deliver": false
  }
 ]
