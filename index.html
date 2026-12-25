@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حدوتة — تيست الموقع والداشبورد</title>
-<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٥٠ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٥٢ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="١٥٠ ملاحظة: ٢٥ عالي، ٧١ متوسط، ٥٤ منخفض.">
+<meta property="og:description" content="١٥٢ ملاحظة: ٢٥ عالي، ٧٣ متوسط، ٥٤ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,18 +316,18 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
-      <div class="stat"><b>١٥٠</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>١٥٢</b><span>إجمالي الملاحظات</span></div>
       <div class="stat"><b>٢٥</b><span>عالي الخطورة</span></div>
-      <div class="stat"><b>٧١</b><span>متوسط</span></div>
+      <div class="stat"><b>٧٣</b><span>متوسط</span></div>
       <div class="stat"><b>٥٤</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
       <span>بج: ٦٠</span>
       <span>ملاحظة: ٤٤</span>
       <span>اقتراح: ١٣</span>
-      <span>سيكيورتي: ٣٣</span>
+      <span>سيكيورتي: ٣٥</span>
       <span>الموقع: ٨٧</span>
-      <span>الداشبورد: ٦٣</span>
+      <span>الداشبورد: ٦٥</span>
     </div>
   </section>
 
@@ -3284,7 +3284,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   </section>
 
   <section id="dash">
-    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٦٣ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
+    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٦٥ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
     <div id="dash-list">
 <article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n15">
   <div class="card-top">
@@ -5256,7 +5256,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <div class="actual"><dt>ما حدث فعلاً</dt><dd>200 والمكوّن اتنفذ ورجّع 37 كيلو HTML فيهم بيانات الموظفين: الاسم، الإيميل، الدور، والصلاحيات (QA Security Test - limited / qa-security@hadouta-test.invalid / customer-service / customers,orders,returns,reviews). ونفس الشيء على مكوّن الإعدادات: saveStore وtoggleTax رجعوا 200 (لكن بحقل error=Unauthenticated. لأن الفعل نفسه بيتحقق). snapshot متلاعب فيه → 419 (checksum enforced). من غير CSRF → 419.
 
 الدليل: fresh guest session + admin.management.staff snapshot → openRow('5') = 200, htmlLen=37793, contains 'QA Security Test'. settings: saveStore/toggleTax = 200 مع error='Unauthenticated.'. tampered snapshot = 419.
-الأثر: الـupdate endpoint مش بيعيد تطبيق middleware الـauth، فالوصول بيعتمد على المكوّن نفسه. أي تسريب لـsnapshot (XSS، كاش، HAR، سكرين شوت HTML، إكستنشن) بيدي وصول دائم من غير تسجيل دخول: قراءة بيانات الأدمن/الموظفين، واستدعاء أي public method على المكوّن. الأفعال اللي بتكتب محمية حاليًا بفحص auth جوه الفعل (save/saveStore) — لكن أي method جديد يتكتب من غير الفحص هيبقى كتابة بدون تسجيل دخول.
+الأثر: الـupdate endpoint مش بيعيد تطبيق middleware الـauth، فالوصول بيعتمد على المكوّن نفسه. أي تسريب لـsnapshot (XSS، كاش، HAR، سكرين شوت HTML، إكستنشن) بيدي وصول دائم من غير تسجيل دخول: قراءة بيانات الأدمن/الموظفين، واستدعاء أي public method على المكوّن. الأفعال اللي بتكتب محمية حاليًا بفحص auth جوه الفعل (save/saveStore) — لكن أي method جديد يتكتب من غير الفحص هيبقى كتابة بدون تسجيل دخول. [تحديث بعد اختبارات إضافية: البيانات اللي رجعت موجودة أصلًا جوه الـsnapshot نفسه، والأفعال اللي بتقرأ بيانات عملاء (openCustomer) والأفعال اللي بتكتب (save/saveStore/toggleBanner) كلها بترجع Unauthenticated. — يعني الأثر الفعلي دلوقتي: البيانات الموجودة في الـsnapshot + أي method جديد يتكتب من غير فحص. الفحص مش موحّد بين المكوّنات.]
 للإصلاح: سجّل auth (وغيره من middleware الحساسة) كـpersistent middleware في Livewire: Livewire::addPersistentMiddleware([...]) أو اعمل setUpdateRoute بمجموعة middleware فيها auth، وكمان خلي كل action بيتحقق من الصلاحية بنفسه.</dd></div>
   </dl>
   <div class="pick">
@@ -5325,7 +5325,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   <h3>مفيش أي حد لمحاولات تسجيل دخول الأدمن — تخمين باسورد مفتوح على حساب المالك</h3>
   <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد /admin/login (Livewire: admin.auth.login → login)</p>
   <dl>
-    <div><dt>ما فعلته</dt><dd>جبت snapshot صفحة الدخول (عامة) وبعت ٣٣ محاولة دخول بكلمات سر غلط على إيميل المالك shahdmohamed2632003@gmail.com عبر POST /livewire-d1714968/update (13 + 20).</dd></div>
+    <div><dt>ما فعلته</dt><dd>جبت snapshot صفحة الدخول (عامة) وبعت ٣٣ محاولة دخول بكلمات سر غلط على إيميل المالك إيميل المالك (محجوب في النسخة المنشورة) عبر POST /livewire-d1714968/update (13 + 20).</dd></div>
     <div><dt>المتوقع</dt><dd>429 أو قفل تصاعدي بعد عدد محاولات (زي ما موجود على /api/v1/auth/login).</dd></div>
     <div class="actual"><dt>ما حدث فعلاً</dt><dd>٣٣ محاولة كلها 200 في ~٢٥ ثانية، بدون أي 429 ولا تأخير ولا قفل (زمن ثابت ~0.76 ثانية). نفس النتيجة على إيميل موظف وإيميل مش موجود (رسالة موحّدة). يعني تخمين مفتوح ١٠٠٪.
 
@@ -5385,6 +5385,80 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-150" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-150" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n151">
+  <div class="card-top">
+    <span class="num">١٥١</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>نسيت كلمة السر (الداشبورد) بدون أي حد للمحاولات + 500 من غير تسجيل دخول في search-palette</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>/admin/forgot-password (Livewire) + admin.shell.search-palette</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>٦ طلبات إعادة تعيين ورا بعض لإيميل المالك عبر Livewire. وجرّبت تحديث q في مكوّن search-palette من جلسة ضيف.</dd></div>
+    <div><dt>المتوقع</dt><dd>429 بعد عدد محاولات؛ وتعامل آمن مع الطلبات غير الموثقة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>٦ طلبات كلها 200 بدون 429 (مفيش حد). والـsearch-palette رجّع HTTP 500 'Server Error' (بدون stack trace) لما اتنادى من غير جلسة.
+
+الدليل: 6 rapid forgot-password → [200×6]؛ POST /livewire/update على admin.shell.search-palette مع updates {q:'01'} → 500.
+الأثر: لو البريد اتفعّل، حد يقدر يغرق إنبوكس الأدمن برسائل إعادة تعيين بلا حد. والـ500 مؤشر على كود مش بيتحقق من الجلسة قبل ما ينفّذ (بيقع بدل ما يرفض).
+للإصلاح: نفس إصلاح البند ٢٠ (persistent middleware + حد جوه الـaction)، ولف الـ500 بفحص auth/تحقق من المدخلات.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-151" data-n="151"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-151" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-151"></span>
+      <span class="chip back-badge" data-back="sec-151" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-151" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-151" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n152">
+  <div class="card-top">
+    <span class="num">١٥٢</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>الـAPI العام بيكشف منتجات براندات تانية، والطلبات عليها مش بتظهر في داشبورد حدوتة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /api/v1/products + الداشبورد (brand-scoped)</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>جرّبت أعمل طلب على منتج b3 («شنطة سفر جلد», id 21) — الطلب اتعمل 201 برقم MN-000075. بعدها دورت عليه في داشبورد حدوتة (الطلبات/العملاء/المخزون) فمش موجود خالص، ولا حتى بالبحث.</dd></div>
+    <div><dt>المتوقع</dt><dd>أي منتج في كتالوج الـAPI يبقى قابل للإدارة في الداشبورد، وأي طلب يظهر للتاجر.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>b3 تابع لبراند **«المنير شنط» (bags)** مش حدوتة. الداشبورد brand-scoped: المنتجات (٣٠) والمخزون (٣٠) كلهم حدوتة، b3 مش موجود، و/admin/products/21 بيرجع 404، ومفيش brand switcher. والطلب MN-000075 مش ظاهر في طلبات حدوتة (٦٣ طلب، أولهم MN-000073) ولا في العملاء. يعني الطلب موجود في الداتابيز بس التاجر مش شايفه.
+
+الدليل: POST /orders {product_id:'b3'} → 201 MN-000075؛ /api/v1/products/21 = brand 'bags'؛ داشبورد: منتجات ٣٠ (حدوتة) بلا b3؛ /admin/products/21 = 404؛ بحث MN-000075 في الطلبات = لا شيء.
+الأثر: أي حد يقدر يعمل طلبات على منتجات براندات تانية (bags/lingerie/casual/accessories) عبر الـAPI، والطلبات دي بتخصم مخزون ومش بتظهر للتاجر — إغراق طلبات غير مرئية + مخزون بيتحرك من غير رقابة. وكمان بيانات براندات قديمة (المنير) لسه مكشوفة في API متجر حدوتة.
+للإصلاح: اقصر /api/v1/products (وغيرها) على براند المتجر أو على قائمة براندات مسموحة، وأخفِ البراندات غير المستخدمة، وخلي الطلبات تتحقق إن المنتج تابع للمتجر.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-152" data-n="152"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-152" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-152"></span>
+      <span class="chip back-badge" data-back="sec-152" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-152" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-152" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
 </article></div>
