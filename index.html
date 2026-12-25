@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حدوتة — تيست الموقع والداشبورد</title>
-<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٤٦ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٥٠ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="١٤٦ ملاحظة: ٢٢ عالي، ٧٠ متوسط، ٥٤ منخفض.">
+<meta property="og:description" content="١٥٠ ملاحظة: ٢٥ عالي، ٧١ متوسط، ٥٤ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,18 +316,18 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
-      <div class="stat"><b>١٤٦</b><span>إجمالي الملاحظات</span></div>
-      <div class="stat"><b>٢٢</b><span>عالي الخطورة</span></div>
-      <div class="stat"><b>٧٠</b><span>متوسط</span></div>
+      <div class="stat"><b>١٥٠</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>٢٥</b><span>عالي الخطورة</span></div>
+      <div class="stat"><b>٧١</b><span>متوسط</span></div>
       <div class="stat"><b>٥٤</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
       <span>بج: ٦٠</span>
       <span>ملاحظة: ٤٤</span>
       <span>اقتراح: ١٣</span>
-      <span>سيكيورتي: ٢٩</span>
+      <span>سيكيورتي: ٣٣</span>
       <span>الموقع: ٨٧</span>
-      <span>الداشبورد: ٥٩</span>
+      <span>الداشبورد: ٦٣</span>
     </div>
   </section>
 
@@ -3284,7 +3284,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   </section>
 
   <section id="dash">
-    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٩ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
+    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٦٣ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
     <div id="dash-list">
 <article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n15">
   <div class="card-top">
@@ -5237,6 +5237,154 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-146" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-146" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="عالي" data-deliver="0" data-status="جديد" id="n147">
+  <div class="card-top">
+    <span class="num">١٤٧</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>تنفيذ Livewire update بدون أي جلسة — أفعال مكوّنات الأدمن بتشتغل من غير تسجيل دخول</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد /livewire-d1714968/update (كل مكوّنات الأدمن)</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>أخدت snapshot موقّع لمكوّن صفحة الموظفين (admin.management.staff) من الداشبورد، وبعدين بعت POST /livewire-d1714968/update من **جلسة ضيف جديدة تمامًا** (كوكي جديد من /admin/login، مفيش أي تسجيل دخول) مع CSRF بتاع نفس الجلسة، وطلبت تنفيذ openRow('5').</dd></div>
+    <div><dt>المتوقع</dt><dd>401/302 لصفحة الدخول — الـroute محمي بـauth.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>200 والمكوّن اتنفذ ورجّع 37 كيلو HTML فيهم بيانات الموظفين: الاسم، الإيميل، الدور، والصلاحيات (QA Security Test - limited / qa-security@hadouta-test.invalid / customer-service / customers,orders,returns,reviews). ونفس الشيء على مكوّن الإعدادات: saveStore وtoggleTax رجعوا 200 (لكن بحقل error=Unauthenticated. لأن الفعل نفسه بيتحقق). snapshot متلاعب فيه → 419 (checksum enforced). من غير CSRF → 419.
+
+الدليل: fresh guest session + admin.management.staff snapshot → openRow('5') = 200, htmlLen=37793, contains 'QA Security Test'. settings: saveStore/toggleTax = 200 مع error='Unauthenticated.'. tampered snapshot = 419.
+الأثر: الـupdate endpoint مش بيعيد تطبيق middleware الـauth، فالوصول بيعتمد على المكوّن نفسه. أي تسريب لـsnapshot (XSS، كاش، HAR، سكرين شوت HTML، إكستنشن) بيدي وصول دائم من غير تسجيل دخول: قراءة بيانات الأدمن/الموظفين، واستدعاء أي public method على المكوّن. الأفعال اللي بتكتب محمية حاليًا بفحص auth جوه الفعل (save/saveStore) — لكن أي method جديد يتكتب من غير الفحص هيبقى كتابة بدون تسجيل دخول.
+للإصلاح: سجّل auth (وغيره من middleware الحساسة) كـpersistent middleware في Livewire: Livewire::addPersistentMiddleware([...]) أو اعمل setUpdateRoute بمجموعة middleware فيها auth، وكمان خلي كل action بيتحقق من الصلاحية بنفسه.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-147" data-n="147"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-147" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-147"></span>
+      <span class="chip back-badge" data-back="sec-147" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-147" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-147" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n148">
+  <div class="card-top">
+    <span class="num">١٤٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>snapshot المكوّنات بيحتوي بيانات حساسة وبيفضل صالح (مفيش انتهاء)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Livewire snapshots</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قرأت wire:snapshot من صفحات الأدمن.</dd></div>
+    <div><dt>المتوقع</dt><dd>الـsnapshot يحمل حالة الواجهة بس.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>snapshot صفحة الموظفين فيه صفوف الموظفين كاملة (اسم/إيميل/دور/صلاحيات) — يعني الـHTML نفسه بيحمل البيانات دي، والـsnapshot صالح للاستخدام من أي جلسة ومش بيبطل.
+
+الدليل: admin.management.staff snapshot data.rows[0][0] = {id:5,name:'QA Security Test - limited',email:'qa-security@hadouta-test.invalid',role:'customer-service',perms:[...]}
+الأثر: أي تسريب لصفحة أدمن (حتى محفوظة كملف HTML) = تسريب بيانات الموظفين + مفتاح تنفيذ للأفعال.
+للإصلاح: قلّل البيانات اللي بتتحمل في الـpublic properties (اجلبها في render أو actions بصلاحية)، وحدّد عمر للـsnapshot لو ممكن.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-148" data-n="148"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-148" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-148"></span>
+      <span class="chip back-badge" data-back="sec-148" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-148" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-148" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="عالي" data-deliver="0" data-status="جديد" id="n149">
+  <div class="card-top">
+    <span class="num">١٤٩</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>مفيش أي حد لمحاولات تسجيل دخول الأدمن — تخمين باسورد مفتوح على حساب المالك</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد /admin/login (Livewire: admin.auth.login → login)</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>جبت snapshot صفحة الدخول (عامة) وبعت ٣٣ محاولة دخول بكلمات سر غلط على إيميل المالك shahdmohamed2632003@gmail.com عبر POST /livewire-d1714968/update (13 + 20).</dd></div>
+    <div><dt>المتوقع</dt><dd>429 أو قفل تصاعدي بعد عدد محاولات (زي ما موجود على /api/v1/auth/login).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>٣٣ محاولة كلها 200 في ~٢٥ ثانية، بدون أي 429 ولا تأخير ولا قفل (زمن ثابت ~0.76 ثانية). نفس النتيجة على إيميل موظف وإيميل مش موجود (رسالة موحّدة). يعني تخمين مفتوح ١٠٠٪.
+
+الدليل: 13 rapid attempts → [200×13]; 20 more → [200×20] with latency 0.75–0.80s; staff email → 200; nonexistent → 200.
+الأثر: أي حد على الإنترنت يقدر يعمل brute-force/password-spray على حساب الأدمن (المالك) بأي سرعة (~80 محاولة/دقيقة، آلاف في الساعة). لو الباسورد ضعيف أو متكرر = استيلاء كامل على الداشبورد (طلبات، عملاء، أسعار، موظفين).
+للإصلاح: حد محاولات جوه الـaction نفسه (RateLimiter::attempt بمفتاح email+IP مع backoff تصاعدي وقفل مؤقت)، + سجّل throttle/auth كـpersistent middleware في Livewire، + كلمة سر قوية/2FA للأدمن.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-149" data-n="149"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-149" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-149"></span>
+      <span class="chip back-badge" data-back="sec-149" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-149" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-149" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="عالي" data-deliver="0" data-status="جديد" id="n150">
+  <div class="card-top">
+    <span class="num">١٥٠</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>middleware الحماية مش بيتطبق على Livewire update — أي throttle/auth على مستوى الـroute ملوش لازمة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>/livewire-d1714968/update</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>قارنت: /api/v1/auth/login عليه حد (10) و429؛ لكن نفس الفعل من الداشبورد عبر Livewire مفيش عليه أي حد. وكمان استدعاء أفعال مكوّنات الأدمن اشتغل من جلسة ضيف.</dd></div>
+    <div><dt>المتوقع</dt><dd>الـmiddleware (auth/throttle) يتطبق على كل update.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الـupdate endpoint بيعتمد على المكوّن بس؛ أي middleware على الـroute (زي throttle) مش بيتطبق. النتيجة: حد الدخول غايب (بند ١٩) + أفعال الأدمن بتتنفذ بدون جلسة (بند ١٧).
+
+الدليل: ٣٣ محاولة دخول بدون 429 عبر Livewire، مقابل 429 على /api/v1/auth/login؛ وأفعال admin.management.staff بتشتغل من جلسة ضيف.
+الأثر: أي حماية معتمدة على route middleware في الداشبورد (throttle، auth، أي شرط) قابلة للتجاوز من مسار الـupdate.
+للإصلاح: Livewire::addPersistentMiddleware([...]) لكل middleware الحساسة (auth, throttle, verified) أو setUpdateRoute بمجموعة middleware كاملة، + فحص صلاحية جوه كل action.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-150" data-n="150"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-150" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-150"></span>
+      <span class="chip back-badge" data-back="sec-150" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-150" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-150" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
 </article></div>
