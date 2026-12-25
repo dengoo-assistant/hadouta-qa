@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حدوتة — تيست الموقع والداشبورد</title>
-<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٢٩ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٤٥ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="١٢٩ ملاحظة: ٢٠ عالي، ٦٠ متوسط، ٤٩ منخفض.">
+<meta property="og:description" content="١٤٥ ملاحظة: ٢٢ عالي، ٧٠ متوسط، ٥٣ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,18 +316,18 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
-      <div class="stat"><b>١٢٩</b><span>إجمالي الملاحظات</span></div>
-      <div class="stat"><b>٢٠</b><span>عالي الخطورة</span></div>
-      <div class="stat"><b>٦٠</b><span>متوسط</span></div>
-      <div class="stat"><b>٤٩</b><span>منخفض</span></div>
+      <div class="stat"><b>١٤٥</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>٢٢</b><span>عالي الخطورة</span></div>
+      <div class="stat"><b>٧٠</b><span>متوسط</span></div>
+      <div class="stat"><b>٥٣</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
       <span>بج: ٦٠</span>
       <span>ملاحظة: ٤٤</span>
       <span>اقتراح: ١٣</span>
-      <span>سيكيورتي: ١٢</span>
-      <span>الموقع: ٧٢</span>
-      <span>الداشبورد: ٥٧</span>
+      <span>سيكيورتي: ٢٨</span>
+      <span>الموقع: ٨٧</span>
+      <span>الداشبورد: ٥٨</span>
     </div>
   </section>
 
@@ -344,7 +344,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   <p class="note-box empty" hidden>مفيش ملاحظات مطابقة للفلتر ده. جرّب «الكل».</p>
 
   <section id="site">
-    <div class="sec-head"><h2>الموقع</h2><p>hadota-shop.com — ٧٢ ملاحظة · <span data-shown="site">بيظهر ٦</span></p></div>
+    <div class="sec-head"><h2>الموقع</h2><p>hadota-shop.com — ٨٧ ملاحظة · <span data-shown="site">بيظهر ٦</span></p></div>
     <div id="site-list">
 <article class="card" data-area="site" data-kind="بج" data-sev="عالي" data-deliver="0" data-status="جديد" id="n1">
   <div class="card-top">
@@ -2723,12 +2723,567 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <textarea class="pick-note" rows="2" data-id="sec-129" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="عالي" data-deliver="0" data-status="جديد" id="n130">
+  <div class="card-top">
+    <span class="num">١٣٠</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>إغراق الطلبات وتصفية المخزون من غير تسجيل ولا دفع</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /api/v1/orders (ضيف)</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>POST /api/v1/orders من غير توكن، ٦ مرات ورا بعض بمخزون منتج h1 درجة «توتي».</dd></div>
+    <div><dt>المتوقع</dt><dd>حد للمحاولات أو منع الطلبات غير المدفوعة من خصم المخزون.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كل الطلبات ٢٠١ بأرقام متسلسلة MN-000062..MN-000067، وكل طلب خصم من المخزون فورًا: «توتي» نزل من ٧ لـ ٠. مفيش rate limit ولا كابتشا.
+
+الدليل: stock قبل/بعد: variants h1 = توتي 7→0، كورال 5، وردة 5. الطلبات MN-000062..067 (تيست مني).
+الأثر: أي حد يقدر يصفّر مخزون كل المنتجات في دقايق من غير ما يدفع، والعملاء الحقيقيين يلاقوا «خلص من المخزون». + تلويث الداشبورد بآلاف الطلبات.
+للإصلاح: rate limit + كابتشا على إنشاء الطلبات، وخصم المخزون عند الدفع/التأكيد مش عند الإنشاء، أو حجز مؤقت بمهلة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-130" data-n="130"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-130" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-130"></span>
+      <span class="chip back-badge" data-back="sec-130" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-130" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-130" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="عالي" data-deliver="0" data-status="جديد" id="n132">
+  <div class="card-top">
+    <span class="num">١٣٢</span>
+    <span class="chip sev-high">عالي</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>ريفريش توكن بيفضل صالح بعد تسجيل الخروج</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /auth/logout + /auth/refresh</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>دخلت، خدت accessToken + refreshToken، عملت POST /auth/logout بالـaccess، وبعدها POST /auth/refresh بالـrefreshToken القديم.</dd></div>
+    <div><dt>المتوقع</dt><dd>الخروج يلغي الجلسة كلها (access + refresh).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الخروج ألغى الـaccess بس (401 بعده)، والـrefresh رجّع 200 وتوكنات جديدة للحساب. الريفريش مابيتلغياش بالخروج.
+
+الدليل: logout 200 → me 401 → refresh(refreshToken) 200 + accessToken جديد.
+الأثر: أي refresh token مسروق (من جهاز مشترك/لوج) يفضل يجدّد نفسه بعد ما الضحية تعمل خروج، ومفيش إبطال لكل الجلسات.
+للإصلاح: اربط الريفريش بجلسة/جهاز، وألغِ كل توكنات المستخدم (أو توكن الجلسة) عند الخروج، وضيف مهلة/انتهاء للريفريش.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-132" data-n="132"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-132" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-132"></span>
+      <span class="chip back-badge" data-back="sec-132" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-132" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-132" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n133">
+  <div class="card-top">
+    <span class="num">١٣٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>سباق على التسجيل بينتج حسابات مكررة بنفس رقم التليفون</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /auth/register</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>٤ طلبات تسجيل متزامنة بنفس الرقم 01000000070.</dd></div>
+    <div><dt>المتوقع</dt><dd>حساب واحد بس (قيد unique على رقم التليفون).</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>٤ حسابات اتcreateo بنجاح: ids 38,39,40,41 كلهم بنفس الرقم. الدخول بيرجع أقل id (38).
+
+الدليل: نتيجة التوازي: [(201,38),(201,39),(201,40),(201,41)].
+الأثر: تعدد حسابات لنفس الرقم: التفرقة بين العملاء بتبوظ، والدخول/استعادة كلمة السر بيبقوا غامضين، وأي منطق بيعتمد على الرقم كمعرّف (نقاط/طلبات/عناوين) بيتلخبط.
+للإصلاح: unique index على phone في الداتابيز + معاملة (transaction) أو قيد DB بدل الفحص في الكود.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-133" data-n="133"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-133" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-133"></span>
+      <span class="chip back-badge" data-back="sec-133" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-133" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-133" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n134">
+  <div class="card-top">
+    <span class="num">١٣٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>حد محاولات الدخول بالـIP بس — يقفل كل الحسابات على نفس الشبكة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /auth/login</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>بعد ~٦ محاولات دخول غلط من نفس الـIP، جرّبت الدخول بكلمة السر الصح، وبحساب تاني، وبحساب مش موجود.</dd></div>
+    <div><dt>المتوقع</dt><dd>القفل يخص الحساب/الجهاز، والكلمة الصح تعدّي.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>كل المحاولات ٤٢٩ حتى بالكلمة الصح وحتى لحساب مش موجود. الحد على الـIP بس.
+
+الدليل: login correct pw → 429؛ login other account → 429؛ login nonexistent → 429.
+الأثر: أي شبكة مشتركة (موبايل CGNAT / مكتب / كافيه) ممكن تتقفل بالكامل بمحاولات حد واحد؛ ومفيش حماية مخصصة لكل حساب من التخمين البطيء.
+للإصلاح: حد لكل (IP + حساب) مع عدّاد لكل حساب، وbackoff تصاعدي، وميبلوكش الكلمة الصح.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-134" data-n="134"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-134" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-134"></span>
+      <span class="chip back-badge" data-back="sec-134" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-134" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-134" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n135">
+  <div class="card-top">
+    <span class="num">١٣٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>التسجيل لسه من غير OTP ومن غير حد للمحاولات + بيكشف الأرقام المسجّلة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /auth/register</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>سجّلت ٤ حسابات ورا بعض بأرقام مختلفة (كلهم ٢٠١)، وسجّلت برقم موجود فطلع ٤٢٢ «هذا الرقم مستخدم في حساب آخر».</dd></div>
+    <div><dt>المتوقع</dt><dd>تأكيد ملكية الرقم (OTP) + حد للمحاولات + رسالة موحّدة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>مفيش أي تحقق من الرقم؛ أي حد يسجّل أي رقم موبايل مصري. ومفيش rate limit (٤ تسجيلات متتالية ٢٠١). والرسالة بتفرّق بين رقم مسجّل ورقم جديد.
+
+الدليل: register burst: [201,201,201,201]؛ existing phone → 422 «رقم الهاتف هذا مستخدم في حساب آخر».
+الأثر: حسابات وهمية بالجملة، أرقام عملاء غير موثّقة، وإمكانية حصر أرقام العملاء المسجّلين (enumeration).
+للإصلاح: OTP إلزامي (SMS/واتساب) أو على الأقل rate limit + كابتشا، ورسالة موحّدة للرقم الموجود.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-135" data-n="135"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-135" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-135"></span>
+      <span class="chip back-badge" data-back="sec-135" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-135" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-135" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n136">
+  <div class="card-top">
+    <span class="num">١٣٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>الـcart بيرجّع حقول داخلية للمنتج (cost / low_stock_threshold / status / seo_*)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /api/v1/cart</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>GET /api/v1/cart بتوكن عميل، وشوفت كائن المنتج المتداخل.</dd></div>
+    <div><dt>المتوقع</dt><dd>نفس حقول المنتج العامة بس.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الكائن المتداخل فيه cost وlow_stock_threshold وstatus وseo_title وseo_description وbrand_id/section_id وتواريخ — ودي مش ظاهرة في /products. دلوقتي cost = 0 لكل المنتجات اللي جربتها (7 منتجات)، لكن لو اتعبّت هتتسرب.
+
+الدليل: nested product keys: [badge, brand_id, color, cost, created_at, description, first_label, id, low_stock_threshold, material, name, old_price, price, rating, reviews_count, second_label, section_id, seo_description, seo_title, sku, status, updated_at].
+الأثر: تسريب تكلفة الشراء/الهامش لو اتسجلت، وأي حقل داخلي جديد يتضاف للموديل.
+للإصلاح: استخدم API Resource للكارت بنفس حقول المنتج العامة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-136" data-n="136"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-136" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-136"></span>
+      <span class="chip back-badge" data-back="sec-136" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-136" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-136" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n137">
+  <div class="card-top">
+    <span class="num">١٣٧</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>كارت الضيف مفتاحه هيدر يكتبه العميل (X-Cart-Session) + كمية بدون حد للمخزون</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /api/v1/cart</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>GET/PUT /api/v1/cart بهيدر X-Cart-Session بقيمة من عندي؛ وجرّبت quantity=999999.</dd></div>
+    <div><dt>المتوقع</dt><dd>معرّف كارت عشوائي من السيرفر + تحقق من المخزون.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>أي نص بيبقى كارت؛ اللي يعرف النص يقرا ويعدّل الكارت (جربت أقرا كارت 'qa-guest-1' من عميل تاني ونجح). وquantity=999999 اتقبلت من غير أي تحقق من المخزون.
+
+الدليل: PUT /cart {quantity:999999} → 200؛ GET /cart بنفس الهيدر من جلسة تانية رجّع نفس العنصر.
+الأثر: منخفض دلوقتي لأن المتجر نفسه مش بيستخدم /cart (مفيش ذكر لـX-Cart-Session في كود الموقع)، لكن لو اتوصل بالشيك أوت يبقى IDOR على السلات.
+للإصلاح: session id عشوائي من السيرفر في كوكي، وتحقق من المخزون عند الإضافة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-137" data-n="137"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-137" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-137"></span>
+      <span class="chip back-badge" data-back="sec-137" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-137" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-137" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n138">
+  <div class="card-top">
+    <span class="num">١٣٨</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>التقييمات مش شغالة: حساب عنده طلب «تم التسليم» بياخد 403 not_bought</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /products/{id}/reviews</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>حساب 01000000002 عنده طلب MN-000043 حالته done (تم التسليم) لمنتج h1؛ جربت POST /products/1/reviews بـrating وcomment وأشكال variant.</dd></div>
+    <div><dt>المتوقع</dt><dd>التقييم يتقبل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>403 review_not_allowed «التقييم متاح لمن اشترى المنتج» في كل المحاولات. غالبًا الشرط بيقارن بحالة مختلفة (delivered) بدل الكود المخزّن (done).
+
+الدليل: GET /products/1/reviews meta.viewer = {can:false, reason:'not_bought'} مع وجود طلب done لنفس المنتج.
+الأثر: ميزة التقييمات مقفولة على الكل (ومعاها اتمنع أي XSS مخزّن عن طريقها).
+للإصلاح: راجع شرط الأهلية (حالة الطلب/المنتج/الvariant) ووحّد أكواد الحالات.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-138" data-n="138"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-138" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-138"></span>
+      <span class="chip back-badge" data-back="sec-138" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-138" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-138" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n139">
+  <div class="card-top">
+    <span class="num">١٣٩</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>تأكيد عملي: نفس الرقم بيدخل بحسابين مختلفين حسب كلمة السر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /auth/login</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>بعد ما غيّرت كلمة سر حساب من الأربعة المكررين، جربت الدخول بالقديمة والجديدة.</dd></div>
+    <div><dt>المتوقع</dt><dd>كلمة سر واحدة صالحة.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>القديمة → 200 ورجّعت id 39، والجديدة → 200 ورجّعت id 38. يعني الرقم بقى مساحة دخول لحسابين.
+
+الدليل: pw=QaSec!2026x → id 39؛ pw=NewPass!2026x → id 38.
+الأثر: بيوضّح خطورة غياب unique index على phone: الهوية بتتلخبط والنقاط/الطلبات/العناوين ممكن تروح لحساب تاني.
+للإصلاح: unique index + دمج/تنضيف الحسابات المكررة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-139" data-n="139"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-139" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-139"></span>
+      <span class="chip back-badge" data-back="sec-139" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-139" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-139" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n140">
+  <div class="card-top">
+    <span class="num">١٤٠</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>حد تتبع الطلب ١٠ محاولات/ساعة لكل IP — يقفل عملاء الشبكات المشتركة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /orders/track</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>جرّبت تتبع طلبي برقم+تليفون صح بعد محاولات سابقة.</dd></div>
+    <div><dt>المتوقع</dt><dd>حد معقول لكل عميل.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>429 مع هيدرز: x-ratelimit-limit: 10 وretry-after: 3036 (حوالي ٥٠ دقيقة) — يعني الـIP بيتقفل ساعة تقريبًا. ونفس النمط في /auth/login (IP بس).
+
+الدليل: 429 + retry-after: 3036 + x-ratelimit-limit: 10.
+الأثر: على شبكات الموبايل (CGNAT) أو مكتب/كافيه، كل العملاء بيتشاركوا نفس الـIP — ١٠ محاولات تتبع تفشّل التتبع للكل ساعة. ونفس الحكاية في الدخول.
+للإصلاح: حد لكل (IP + رقم طلب) بدل الـIP لوحده، ونافذة أقصر (٥–١٠ دقايق)، ومسارات موثّقة للحسابات المسجّلة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-140" data-n="140"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-140" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-140"></span>
+      <span class="chip back-badge" data-back="sec-140" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-140" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-140" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n141">
+  <div class="card-top">
+    <span class="num">١٤١</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>/coupons/validate بدون أي حد للمحاولات — تأكيد ب١٥ محاولة</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API /coupons/validate</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>١٥ طلب متتالي بأكواد عشوائية + cart_total=380.</dd></div>
+    <div><dt>المتوقع</dt><dd>429 بعد عدد محاولات.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>١٥ رد 422 كلهم بدون 429 — مفيش أي rate limit، والرسائل بتفرّق بين كود غير موجود / موقوف / قيمة غير صحيحة.
+
+الدليل: [422 × 15] بدون 429.
+الأثر: تخمين أكواد الكوبونات بسرعة (brute force) + تعداد الأكواد الصالحة.
+للإصلاح: حد محاولات على الكوبون (لكل IP + لكل جلسة) ورسالة موحّدة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-141" data-n="141"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-141" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-141"></span>
+      <span class="chip back-badge" data-back="sec-141" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-141" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-141" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n142">
+  <div class="card-top">
+    <span class="num">١٤٢</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>مفيش حد لحجم جسم الطلب (٢ ميجا اتقبلت)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>API عام</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>POST /coupons/validate بجسم JSON فيه ٢ ميجا نص.</dd></div>
+    <div><dt>المتوقع</dt><dd>413 أو رفض.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>اتقبل واتعالج عادي ورجّع 422 منطقي.
+
+الدليل: 2MB body → 422 invalid_coupon (مفيش 413).
+الأثر: سطح DoS خفيف على الاستضافة المشتركة (معالجة أجسام ضخمة بدون حد).
+للإصلاح: حد أقصى لحجم الجسم (مثلاً ٢٥٦ كيلو) على مستوى السيرفر/Nginx.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-142" data-n="142"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-142" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-142"></span>
+      <span class="chip back-badge" data-back="sec-142" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-142" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-142" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n143">
+  <div class="card-top">
+    <span class="num">١٤٣</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>استعادة كلمة السر مقفولة (إيميل مش مفعّل) للعملاء والأدمن</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>/api/v1/auth/forgot-password + /admin/forgot-password</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>طلبت استعادة كلمة سر لإيميل مسجّل وغير مسجّل (API والداشبورد).</dd></div>
+    <div><dt>المتوقع</dt><dd>إرسال رابط.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>رسالة موحّدة آمنة (مفيش تعداد) بس delivery: unavailable، وsettings.password_reset_email = false. يعني مفيش رابط بيتبعت فعلًا.
+
+الدليل: {"message":"إن كان هذا البريد مسجلاً…","delivery":"unavailable"} + settings.password_reset_email=false.
+الأثر: أي عميل أو موظف نسي كلمة السر مش قادر يستعيدها (وبالنسبة للأدمن = خطر تشغيلي).
+للإصلاح: تفعيل SMTP أو مزود إيميل، أو مسار استعادة بالـOTP على الموبايل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-143" data-n="143"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-143" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-143"></span>
+      <span class="chip back-badge" data-back="sec-143" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-143" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-143" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n144">
+  <div class="card-top">
+    <span class="num">١٤٤</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>حسابات الموظفين مش قابلة للتفعيل — مفيش تعيين/إعادة تعيين كلمة سر</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد /admin/staff</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فتحت نافذة الموظف «QA Security Test - limited» (openRow) وشفت الخيارات، وبعدين دعوت موظف جديد (QA R4 Staff) وراقبت اللي ظهر.</dd></div>
+    <div><dt>المتوقع</dt><dd>إما كلمة سر مؤقتة تظهر للأدمن، أو رابط تفعيل، أو إعادة تعيين كلمة سر من نافذة الموظف.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>نافذة الموظف فيها: تفعيل الحساب + مفاتيح الصلاحيات + حذف + حفظ — مفيش أي كلمة سر. والدعوة عملت صف جديد من غير أي كلمة سر أو رابط ظاهر، والبريد مش مفعّل (password_reset_email=false) فمفيش رابط بيوصل. يعني الموظف الجديد مش قادر يدخل خالص.
+
+الدليل: staff dialog: switches (الطلبات/المنتجات/المخزون/التسويق/العملاء/الشحن/المرتجعات/التقييمات/المالية) + حفظ/حذف، بدون أي حقل كلمة سر؛ بعد الدعوة ظهر صف «QA R4 Staff» بدون بيانات دخول. (حذفت الحساب بعد الاختبار — العدد رجع ٢.)
+الأثر: مفيش فصل صلاحيات فعلي: الشغل كله على حساب المالك، ومفيش طريقة تعطي موظف وصول محدود أو تستعيده. وكمان مش قادرين نتأكد إن السيرفر بيفرض الصلاحيات (الاختبار اتوقف هنا).
+للإصلاح: خانة كلمة سر مؤقتة عند الدعوة (تظهر مرة واحدة للأدمن) + إعادة تعيين من نافذة الموظف + إلزام تغييرها أول دخول، وتفعيل إرسال الإيميل.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-144" data-n="144"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-144" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-144"></span>
+      <span class="chip back-badge" data-back="sec-144" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-144" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-144" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="site" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n145">
+  <div class="card-top">
+    <span class="num">١٤٥</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الموقع</span>
+    
+  </div>
+  <h3>مفيش أسرار في صفحات الأدمن + رفع Livewire محمي بتوقيع</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>فحصت HTML لصفحات الإعدادات/الشحن/التسويق/المالية بدور الأدمن، وجربت POST على /livewire/upload-file من جوه الجلسة.</dd></div>
+    <div><dt>المتوقع</dt><dd>لو فيه مفاتيح (SMTP/بوابة دفع/API) تظهر للأدمن = خطر تسريب.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>مفيش أي مفتاح/توكن/secret في الصفحات (بس placeholder). ورفع الملفات عبر Livewire بيرجع 401 من غير رابط موقّع، فمفيش temp-upload مباشر.
+
+الدليل: grep على innerHTML لأنماط sk_live/AIza/JWT/api_key/secret/smtp → مفيش نتائج؛ POST /livewire-d1714968/upload-file → 401.
+الأثر: بيقلل سطح الهجوم: مفيش تسريب أسرار من الواجهة، وباب الرفع مش مفتوح للعبث.
+للإصلاح: لا شيء مطلوب — يستمر إخفاء المفاتيح في الواجهة.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-145" data-n="145"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-145" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-145"></span>
+      <span class="chip back-badge" data-back="sec-145" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-145" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-145" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
 </article></div>
     <button class="more" type="button" data-area="site">عرض المزيد</button>
   </section>
 
   <section id="dash">
-    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٧ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
+    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٨ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
     <div id="dash-list">
 <article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n15">
   <div class="card-top">
@@ -4608,6 +5163,43 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-128" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-128" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n131">
+  <div class="card-top">
+    <span class="num">١٣١</span>
+    <span class="chip sev-mid">متوسط</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>حقن معادلات في تصدير العملاء CSV (CSV Formula Injection)</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد /admin/customers/export</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>عملت طلب ضيف باسم عميل `-2+3+cmd|'/C calc'!A0` (وكمان `=cmd|'/C calc'!A0`)، وبعدين نزّلت تصدير العملاء من الداشبورد.</dd></div>
+    <div><dt>المتوقع</dt><dd>تنظيف الخلايا اللي بتبدأ بـ = + - @ قبل التصدير.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>الاسم طلع خام في الـCSV جوه علامات تنصيص: "-2+3+cmd|'/C calc'!A0". إكسل/شيتس بيفسّرها كمعادلة.
+
+الدليل: رد /admin/customers/export: content-type text/csv، header: العميل,التليفون,المدينة,... وأول صف فيه الاسم الخام. الطلبات MN-000069/070.
+الأثر: أي زائر (من غير تسجيل) يتحكم في اسم العميل؛ لما التاجر يفتح التصدير في إكسل ممكن تنفيذ DDE أو سحب بيانات بـHYPERLINK/IMPORTXML.
+للإصلاح: ابدأ أي خلية بتبدأ بـ = + - @ بعلامة ' أو مسافة، أو صدّر xlsx مع escaping.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-131" data-n="131"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-131" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-131"></span>
+      <span class="chip back-badge" data-back="sec-131" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-131" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-131" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
 </article></div>
