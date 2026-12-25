@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حدوتة — تيست الموقع والداشبورد</title>
-<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٤٥ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
+<meta name="description" content="فحص كامل لمتجر حدوتة ولوحة التحكم: ١٤٦ ملاحظة مقسّمة إلى بجات وملاحظات واقتراحات، مع خطوات إعادة كل مشكلة وصور من الشاشة.">
 <meta property="og:title" content="حدوتة — تيست الموقع والداشبورد">
-<meta property="og:description" content="١٤٥ ملاحظة: ٢٢ عالي، ٧٠ متوسط، ٥٣ منخفض.">
+<meta property="og:description" content="١٤٦ ملاحظة: ٢٢ عالي، ٧٠ متوسط، ٥٤ منخفض.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,18 +316,18 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
     <div class="stats">
-      <div class="stat"><b>١٤٥</b><span>إجمالي الملاحظات</span></div>
+      <div class="stat"><b>١٤٦</b><span>إجمالي الملاحظات</span></div>
       <div class="stat"><b>٢٢</b><span>عالي الخطورة</span></div>
       <div class="stat"><b>٧٠</b><span>متوسط</span></div>
-      <div class="stat"><b>٥٣</b><span>منخفض</span></div>
+      <div class="stat"><b>٥٤</b><span>منخفض</span></div>
     </div>
     <div class="kinds">
       <span>بج: ٦٠</span>
       <span>ملاحظة: ٤٤</span>
       <span>اقتراح: ١٣</span>
-      <span>سيكيورتي: ٢٨</span>
+      <span>سيكيورتي: ٢٩</span>
       <span>الموقع: ٨٧</span>
-      <span>الداشبورد: ٥٨</span>
+      <span>الداشبورد: ٥٩</span>
     </div>
   </section>
 
@@ -3250,16 +3250,17 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <span class="chip area">الموقع</span>
     
   </div>
-  <h3>مفيش أسرار في صفحات الأدمن + رفع Livewire محمي بتوقيع</h3>
+  <h3>مفيش أسرار في صفحات الأدمن + رفع Livewire محدود</h3>
   <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد</p>
   <dl>
     <div><dt>ما فعلته</dt><dd>فحصت HTML لصفحات الإعدادات/الشحن/التسويق/المالية بدور الأدمن، وجربت POST على /livewire/upload-file من جوه الجلسة.</dd></div>
     <div><dt>المتوقع</dt><dd>لو فيه مفاتيح (SMTP/بوابة دفع/API) تظهر للأدمن = خطر تسريب.</dd></div>
-    <div class="actual"><dt>ما حدث فعلاً</dt><dd>مفيش أي مفتاح/توكن/secret في الصفحات (بس placeholder). ورفع الملفات عبر Livewire بيرجع 401 من غير رابط موقّع، فمفيش temp-upload مباشر.
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>مفيش أي مفتاح/توكن/secret في الصفحات (بس placeholder). الدليل: grep على innerHTML لأنماط sk_live/AIza/JWT/api_key/secret/smtp → مفيش نتائج.
 
-الدليل: grep على innerHTML لأنماط sk_live/AIza/JWT/api_key/secret/smtp → مفيش نتائج؛ POST /livewire-d1714968/upload-file → 401.
-الأثر: بيقلل سطح الهجوم: مفيش تسريب أسرار من الواجهة، وباب الرفع مش مفتوح للعبث.
-للإصلاح: لا شيء مطلوب — يستمر إخفاء المفاتيح في الواجهة.</dd></div>
+تصحيح بعد إعادة اختبار ٢٥ ديسمبر: الـ401 اللي اتسجل على /livewire/upload-file كان لاستدعاء من برّه الواجهة بدون رابط موقّع، ومش معناه إن الرفع مقفول. الرفع من واجهة تعديل المنتج شغال فعلًا ومحدود: JPEG/PNG/WebP/GIF لحد ٥ ميجا و٨ صور للمنتج، وأي حاجة تانية (SVG فيه سكربت، أو ملف ٦ ميجا) بترفض.
+
+الأثر: مفيش تسريب أسرار من الواجهة، وباب الرفع مش مفتوح للعبث — والتحقق من النوع والحجم على السيرفر.
+للإصلاح: لا شيء مطلوب غير رسالة خطأ واضحة عند رفض الملف.</dd></div>
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-145" data-n="145"> <span>أضِف للتسليم</span></label>
@@ -3283,7 +3284,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   </section>
 
   <section id="dash">
-    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٨ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
+    <div class="sec-head"><h2>الداشبورد</h2><p>app.hadota-shop.com — ٥٩ ملاحظة · <span data-shown="dash">بيظهر ٦</span></p></div>
     <div id="dash-list">
 <article class="card" data-area="dash" data-kind="بج" data-sev="متوسط" data-deliver="0" data-status="جديد" id="n15">
   <div class="card-top">
@@ -5080,7 +5081,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   <dl>
     <div><dt>ما فعلته</dt><dd>فتحت تعديل منتج تيست، ورفعت ملف SVG فيه سكربت (qa-probe.svg) على خانة الصور بعد ما شلت الإخفاء عن الـ input.</dd></div>
     <div><dt>المتوقع</dt><dd>السيرفر يقبل jpeg/png/webp/gif بس، ويرجّع رسالة خطأ واضحة لو الملف مش صورة.</dd></div>
-    <div class="actual"><dt>ما حدث فعلاً</dt><dd>النتيجة الحقيقية بعد التيست: رفعت صورة PNG حقيقية على منتج تيست فظهرت «صور المنتج ١ من ٨» واتحفظت. ورفعت SVG فيه سكربت فالسيرفر رفضه — العدد فضل «٠ من ٨» ومفيش صورة اتحفظت، يعني التحقق من نوع الملف على السيرفر شغال ومفيش XSS مخزّن من النوع ده. المشكلة الباقية: الرفض بيحصل في صمت — مفيش أي رسالة خطأ للمستخدم، فالموظف مش هيعرف ليه صورته مش طلعت. الملف اللي اترفع في التيست اتشال تاني من المنتج ورجع «٠ من ٨».</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>النتيجة الحقيقية بعد التيست: رفعت صورة PNG حقيقية على منتج تيست فظهرت «صور المنتج ١ من ٨» واتحفظت. إعادة اختبار ٢٥ ديسمبر: الرفع من واجهة تعديل المنتج شغال ومحدود — الحقل بيقبل JPEG/PNG/WebP/GIF و«حتى ٥ ميجا» و٨ صور. رفعت PNG → ١ من ٨، GIF → ٢ من ٨، WebP → ٣ من ٨، وكلهم اتحفظوا. SVG فيه سكربت اترفض، وملف ٦ ميجا اترفض برسالة «The photo failed to upload». المشكلة الباقية: رفض الـSVG بيحصل في صمت من غير رسالة واضحة للموظف، فمش هيعرف ليه صورته مش طلعت. الملف اللي اترفع في التيست اتشال تاني من المنتج ورجع «٠ من ٨».</dd></div>
   </dl>
   <div class="pick">
     <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-121" data-n="121"> <span>أضِف للتسليم</span></label>
@@ -5200,6 +5201,42 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-131" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-131" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
+  </div>
+  
+</article>
+<article class="card" data-area="dash" data-kind="سيكيورتي" data-sev="منخفض" data-deliver="0" data-status="جديد" id="n146">
+  <div class="card-top">
+    <span class="num">١٤٦</span>
+    <span class="chip sev-low">منخفض</span>
+    <span class="chip kind sec">سيكيورتي</span>
+    <span class="chip area">الداشبورد</span>
+    
+  </div>
+  <h3>حسابات مكررة قديمة على نفس رقم التليفون (ids 38–41 على 01000000070) محتاجة دمج أو حذف</h3>
+  <p class="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>الداشبورد ← العملاء (بيانات من جولات تيست سابقة)</p>
+  <dl>
+    <div><dt>ما فعلته</dt><dd>راجعت العملاء بعد إصلاح منع تكرار الرقم: التسجيل الجديد بقى بيرفض كل صيغ الرقم (422)، لكن الحسابات المكررة اللي اتسجلت قبل الإصلاح لسه موجودة.</dd></div>
+    <div><dt>المتوقع</dt><dd>رقم تليفون واحد = حساب واحد، والحسابات المكررة القديمة تتدمج أو تتشال من الداشبورد.</dd></div>
+    <div class="actual"><dt>ما حدث فعلاً</dt><dd>٤ حسابات مكررة (ids 38–41) لسه موجودة على الرقم 01000000070 من جولة تيست سابقة. مفيش أداة دمج حسابات في الداشبورد، فالتنضيف لازم يدوي أو بسكربت من المطوّر.
+
+الأثر: تقارير العملاء ونقاط الولاء بتتحسب غلط، ونفس العميل ممكن يشوف تاريخ جزئي حسب الحساب اللي دخل بيه.
+للإصلاح: أداة دمج/حذف حسابات مكررة في الداشبورد، أو سكربت من شهد يدمجهم على أقدم حساب ويجمع النقاط.</dd></div>
+  </dl>
+  <div class="pick">
+    <label class="pick-l"><input type="checkbox" class="pick-cb" data-id="sec-146" data-n="146"> <span>أضِف للتسليم</span></label>
+    <div class="status-row">
+      <select class="pick-status" data-id="sec-146" aria-label="حالة البند">
+        <option value="جديد">جديد</option>
+        <option value="اتسلّم">اتسلّم</option>
+        <option value="إعادة اختبار">إعادة اختبار</option>
+        <option value="اتحلت">اتحلت</option>
+        <option value="لسه فيها مشكلة">لسه فيها مشكلة</option>
+      </select>
+      <span class="pick-meta" data-meta="sec-146"></span>
+      <span class="chip back-badge" data-back="sec-146" hidden>رجع من إعادة الاختبار</span>
+    </div>
+    <textarea class="pick-retest" rows="2" data-id="sec-146" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
+    <textarea class="pick-note" rows="2" data-id="sec-146" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
   </div>
   
 </article></div>
