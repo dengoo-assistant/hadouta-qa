@@ -151,6 +151,9 @@ footer{margin:2rem 0 2.5rem;color:var(--muted);font-size:.78rem;text-align:cente
 .pick-status{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;min-height:38px}
 .pick-status.st-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip:rect(0 0 0 0)}
 .st{position:relative;display:inline-block}
+.room-banner{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;background:#B3261E;color:#fff;font-weight:700;font-size:.9rem;padding:.6rem 1rem;position:sticky;top:0;z-index:60}
+.room-banner button{font-family:inherit;font-weight:800;font-size:.85rem;border:0;border-radius:999px;padding:.4rem .9rem;background:#fff;color:#B3261E;cursor:pointer}
+.conf-badge{background:#FDECEA;color:#8E1B14;border:1px solid #F3C9C4}
 .st-btn{display:inline-flex;align-items:center;gap:.45rem;font-family:inherit;font-size:.82rem;font-weight:800;color:var(--burgundy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .8rem;min-height:38px;cursor:pointer;transition:box-shadow .15s,border-color .15s,background .15s}
 .st-btn:hover{border-color:#DCC7BB;box-shadow:0 2px 8px rgba(42,13,26,.07)}
 .st-btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
@@ -316,6 +319,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
 </header>
 
 <main class="wrap" id="top">
+  <div class="room-banner" id="roomBanner" hidden><span>فيه تحديث أحدث في الغرفة — النسخة اللي عندك أقدم.</span><button type="button" id="roomBannerBtn">تحديث من الغرفة</button></div>
   <section class="hero" id="summary">
     <h1>فحص كامل لمتجر حدوتة ولوحة التحكم</h1>
     <p>كل ملاحظة مكتوب فيها ما فعلته وما توقعته وما حدث فعلاً، مع صورة من الشاشة. النتائج مقسّمة إلى <strong>بج</strong> و<strong>ملاحظة</strong> و<strong>اقتراح تحسين</strong>، وفي الآخر قسم باللي اشتغل صح.</p>
@@ -377,6 +381,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-1"></span>
       <span class="chip back-badge" data-back="site-1" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-1" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-1" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-1" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -411,6 +416,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-2"></span>
       <span class="chip back-badge" data-back="site-2" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-2" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-2" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-2" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -445,6 +451,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-3"></span>
       <span class="chip back-badge" data-back="site-3" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-3" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-3" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-3" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -479,6 +486,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-4"></span>
       <span class="chip back-badge" data-back="site-4" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-4" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-4" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-4" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -513,6 +521,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-5"></span>
       <span class="chip back-badge" data-back="site-5" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-5" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-5" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-5" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -547,6 +556,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-6"></span>
       <span class="chip back-badge" data-back="site-6" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-6" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-6" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-6" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -581,6 +591,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-7"></span>
       <span class="chip back-badge" data-back="site-7" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-7" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-7" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-7" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -615,6 +626,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-8"></span>
       <span class="chip back-badge" data-back="site-8" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-8" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-8" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-8" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -649,6 +661,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-9"></span>
       <span class="chip back-badge" data-back="site-9" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-9" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-9" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-9" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -683,6 +696,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-10"></span>
       <span class="chip back-badge" data-back="site-10" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-10" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-10" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-10" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -717,6 +731,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-11"></span>
       <span class="chip back-badge" data-back="site-11" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-11" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-11" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-11" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -751,6 +766,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-12"></span>
       <span class="chip back-badge" data-back="site-12" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-12" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-12" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-12" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -785,6 +801,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-13"></span>
       <span class="chip back-badge" data-back="site-13" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-13" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-13" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-13" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -819,6 +836,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-14"></span>
       <span class="chip back-badge" data-back="site-14" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-14" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-14" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-14" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -853,6 +871,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-32"></span>
       <span class="chip back-badge" data-back="site-32" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-32" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-32" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-32" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -887,6 +906,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-33"></span>
       <span class="chip back-badge" data-back="site-33" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-33" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-33" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-33" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -921,6 +941,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-34"></span>
       <span class="chip back-badge" data-back="site-34" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-34" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-34" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-34" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -955,6 +976,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-35"></span>
       <span class="chip back-badge" data-back="site-35" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-35" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-35" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-35" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -989,6 +1011,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-36"></span>
       <span class="chip back-badge" data-back="site-36" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-36" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-36" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-36" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1023,6 +1046,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-37"></span>
       <span class="chip back-badge" data-back="site-37" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-37" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-37" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-37" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1057,6 +1081,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-38"></span>
       <span class="chip back-badge" data-back="site-38" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-38" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-38" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-38" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1091,6 +1116,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-39"></span>
       <span class="chip back-badge" data-back="site-39" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-39" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-39" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-39" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1125,6 +1151,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-40"></span>
       <span class="chip back-badge" data-back="site-40" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-40" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-40" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-40" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1159,6 +1186,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-47"></span>
       <span class="chip back-badge" data-back="site-47" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-47" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-47" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-47" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1193,6 +1221,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-48"></span>
       <span class="chip back-badge" data-back="site-48" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-48" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-48" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-48" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1227,6 +1256,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-49"></span>
       <span class="chip back-badge" data-back="site-49" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-49" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-49" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-49" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1261,6 +1291,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-50"></span>
       <span class="chip back-badge" data-back="site-50" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-50" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-50" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-50" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1295,6 +1326,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-51"></span>
       <span class="chip back-badge" data-back="site-51" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-51" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-51" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-51" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1329,6 +1361,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-52"></span>
       <span class="chip back-badge" data-back="site-52" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-52" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-52" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-52" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1363,6 +1396,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-53"></span>
       <span class="chip back-badge" data-back="site-53" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-53" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-53" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-53" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1397,6 +1431,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-54"></span>
       <span class="chip back-badge" data-back="site-54" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-54" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-54" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-54" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1431,6 +1466,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-55"></span>
       <span class="chip back-badge" data-back="site-55" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-55" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-55" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-55" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1465,6 +1501,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-56"></span>
       <span class="chip back-badge" data-back="site-56" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-56" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-56" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-56" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1499,6 +1536,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-57"></span>
       <span class="chip back-badge" data-back="site-57" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-57" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-57" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-57" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1533,6 +1571,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-58"></span>
       <span class="chip back-badge" data-back="site-58" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-58" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-58" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-58" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1567,6 +1606,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-63"></span>
       <span class="chip back-badge" data-back="site-63" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-63" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-63" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-63" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1601,6 +1641,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-64"></span>
       <span class="chip back-badge" data-back="site-64" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-64" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-64" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-64" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1635,6 +1676,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-65"></span>
       <span class="chip back-badge" data-back="site-65" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-65" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-65" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-65" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1669,6 +1711,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-66"></span>
       <span class="chip back-badge" data-back="site-66" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-66" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-66" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-66" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1703,6 +1746,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-67"></span>
       <span class="chip back-badge" data-back="site-67" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-67" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-67" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-67" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1737,6 +1781,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-68"></span>
       <span class="chip back-badge" data-back="site-68" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-68" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-68" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-68" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1771,6 +1816,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-69"></span>
       <span class="chip back-badge" data-back="site-69" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-69" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-69" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-69" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1805,6 +1851,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-70"></span>
       <span class="chip back-badge" data-back="site-70" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-70" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-70" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-70" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1839,6 +1886,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-71"></span>
       <span class="chip back-badge" data-back="site-71" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-71" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-71" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-71" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1873,6 +1921,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-72"></span>
       <span class="chip back-badge" data-back="site-72" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-72" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-72" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-72" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1907,6 +1956,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-78"></span>
       <span class="chip back-badge" data-back="site-78" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-78" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-78" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-78" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1941,6 +1991,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-79"></span>
       <span class="chip back-badge" data-back="site-79" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-79" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-79" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-79" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -1975,6 +2026,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-81"></span>
       <span class="chip back-badge" data-back="site-81" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-81" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-81" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-81" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2009,6 +2061,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-83"></span>
       <span class="chip back-badge" data-back="site-83" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-83" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-83" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-83" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2043,6 +2096,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-84"></span>
       <span class="chip back-badge" data-back="site-84" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-84" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-84" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-84" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2077,6 +2131,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-85"></span>
       <span class="chip back-badge" data-back="site-85" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-85" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-85" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-85" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2111,6 +2166,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-98"></span>
       <span class="chip back-badge" data-back="site-98" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-98" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-98" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-98" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2145,6 +2201,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-99"></span>
       <span class="chip back-badge" data-back="site-99" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-99" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-99" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-99" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2179,6 +2236,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-100"></span>
       <span class="chip back-badge" data-back="site-100" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-100" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-100" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-100" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2213,6 +2271,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-102"></span>
       <span class="chip back-badge" data-back="site-102" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-102" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-102" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-102" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2247,6 +2306,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-103"></span>
       <span class="chip back-badge" data-back="site-103" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-103" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-103" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-103" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2281,6 +2341,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-104"></span>
       <span class="chip back-badge" data-back="site-104" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-104" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-104" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-104" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2315,6 +2376,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-105"></span>
       <span class="chip back-badge" data-back="site-105" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-105" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-105" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-105" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2349,6 +2411,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-107"></span>
       <span class="chip back-badge" data-back="site-107" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-107" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-107" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-107" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2383,6 +2446,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-108"></span>
       <span class="chip back-badge" data-back="site-108" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-108" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-108" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-108" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2417,6 +2481,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-109"></span>
       <span class="chip back-badge" data-back="site-109" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-109" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-109" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-109" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2451,6 +2516,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-110"></span>
       <span class="chip back-badge" data-back="site-110" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-110" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-110" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-110" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2485,6 +2551,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-112"></span>
       <span class="chip back-badge" data-back="site-112" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-112" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-112" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-112" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2519,6 +2586,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="site-117"></span>
       <span class="chip back-badge" data-back="site-117" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="site-117" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="site-117" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="site-117" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2555,6 +2623,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-118"></span>
       <span class="chip back-badge" data-back="sec-118" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-118" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-118" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-118" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2589,6 +2658,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-119"></span>
       <span class="chip back-badge" data-back="sec-119" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-119" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-119" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-119" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2623,6 +2693,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-122"></span>
       <span class="chip back-badge" data-back="sec-122" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-122" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-122" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-122" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2657,6 +2728,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-123"></span>
       <span class="chip back-badge" data-back="sec-123" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-123" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-123" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-123" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2691,6 +2763,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-124"></span>
       <span class="chip back-badge" data-back="sec-124" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-124" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-124" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-124" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2725,6 +2798,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-125"></span>
       <span class="chip back-badge" data-back="sec-125" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-125" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-125" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-125" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2759,6 +2833,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-126"></span>
       <span class="chip back-badge" data-back="sec-126" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-126" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-126" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-126" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2793,6 +2868,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-129"></span>
       <span class="chip back-badge" data-back="sec-129" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-129" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-129" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-129" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2831,6 +2907,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-130"></span>
       <span class="chip back-badge" data-back="sec-130" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-130" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-130" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-130" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2869,6 +2946,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-132"></span>
       <span class="chip back-badge" data-back="sec-132" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-132" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-132" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-132" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2907,6 +2985,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-133"></span>
       <span class="chip back-badge" data-back="sec-133" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-133" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-133" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-133" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2945,6 +3024,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-134"></span>
       <span class="chip back-badge" data-back="sec-134" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-134" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-134" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-134" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -2983,6 +3063,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-135"></span>
       <span class="chip back-badge" data-back="sec-135" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-135" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-135" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-135" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3020,6 +3101,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-136"></span>
       <span class="chip back-badge" data-back="sec-136" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-136" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-136" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-136" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3058,6 +3140,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-137"></span>
       <span class="chip back-badge" data-back="sec-137" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-137" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-137" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-137" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3096,6 +3179,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-138"></span>
       <span class="chip back-badge" data-back="sec-138" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-138" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-138" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-138" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3134,6 +3218,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-139"></span>
       <span class="chip back-badge" data-back="sec-139" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-139" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-139" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-139" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3172,6 +3257,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-140"></span>
       <span class="chip back-badge" data-back="sec-140" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-140" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-140" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-140" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3210,6 +3296,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-141"></span>
       <span class="chip back-badge" data-back="sec-141" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-141" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-141" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-141" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3248,6 +3335,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-142"></span>
       <span class="chip back-badge" data-back="sec-142" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-142" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-142" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-142" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3286,6 +3374,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-143"></span>
       <span class="chip back-badge" data-back="sec-143" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-143" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-143" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-143" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3324,6 +3413,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-144"></span>
       <span class="chip back-badge" data-back="sec-144" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-144" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-144" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-144" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3363,6 +3453,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-145"></span>
       <span class="chip back-badge" data-back="sec-145" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-145" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-145" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-145" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3401,6 +3492,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-153"></span>
       <span class="chip back-badge" data-back="sec-153" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-153" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-153" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-153" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3439,6 +3531,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-154"></span>
       <span class="chip back-badge" data-back="sec-154" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-154" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-154" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-154" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3477,6 +3570,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-155"></span>
       <span class="chip back-badge" data-back="sec-155" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-155" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-155" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-155" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3515,6 +3609,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-156"></span>
       <span class="chip back-badge" data-back="sec-156" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-156" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-156" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-156" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3553,6 +3648,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-157"></span>
       <span class="chip back-badge" data-back="sec-157" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-157" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-157" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-157" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3589,6 +3685,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-158"></span>
       <span class="chip back-badge" data-back="sec-158" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-158" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-158" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-158" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3625,6 +3722,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-159"></span>
       <span class="chip back-badge" data-back="sec-159" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-159" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-159" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-159" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3661,6 +3759,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-160"></span>
       <span class="chip back-badge" data-back="sec-160" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-160" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-160" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-160" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3697,6 +3796,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-161"></span>
       <span class="chip back-badge" data-back="sec-161" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-161" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-161" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-161" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3733,6 +3833,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-162"></span>
       <span class="chip back-badge" data-back="sec-162" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-162" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-162" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-162" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3769,6 +3870,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-163"></span>
       <span class="chip back-badge" data-back="sec-163" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-163" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-163" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-163" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3805,6 +3907,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-164"></span>
       <span class="chip back-badge" data-back="sec-164" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-164" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-164" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-164" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3841,6 +3944,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-165"></span>
       <span class="chip back-badge" data-back="sec-165" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-165" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-165" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-165" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3877,6 +3981,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-166"></span>
       <span class="chip back-badge" data-back="sec-166" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-166" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-166" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-166" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3913,6 +4018,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-167"></span>
       <span class="chip back-badge" data-back="sec-167" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-167" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-167" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-167" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3949,6 +4055,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-168"></span>
       <span class="chip back-badge" data-back="sec-168" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-168" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-168" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-168" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -3985,6 +4092,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-169"></span>
       <span class="chip back-badge" data-back="sec-169" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-169" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-169" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-169" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4023,6 +4131,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-173"></span>
       <span class="chip back-badge" data-back="sec-173" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-173" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-173" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-173" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4060,6 +4169,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-174"></span>
       <span class="chip back-badge" data-back="sec-174" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-174" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-174" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-174" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4097,6 +4207,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-175"></span>
       <span class="chip back-badge" data-back="sec-175" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-175" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-175" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-175" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4131,6 +4242,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-176"></span>
       <span class="chip back-badge" data-back="sec-176" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-176" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-176" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-176" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4165,6 +4277,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-177"></span>
       <span class="chip back-badge" data-back="sec-177" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-177" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-177" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-177" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4199,6 +4312,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-178"></span>
       <span class="chip back-badge" data-back="sec-178" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-178" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-178" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-178" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4233,6 +4347,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-179"></span>
       <span class="chip back-badge" data-back="sec-179" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-179" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-179" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-179" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4269,6 +4384,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-180"></span>
       <span class="chip back-badge" data-back="sec-180" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-180" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-180" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-180" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4306,6 +4422,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-181"></span>
       <span class="chip back-badge" data-back="sec-181" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-181" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-181" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-181" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4343,6 +4460,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-182"></span>
       <span class="chip back-badge" data-back="sec-182" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-182" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-182" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-182" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4379,6 +4497,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-183"></span>
       <span class="chip back-badge" data-back="sec-183" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-183" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-183" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-183" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4415,6 +4534,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-184"></span>
       <span class="chip back-badge" data-back="sec-184" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-184" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-184" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-184" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4451,6 +4571,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-185"></span>
       <span class="chip back-badge" data-back="sec-185" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-185" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-185" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-185" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4487,6 +4608,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-186"></span>
       <span class="chip back-badge" data-back="sec-186" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-186" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-186" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-186" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4524,6 +4646,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-187"></span>
       <span class="chip back-badge" data-back="sec-187" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-187" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-187" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-187" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4560,6 +4683,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-188"></span>
       <span class="chip back-badge" data-back="sec-188" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-188" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-188" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-188" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4594,6 +4718,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-189"></span>
       <span class="chip back-badge" data-back="sec-189" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-189" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-189" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-189" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4631,6 +4756,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-191"></span>
       <span class="chip back-badge" data-back="sec-191" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-191" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-191" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-191" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4667,6 +4793,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-192"></span>
       <span class="chip back-badge" data-back="sec-192" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-192" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-192" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-192" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4704,6 +4831,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-193"></span>
       <span class="chip back-badge" data-back="sec-193" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-193" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-193" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-193" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4740,6 +4868,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-195"></span>
       <span class="chip back-badge" data-back="sec-195" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-195" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-195" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-195" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4777,6 +4906,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-197"></span>
       <span class="chip back-badge" data-back="sec-197" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-197" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-197" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-197" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4813,6 +4943,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-198"></span>
       <span class="chip back-badge" data-back="sec-198" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-198" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-198" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-198" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4847,6 +4978,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-199"></span>
       <span class="chip back-badge" data-back="sec-199" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-199" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-199" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-199" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4884,6 +5016,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-200"></span>
       <span class="chip back-badge" data-back="sec-200" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-200" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-200" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-200" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4921,6 +5054,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-201"></span>
       <span class="chip back-badge" data-back="sec-201" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-201" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-201" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-201" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4958,6 +5092,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-202"></span>
       <span class="chip back-badge" data-back="sec-202" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-202" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-202" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-202" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -4992,6 +5127,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-203"></span>
       <span class="chip back-badge" data-back="sec-203" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-203" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-203" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-203" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5026,6 +5162,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-205"></span>
       <span class="chip back-badge" data-back="sec-205" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-205" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-205" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-205" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5063,6 +5200,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-206"></span>
       <span class="chip back-badge" data-back="sec-206" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-206" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-206" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-206" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5097,6 +5235,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-207"></span>
       <span class="chip back-badge" data-back="sec-207" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-207" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-207" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-207" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5134,6 +5273,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-208"></span>
       <span class="chip back-badge" data-back="sec-208" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-208" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-208" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-208" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5170,6 +5310,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-209"></span>
       <span class="chip back-badge" data-back="sec-209" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-209" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-209" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-209" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5206,6 +5347,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-210"></span>
       <span class="chip back-badge" data-back="sec-210" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-210" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-210" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-210" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5240,6 +5382,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-211"></span>
       <span class="chip back-badge" data-back="sec-211" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-211" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-211" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-211" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5278,6 +5421,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-212"></span>
       <span class="chip back-badge" data-back="sec-212" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-212" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-212" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-212" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5314,6 +5458,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-213"></span>
       <span class="chip back-badge" data-back="sec-213" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-213" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-213" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-213" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5353,6 +5498,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-215"></span>
       <span class="chip back-badge" data-back="sec-215" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-215" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-215" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-215" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5387,6 +5533,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-216"></span>
       <span class="chip back-badge" data-back="sec-216" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-216" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-216" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-216" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5421,6 +5568,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-218"></span>
       <span class="chip back-badge" data-back="sec-218" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-218" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-218" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-218" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5455,6 +5603,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-220"></span>
       <span class="chip back-badge" data-back="sec-220" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-220" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-220" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-220" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5491,6 +5640,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-221"></span>
       <span class="chip back-badge" data-back="sec-221" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-221" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-221" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-221" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5527,6 +5677,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-222"></span>
       <span class="chip back-badge" data-back="sec-222" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-222" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-222" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-222" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5563,6 +5714,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-223"></span>
       <span class="chip back-badge" data-back="sec-223" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-223" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-223" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-223" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5599,6 +5751,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-224"></span>
       <span class="chip back-badge" data-back="sec-224" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-224" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-224" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-224" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5633,6 +5786,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-225"></span>
       <span class="chip back-badge" data-back="sec-225" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-225" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-225" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-225" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5667,6 +5821,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-250"></span>
       <span class="chip back-badge" data-back="sec-250" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-250" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-250" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-250" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5703,6 +5858,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-251"></span>
       <span class="chip back-badge" data-back="sec-251" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-251" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-251" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-251" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5737,6 +5893,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-252"></span>
       <span class="chip back-badge" data-back="sec-252" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-252" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-252" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-252" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5775,6 +5932,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-253"></span>
       <span class="chip back-badge" data-back="sec-253" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-253" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-253" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-253" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5812,6 +5970,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-254"></span>
       <span class="chip back-badge" data-back="sec-254" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-254" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-254" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-254" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5848,6 +6007,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-255"></span>
       <span class="chip back-badge" data-back="sec-255" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-255" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-255" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-255" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5884,6 +6044,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-256"></span>
       <span class="chip back-badge" data-back="sec-256" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-256" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-256" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-256" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5920,6 +6081,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-257"></span>
       <span class="chip back-badge" data-back="sec-257" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-257" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-257" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-257" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5956,6 +6118,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-258"></span>
       <span class="chip back-badge" data-back="sec-258" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-258" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-258" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-258" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -5992,6 +6155,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-259"></span>
       <span class="chip back-badge" data-back="sec-259" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-259" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-259" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-259" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6026,6 +6190,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-260"></span>
       <span class="chip back-badge" data-back="sec-260" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-260" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-260" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-260" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6064,6 +6229,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-300"></span>
       <span class="chip back-badge" data-back="sec-300" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-300" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-300" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-300" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6100,6 +6266,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-301"></span>
       <span class="chip back-badge" data-back="sec-301" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-301" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-301" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-301" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6136,6 +6303,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-302"></span>
       <span class="chip back-badge" data-back="sec-302" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-302" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-302" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-302" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6170,6 +6338,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-303"></span>
       <span class="chip back-badge" data-back="sec-303" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-303" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-303" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-303" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6206,6 +6375,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-321"></span>
       <span class="chip back-badge" data-back="sec-321" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-321" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-321" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-321" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6240,6 +6410,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-322"></span>
       <span class="chip back-badge" data-back="sec-322" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-322" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-322" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-322" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6274,6 +6445,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-324"></span>
       <span class="chip back-badge" data-back="sec-324" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-324" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-324" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-324" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6314,6 +6486,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-15"></span>
       <span class="chip back-badge" data-back="dash-15" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-15" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-15" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-15" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6348,6 +6521,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-16"></span>
       <span class="chip back-badge" data-back="dash-16" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-16" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-16" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-16" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6382,6 +6556,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-17"></span>
       <span class="chip back-badge" data-back="dash-17" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-17" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-17" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-17" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6416,6 +6591,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-18"></span>
       <span class="chip back-badge" data-back="dash-18" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-18" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-18" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-18" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6450,6 +6626,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-19"></span>
       <span class="chip back-badge" data-back="dash-19" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-19" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-19" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-19" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6484,6 +6661,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-20"></span>
       <span class="chip back-badge" data-back="dash-20" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-20" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-20" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-20" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6518,6 +6696,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-21"></span>
       <span class="chip back-badge" data-back="dash-21" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-21" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-21" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-21" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6552,6 +6731,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-22"></span>
       <span class="chip back-badge" data-back="dash-22" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-22" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-22" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-22" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6586,6 +6766,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-23"></span>
       <span class="chip back-badge" data-back="dash-23" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-23" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-23" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-23" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6620,6 +6801,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-24"></span>
       <span class="chip back-badge" data-back="dash-24" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-24" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-24" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-24" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6654,6 +6836,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-25"></span>
       <span class="chip back-badge" data-back="dash-25" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-25" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-25" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-25" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6688,6 +6871,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-26"></span>
       <span class="chip back-badge" data-back="dash-26" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-26" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-26" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-26" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6722,6 +6906,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-27"></span>
       <span class="chip back-badge" data-back="dash-27" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-27" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-27" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-27" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6756,6 +6941,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-28"></span>
       <span class="chip back-badge" data-back="dash-28" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-28" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-28" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-28" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6790,6 +6976,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-29"></span>
       <span class="chip back-badge" data-back="dash-29" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-29" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-29" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-29" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6824,6 +7011,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-30"></span>
       <span class="chip back-badge" data-back="dash-30" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-30" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-30" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-30" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6858,6 +7046,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-31"></span>
       <span class="chip back-badge" data-back="dash-31" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-31" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-31" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-31" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6892,6 +7081,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-41"></span>
       <span class="chip back-badge" data-back="dash-41" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-41" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-41" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-41" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6926,6 +7116,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-42"></span>
       <span class="chip back-badge" data-back="dash-42" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-42" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-42" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-42" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6960,6 +7151,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-43"></span>
       <span class="chip back-badge" data-back="dash-43" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-43" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-43" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-43" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -6994,6 +7186,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-44"></span>
       <span class="chip back-badge" data-back="dash-44" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-44" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-44" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-44" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7028,6 +7221,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-45"></span>
       <span class="chip back-badge" data-back="dash-45" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-45" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-45" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-45" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7062,6 +7256,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-46"></span>
       <span class="chip back-badge" data-back="dash-46" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-46" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-46" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-46" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7096,6 +7291,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-59"></span>
       <span class="chip back-badge" data-back="dash-59" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-59" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-59" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-59" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7130,6 +7326,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-60"></span>
       <span class="chip back-badge" data-back="dash-60" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-60" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-60" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-60" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7164,6 +7361,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-61"></span>
       <span class="chip back-badge" data-back="dash-61" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-61" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-61" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-61" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7198,6 +7396,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-62"></span>
       <span class="chip back-badge" data-back="dash-62" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-62" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-62" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-62" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7232,6 +7431,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-73"></span>
       <span class="chip back-badge" data-back="dash-73" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-73" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-73" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-73" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7266,6 +7466,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-74"></span>
       <span class="chip back-badge" data-back="dash-74" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-74" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-74" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-74" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7300,6 +7501,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-75"></span>
       <span class="chip back-badge" data-back="dash-75" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-75" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-75" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-75" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7334,6 +7536,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-76"></span>
       <span class="chip back-badge" data-back="dash-76" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-76" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-76" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-76" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7368,6 +7571,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-77"></span>
       <span class="chip back-badge" data-back="dash-77" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-77" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-77" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-77" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7402,6 +7606,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-80"></span>
       <span class="chip back-badge" data-back="dash-80" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-80" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-80" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-80" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7436,6 +7641,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-82"></span>
       <span class="chip back-badge" data-back="dash-82" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-82" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-82" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-82" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7470,6 +7676,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-86"></span>
       <span class="chip back-badge" data-back="dash-86" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-86" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-86" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-86" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7504,6 +7711,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-87"></span>
       <span class="chip back-badge" data-back="dash-87" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-87" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-87" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-87" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7538,6 +7746,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-88"></span>
       <span class="chip back-badge" data-back="dash-88" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-88" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-88" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-88" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7572,6 +7781,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-89"></span>
       <span class="chip back-badge" data-back="dash-89" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-89" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-89" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-89" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7606,6 +7816,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-90"></span>
       <span class="chip back-badge" data-back="dash-90" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-90" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-90" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-90" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7640,6 +7851,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-91"></span>
       <span class="chip back-badge" data-back="dash-91" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-91" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-91" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-91" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7674,6 +7886,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-92"></span>
       <span class="chip back-badge" data-back="dash-92" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-92" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-92" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-92" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7708,6 +7921,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-93"></span>
       <span class="chip back-badge" data-back="dash-93" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-93" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-93" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-93" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7742,6 +7956,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-94"></span>
       <span class="chip back-badge" data-back="dash-94" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-94" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-94" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-94" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7776,6 +7991,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-95"></span>
       <span class="chip back-badge" data-back="dash-95" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-95" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-95" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-95" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7810,6 +8026,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-96"></span>
       <span class="chip back-badge" data-back="dash-96" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-96" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-96" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-96" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7844,6 +8061,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-97"></span>
       <span class="chip back-badge" data-back="dash-97" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-97" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-97" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-97" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7878,6 +8096,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-101"></span>
       <span class="chip back-badge" data-back="dash-101" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-101" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-101" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-101" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7912,6 +8131,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-106"></span>
       <span class="chip back-badge" data-back="dash-106" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-106" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-106" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-106" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7946,6 +8166,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-111"></span>
       <span class="chip back-badge" data-back="dash-111" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-111" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-111" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-111" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -7980,6 +8201,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-113"></span>
       <span class="chip back-badge" data-back="dash-113" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-113" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-113" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-113" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8014,6 +8236,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-114"></span>
       <span class="chip back-badge" data-back="dash-114" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-114" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-114" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-114" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8048,6 +8271,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-115"></span>
       <span class="chip back-badge" data-back="dash-115" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-115" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-115" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-115" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8082,6 +8306,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="dash-116"></span>
       <span class="chip back-badge" data-back="dash-116" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="dash-116" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="dash-116" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="dash-116" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8116,6 +8341,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-120"></span>
       <span class="chip back-badge" data-back="sec-120" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-120" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-120" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-120" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8150,6 +8376,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-121"></span>
       <span class="chip back-badge" data-back="sec-121" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-121" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-121" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-121" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8184,6 +8411,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-127"></span>
       <span class="chip back-badge" data-back="sec-127" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-127" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-127" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-127" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8218,6 +8446,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-128"></span>
       <span class="chip back-badge" data-back="sec-128" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-128" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-128" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-128" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8256,6 +8485,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-131"></span>
       <span class="chip back-badge" data-back="sec-131" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-131" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-131" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-131" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8293,6 +8523,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-146"></span>
       <span class="chip back-badge" data-back="sec-146" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-146" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-146" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-146" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8329,6 +8560,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-147"></span>
       <span class="chip back-badge" data-back="sec-147" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-147" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-147" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-147" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8367,6 +8599,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-148"></span>
       <span class="chip back-badge" data-back="sec-148" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-148" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-148" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-148" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8405,6 +8638,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-149"></span>
       <span class="chip back-badge" data-back="sec-149" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-149" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-149" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-149" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8443,6 +8677,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-150"></span>
       <span class="chip back-badge" data-back="sec-150" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-150" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-150" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-150" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8481,6 +8716,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-151"></span>
       <span class="chip back-badge" data-back="sec-151" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-151" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-151" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-151" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8519,6 +8755,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-152"></span>
       <span class="chip back-badge" data-back="sec-152" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-152" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-152" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-152" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8556,6 +8793,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-170"></span>
       <span class="chip back-badge" data-back="sec-170" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-170" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-170" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-170" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8593,6 +8831,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-172"></span>
       <span class="chip back-badge" data-back="sec-172" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-172" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-172" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-172" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8629,6 +8868,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-194"></span>
       <span class="chip back-badge" data-back="sec-194" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-194" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-194" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-194" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8665,6 +8905,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-196"></span>
       <span class="chip back-badge" data-back="sec-196" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-196" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-196" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-196" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8701,6 +8942,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-204"></span>
       <span class="chip back-badge" data-back="sec-204" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-204" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-204" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-204" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8735,6 +8977,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-214"></span>
       <span class="chip back-badge" data-back="sec-214" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-214" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-214" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-214" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8771,6 +9014,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-217"></span>
       <span class="chip back-badge" data-back="sec-217" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-217" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-217" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-217" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8805,6 +9049,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-230"></span>
       <span class="chip back-badge" data-back="sec-230" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-230" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-230" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-230" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8841,6 +9086,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-231"></span>
       <span class="chip back-badge" data-back="sec-231" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-231" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-231" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-231" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8875,6 +9121,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-232"></span>
       <span class="chip back-badge" data-back="sec-232" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-232" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-232" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-232" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8911,6 +9158,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-233"></span>
       <span class="chip back-badge" data-back="sec-233" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-233" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-233" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-233" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8945,6 +9193,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-234"></span>
       <span class="chip back-badge" data-back="sec-234" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-234" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-234" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-234" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -8979,6 +9228,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-235"></span>
       <span class="chip back-badge" data-back="sec-235" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-235" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-235" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-235" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9013,6 +9263,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-236"></span>
       <span class="chip back-badge" data-back="sec-236" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-236" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-236" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-236" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9047,6 +9298,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-237"></span>
       <span class="chip back-badge" data-back="sec-237" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-237" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-237" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-237" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9083,6 +9335,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-238"></span>
       <span class="chip back-badge" data-back="sec-238" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-238" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-238" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-238" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9120,6 +9373,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-240"></span>
       <span class="chip back-badge" data-back="sec-240" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-240" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-240" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-240" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9158,6 +9412,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-261"></span>
       <span class="chip back-badge" data-back="sec-261" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-261" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-261" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-261" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9200,6 +9455,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-262"></span>
       <span class="chip back-badge" data-back="sec-262" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-262" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-262" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-262" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9236,6 +9492,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-270"></span>
       <span class="chip back-badge" data-back="sec-270" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-270" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-270" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-270" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9272,6 +9529,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-271"></span>
       <span class="chip back-badge" data-back="sec-271" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-271" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-271" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-271" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9308,6 +9566,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-272"></span>
       <span class="chip back-badge" data-back="sec-272" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-272" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-272" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-272" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9342,6 +9601,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-274"></span>
       <span class="chip back-badge" data-back="sec-274" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-274" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-274" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-274" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9376,6 +9636,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-275"></span>
       <span class="chip back-badge" data-back="sec-275" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-275" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-275" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-275" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9410,6 +9671,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-276"></span>
       <span class="chip back-badge" data-back="sec-276" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-276" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-276" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-276" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9447,6 +9709,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-290"></span>
       <span class="chip back-badge" data-back="sec-290" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-290" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-290" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-290" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9485,6 +9748,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-310"></span>
       <span class="chip back-badge" data-back="sec-310" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-310" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-310" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-310" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9521,6 +9785,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </select>
       <span class="pick-meta" data-meta="sec-320"></span>
       <span class="chip back-badge" data-back="sec-320" hidden>رجع من إعادة الاختبار</span>
+      <span class="chip conf-badge" data-conf="sec-320" hidden>تعارض</span>
     </div>
     <textarea class="pick-retest" rows="2" data-id="sec-320" placeholder="ملاحظات إعادة الاختبار (بتتحفظ مع البند)" hidden></textarea>
     <textarea class="pick-note" rows="2" data-id="sec-320" placeholder="ملاحظة صغيرة للوكيل (تتحفظ تلقائي)"></textarea>
@@ -9559,7 +9824,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
 
   <p class="note-box">اختبار على نسخة تحت التيست: كل البيانات اللي اتُنشئت موسومة بكلمة TEST (حساب عميل، أوردر MN-000019، منتجات qa-mah-1 وqa-imp-mah، وكوبون QATEST150 موقوف). لم يُنفَّذ أي دفع حقيقي، ولم تُغيَّر كلمات المرور ولا إعدادات الأسعار والشحن.</p>
 
-  <footer>فُحصت النسخة الحية في ٢٣ ديسمبر ٢٠٢٦ · ديسكتوب ١٤٤٠ بكسل وموبايل ٣٩٠ بكسل</footer>
+  <footer>فُحصت النسخة الحية في ٢٣ ديسمبر ٢٠٢٦ · ديسكتوب ١٤٤٠ بكسل وموبايل ٣٩٠ بكسل · <span id="roomUpdated">آخر تحديث من الغرفة: —</span></footer>
 </main>
 
 <div class="lightbox"><button type="button">إغلاق</button><img alt=""></div>
@@ -9615,6 +9880,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     if(visible.length===0){
       var t=document.querySelector('.empty'); if(t) t.hidden=false;
     }
+    paintConf();
   }
   function toAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
   window.__qaCounts=function(){
@@ -9832,6 +10098,7 @@ window.HDQA_ROOM=(function(){
       if(sec) sec.hidden = rl.querySelectorAll('.card').length===0;
     }
     if(window.__qaCounts) window.__qaCounts();
+    paintConf();
     document.querySelectorAll('[data-status-count]').forEach(function(el){
       var v=el.dataset.statusCount, n3=0;
       document.querySelectorAll('.pick-status').forEach(function(sel){ if(sel.value===v) n3++; });
@@ -9870,6 +10137,49 @@ window.HDQA_ROOM=(function(){
     });
   });
   // room
+
+  // ==== مزامنة الغرفة: الغرفة هي مصدر الحقيقة ====
+  var ROOM_TS=0, roomMap={}, conflicts={};
+  function syncKey(){ return KEY+'.roomsync'; }
+  function getSync(){ try{ return +(localStorage.getItem(syncKey())||0); }catch(e){ return 0; } }
+  function setSync(ts){ try{ localStorage.setItem(syncKey(), String(ts||Date.now())); }catch(e){} }
+  function paintConf(){
+    document.querySelectorAll('[data-conf]').forEach(function(el){
+      var c=conflicts[el.dataset.conf];
+      el.hidden=!c;
+      if(c) el.title='الغرفة: '+((c.room&&c.room.status)||'—')+' ('+((c.room&&c.room.by)||'')+') · عندك: '+((c.local&&c.local.status)||'—')+' ('+((c.local&&c.local.by)||'')+')';
+    });
+  }
+  function roomBannerShow(on){ var b=document.getElementById('roomBanner'); if(b) b.hidden=!on; }
+  function roomStamp(){ var el=document.getElementById('roomUpdated'); if(el) el.textContent='آخر تحديث من الغرفة: '+(ROOM_TS?fmt(ROOM_TS):'—'); }
+  function ingestRoom(items, by, ts, repaint){
+    var adopted=0;
+    (items||[]).forEach(function(x){
+      if(!x||!x.i) return;
+      var prev=roomMap[x.i];
+      if(prev && (prev.ts||0) > (x.ts||0)) return;
+      var rec={status:x.s||'جديد',note:x.n||'',retest:x.r||'',by:x.by||by||'',ts:x.ts||0,h:x.h||[]};
+      roomMap[x.i]=rec;
+      var cur=st[x.i];
+      if(!cur || (rec.ts||0) >= (cur.ts||0)){ st[x.i]=rec; delete conflicts[x.i]; adopted++; }
+      else if((cur.status||'') !== (rec.status||'')){ conflicts[x.i]={room:rec, local:cur}; }
+    });
+    ROOM_TS=Math.max(ROOM_TS, ts||0);
+    try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+    if(adopted && ROOM_TS > getSync()) roomBannerShow(true);
+    roomStamp(); paintConf();
+    if(repaint) repaint();
+    return adopted;
+  }
+  function adoptRoom(){
+    var clone={};
+    Object.keys(roomMap).forEach(function(k){ clone[k]=JSON.parse(JSON.stringify(roomMap[k])); });
+    st=clone; conflicts={};
+    try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+    setSync(ROOM_TS); roomBannerShow(false); roomStamp(); paintConf();
+    return st;
+  }
+
   var rb=document.getElementById('roomBtn'), rs=document.getElementById('roomState');
   function setRoom(on,code){
     if(rs){ rs.textContent = on ? ('متصل بغرفة '+code) : 'شغال على جهازك'; rs.parentElement.classList.toggle('on',!!on); }
@@ -9891,18 +10201,12 @@ window.HDQA_ROOM=(function(){
   }
   function applyRemote(d){
     if(d && d.presence){ if(d.who){ peers[d.who]=Date.now(); paintWho(); } return; }
-    if(!d||!d.items) return;
-    var changed=false;
-    d.items.forEach(function(x){
-      if(!x||!x.i) return;
-      var cur=st[x.i];
-      if(cur && cur.ts && x.ts && x.ts<cur.ts) return;
-      st[x.i]={note:x.n||'',status:x.s||'جديد',retest:x.r||'',by:x.by||'',ts:x.ts||Date.now(),h:x.h||[]};
-      changed=true;
-    });
-    if(!changed) return;
-    save(st); paint();
-    if(rs && window.HDQA_ROOM && window.HDQA_ROOM.code){ rs.textContent='متصل بغرفة '+window.HDQA_ROOM.code+' · آخر تحديث من '+(d.by||'حد')+' الساعة '+fmt(d.ts); }
+    if(!d) return;
+    var items = d.items || d.patch || null;
+    if(!items) return;
+    var n = ingestRoom(items, d.by, d.ts, function(){ save(st); paint(); });
+    if(rs && window.HDQA_ROOM && window.HDQA_ROOM.code){ rs.textContent='متصل بغرفة '+window.HDQA_ROOM.code+' · آخر تحديث من '+(d.by||'حد')+' الساعة '+fmt(d.ts||ROOM_TS); }
+    return n;
   }
   if(window.HDQA_ROOM){
     window.HDQA_ROOM.onRemote=applyRemote;
@@ -9921,6 +10225,11 @@ window.HDQA_ROOM=(function(){
     history.replaceState(null,'',location.pathname+'#r='+c);
     R.connect(c); setTimeout(function(){ R.publish(st,WHO); paintWho(); }, 2500);
   });
+  (function(){
+    var bb=document.getElementById('roomBannerBtn');
+    if(bb) bb.addEventListener('click', function(){ adoptRoom(); save(st); paint(); if(window.HDQA_ROOM && window.HDQA_ROOM.code) window.HDQA_ROOM.publish(st, WHO); });
+    roomStamp(); paintConf();
+  })();
   // ---- custom status dropdown (هوية الشيت) ----
   (function(){
     var MAP={'جديد':'new','اتسلّم':'shipped','إعادة اختبار':'retest','اتحلت':'fixed','لسه فيها مشكلة':'issue'};
