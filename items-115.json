@@ -1610,7 +1610,16 @@
   "expected": "١٢ بكسل كحد أدنى للعناصر الثانوية، و١٤ للنص الأساسي.",
   "actual": "تاجات المنتج ونسبة الخصم وعدّادات الأقسام وشريط الإعلان (بارتفاع ٣٢ بكسل) كلهم ١١–١٢ بكسل، وده صغير على الموبايل.",
   "image": "https://dengoo-assistant.github.io/hadouta-qa/img/qa-home-smalltype.webp",
-  "evidence": [],
+  "evidence": [
+   {
+    "t": "الرئيسية على ٣٩٠",
+    "u": "https://dengoo-assistant.github.io/hadouta-qa/img/site102-390-home.png"
+   },
+   {
+    "t": "صفحة منتج على ٣٩٠",
+    "u": "https://dengoo-assistant.github.io/hadouta-qa/img/site102-390-product.png"
+   }
+  ],
   "deliver": true
  },
  {
@@ -1640,7 +1649,12 @@
   "expected": "٤٤×٤٤ كحد أدنى.",
   "actual": "أيقونات الهيدر ٣٦، لينكات العناوين ٢١، منيو الداشبورد ٤٢، ونقاط السلايدر ٩ — دي أهداف صغيرة بتزوّد الضغطات الغلط على الموبايل.",
   "image": "",
-  "evidence": [],
+  "evidence": [
+   {
+    "t": "فوتر الموبايل ٣٩٠ — لينكات بارتفاع ٢٢px",
+    "u": "https://dengoo-assistant.github.io/hadouta-qa/img/site104-390-footer.png"
+   }
+  ],
   "deliver": true
  },
  {
