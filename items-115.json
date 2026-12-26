@@ -1651,7 +1651,15 @@
   "image": "",
   "evidence": [
    {
-    "t": "فوتر الموبايل ٣٩٠ — لينكات بارتفاع ٢٢px",
+    "t": "فوتر الموبايل ٣٩٠ بعد الفيكس",
+    "u": "https://dengoo-assistant.github.io/hadouta-qa/img/site104-390-footer-after.png"
+   },
+   {
+    "t": "إتمام الطلب ٣٩٠ — مساحة ضغط خيار الدفع",
+    "u": "https://dengoo-assistant.github.io/hadouta-qa/img/site104-390-checkout-radio.png"
+   },
+   {
+    "t": "فوتر الموبايل ٣٩٠ قبل الفيكس (للمقارنة)",
     "u": "https://dengoo-assistant.github.io/hadouta-qa/img/site104-390-footer.png"
    }
   ],
