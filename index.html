@@ -293,6 +293,11 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
       </div>
     </div>
     <div class="fa-room" id="roomBar" style="margin:.2rem 0 .4rem"><span id="roomState">شغال على جهازك</span></div>
+    <div class="mode-bar" id="modeBar" style="margin:.3rem 0 .6rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+      <button type="button" class="dlv-btn on" id="modeOpen">كل المفتوح (<b id="modeOpenN">٠</b>)</button>
+      <button type="button" class="dlv-btn" id="modeDeliver">التسليم فقط (<b id="modeDeliverN">٠</b>)</button>
+      <span class="dlv-note">«كل المفتوح» = كل بند حالته مش «اتحلت» — بكل تفاصيله.</span>
+    </div>
     <div class="filters-wrap">
     <div class="deliver-bar" id="deliverBar">
       <button type="button" class="dlv-btn on" data-dlv="all" id="dlvAll">الكل (<b id="dlvAllN">٠</b>)</button>

@@ -584,7 +584,7 @@ window.HDQA_ROOM=(function(){
       + ((st[it.id]&&st[it.id].by) ? '<span class="who-chip sm" style="--wc:'+whoColor(st[it.id].by)+'">'+st[it.id].by+'</span>' : '')
       + '<span class="chip conf-badge" data-conf="'+it.id+'" hidden>تعارض</span></div>';
   }
-  function esc(t){ return String(t||'').replace(/</g,'&lt;'); }
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   var MODE = 'open';
   function isSolved(it){ return ((st[it.id]&&st[it.id].status)||'جديد')==='اتحلت'; }
   function openItems(){ return ITEMS.filter(function(it){ return !isSolved(it); }); }
@@ -610,18 +610,18 @@ window.HDQA_ROOM=(function(){
     }
     list.innerHTML = sel.map(function(it){
       var note = (st[it.id] && st[it.id].note || '').trim();
-      return '<article class="fa-item" data-st="'+((st[it.id]&&st[it.id].status)||'جديد')+'" data-area="'+it.area+'" data-kind="'+it.kind+'" data-sev="'+it.sev+'">'
+      return '<article class="fa-item" data-st="'+esc((st[it.id]&&st[it.id].status)||'جديد')+'" data-area="'+esc(it.area)+'" data-kind="'+esc(it.kind)+'" data-sev="'+esc(it.sev)+'">'
         + '<div class="card-top"><span class="num">'+ar(it.n)+'</span>'
-        + '<span class="chip" style="font-family:ui-monospace,monospace;direction:ltr">'+it.id+'</span>'
-        + '<span class="chip '+sevClass(it.sev)+'">'+it.sev+'</span>'
-        + '<span class="chip kind'+(it.kind==='سيكيورتي'?' sec':'')+'">'+it.kind+'</span>'
-        + '<span class="chip area">'+it.areaLabel+'</span></div>'
-        + '<h3>'+it.title+'</h3>'
-        + '<p class="screen">'+it.screen+'</p>'
+        + '<span class="chip" style="font-family:ui-monospace,monospace;direction:ltr">'+esc(it.id)+'</span>'
+        + '<span class="chip '+sevClass(it.sev)+'">'+esc(it.sev)+'</span>'
+        + '<span class="chip kind'+(it.kind==='سيكيورتي'?' sec':'')+'">'+esc(it.kind)+'</span>'
+        + '<span class="chip area">'+esc(it.areaLabel)+'</span></div>'
+        + '<h3>'+esc(it.title)+'</h3>'
+        + '<p class="screen">'+esc(it.screen)+'</p>'
         + stCtl(it)
-        + '<p class="fa-steps"><b>ما فعلته: </b>'+it.steps+'</p>'
-        + '<p class="fa-steps"><b>المتوقع: </b>'+it.expected+'</p>'
-        + '<p class="fa-steps"><b>ما حدث فعلاً: </b>'+it.actual+'</p>'
+        + '<p class="fa-steps"><b>ما فعلته: </b>'+esc(it.steps)+'</p>'
+        + '<p class="fa-steps"><b>المتوقع: </b>'+esc(it.expected)+'</p>'
+        + '<p class="fa-steps"><b>ما حدث فعلاً: </b>'+esc(it.actual)+'</p>'
         + (it.img ? '<img class="fa-img" src="'+it.img+'" alt="'+esc(it.title)+'" loading="lazy">' : '')
         + '<label class="fa-note-edit-l"><b>ملاحظتي</b><textarea class="fa-note-edit" data-id="'+it.id+'" rows="2" placeholder="اكتب ملاحظتك هنا — بتوصل لأي حد في الغرفة">'+esc(note)+'</textarea></label>'
         + ((st[it.id]&&st[it.id].retest) ? '<div class="fa-note"><b>ملاحظات إعادة الاختبار</b>'+esc(st[it.id].retest)+'</div>' : '')
