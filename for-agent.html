@@ -296,7 +296,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
   <div class="mode-bar" id="modeBar" style="margin:.6rem 0 .4rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
     <button type="button" class="dlv-btn on" id="modeOpen">كل المفتوح (<b id="modeOpenN">٠</b>)</button>
     <button type="button" class="dlv-btn" id="modeAll">كل الحالات (<b id="modeAllN">٠</b>)</button>
-    <button type="button" class="dlv-btn" id="modeDeliver">التسليم فقط (<b id="modeDeliverN">٠</b>)</button>
+    <button type="button" class="dlv-btn" id="modeDeliver">اللي ليه حالة في الغرفة (<b id="modeDeliverN">٠</b>)</button>
   </div>
   <div class="dlv-note" id="roomInfo" style="margin:0 0 .7rem">الغرفة: — حالة مسجّلة · الشيت: ٠ بند · اتحلت: ٠</div>
   <section class="hero" style="margin-top:1.1rem">
@@ -594,6 +594,11 @@ window.HDQA_ROOM=(function(){
   var MODE = 'open';
   function isSolved(it){ return ((st[it.id]&&st[it.id].status)||'جديد')==='اتحلت'; }
   function openItems(){ return ITEMS.filter(function(it){ return !isSolved(it); }); }
+  function paintRoomInfo(){
+    var ri=document.getElementById('roomInfo'); if(!ri) return;
+    var rn=window.__roomN||0; var solvedN=ITEMS.filter(isSolved).length;
+    ri.textContent='الغرفة: '+(rn?ar(rn):'—')+' حالة مسجّلة · الشيت: '+ar(ITEMS.length)+' بند · اتحلت: '+ar(solvedN);
+  }
   function render(){
     var sel = (MODE==='open') ? openItems() : (MODE==='all' ? ITEMS.slice() : picked());
     var sb=document.getElementById('shareBar');
@@ -607,9 +612,7 @@ window.HDQA_ROOM=(function(){
     if(bOpen) bOpen.classList.toggle('on', MODE==='open');
     if(bDel) bDel.classList.toggle('on', MODE==='deliver');
     if(bAll) bAll.classList.toggle('on', MODE==='all');
-    var ri=document.getElementById('roomInfo');
-    if(ri){ var rn=window.__roomN||0; var solvedN=ITEMS.filter(isSolved).length;
-      ri.textContent='الغرفة: '+(rn?ar(rn):'—')+' حالة مسجّلة · الشيت: '+ar(ITEMS.length)+' بند · اتحلت: '+ar(solvedN); }
+    paintRoomInfo();
     if(pill){ pill.classList.toggle('zero', sel.length===0); }
     if(!sel.length){
       list.innerHTML = '<div class="fa-empty">' + (MODE==='open'
@@ -886,6 +889,7 @@ window.HDQA_ROOM=(function(){
     if(!items) return;
     if(items.length) window.__roomN = items.length;
     var n = ingestRoom(items, p.by, p.ts);
+    if(typeof paintRoomInfo==='function') paintRoomInfo();
     if(n){ shared = false; render(); }
     if(roomState && !p.self) roomState.textContent = 'غرفة ' + R.code + ' · آخر تحديث من ' + (p.by||'حد') + ' الساعة ' + fmtTs(p.ts||ROOM_TS);
   }
