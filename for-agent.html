@@ -293,6 +293,12 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
 </header>
 <main class="wrap">
 <div class="room-banner" id="roomBanner" hidden><span>فيه تحديث أحدث في الغرفة — النسخة اللي عندك أقدم.</span><button type="button" id="roomBannerBtn">تحديث من الغرفة</button></div>
+  <div class="mode-bar" id="modeBar" style="margin:.6rem 0 .4rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+    <button type="button" class="dlv-btn on" id="modeOpen">كل المفتوح (<b id="modeOpenN">٠</b>)</button>
+    <button type="button" class="dlv-btn" id="modeAll">كل الحالات (<b id="modeAllN">٠</b>)</button>
+    <button type="button" class="dlv-btn" id="modeDeliver">التسليم فقط (<b id="modeDeliverN">٠</b>)</button>
+  </div>
+  <div class="dlv-note" id="roomInfo" style="margin:0 0 .7rem">الغرفة: — حالة مسجّلة · الشيت: ٠ بند · اتحلت: ٠</div>
   <section class="hero" style="margin-top:1.1rem">
     <h1>بنود التسليم</h1>
     <p>كل بند علّمت عليه «أضِف للتسليم» بيظهر هنا بترتيبه في الشيت، ومعاه ملاحظتك. انسخ القائمة أو نزّلها JSON وابعتها لأي وكيل.</p>
@@ -589,20 +595,26 @@ window.HDQA_ROOM=(function(){
   function isSolved(it){ return ((st[it.id]&&st[it.id].status)||'جديد')==='اتحلت'; }
   function openItems(){ return ITEMS.filter(function(it){ return !isSolved(it); }); }
   function render(){
-    var sel = (MODE==='open') ? openItems() : picked();
+    var sel = (MODE==='open') ? openItems() : (MODE==='all' ? ITEMS.slice() : picked());
     var sb=document.getElementById('shareBar');
     if(sb) sb.hidden = !shared;
     if(cnt) cnt.textContent = ar(sel.length);
-    var mo=document.getElementById('modeOpenN'), md2=document.getElementById('modeDeliverN');
+    var mo=document.getElementById('modeOpenN'), md2=document.getElementById('modeDeliverN'), ma=document.getElementById('modeAllN');
     if(mo) mo.textContent = ar(openItems().length);
     if(md2) md2.textContent = ar(picked().length);
-    var bOpen=document.getElementById('modeOpen'), bDel=document.getElementById('modeDeliver');
+    if(ma) ma.textContent = ar(ITEMS.length);
+    var bOpen=document.getElementById('modeOpen'), bDel=document.getElementById('modeDeliver'), bAll=document.getElementById('modeAll');
     if(bOpen) bOpen.classList.toggle('on', MODE==='open');
     if(bDel) bDel.classList.toggle('on', MODE==='deliver');
+    if(bAll) bAll.classList.toggle('on', MODE==='all');
+    var ri=document.getElementById('roomInfo');
+    if(ri){ var rn=window.__roomN||0; var solvedN=ITEMS.filter(isSolved).length;
+      ri.textContent='الغرفة: '+(rn?ar(rn):'—')+' حالة مسجّلة · الشيت: '+ar(ITEMS.length)+' بند · اتحلت: '+ar(solvedN); }
     if(pill){ pill.classList.toggle('zero', sel.length===0); }
     if(!sel.length){
       list.innerHTML = '<div class="fa-empty">' + (MODE==='open'
         ? 'مفيش بنود مفتوحة — كل البنود حالتها «اتحلت».'
+        : MODE==='all' ? 'مفيش بنود في الشيت.'
         : shared
         ? 'مفيش بنود في اللينك ده. لو المفروض تشوف بنود، يبقى اللينك اتقطع في الطريق — اطلب اللينك كامل أو كود الغرفة.'
         : 'مفيش بنود مختارة لسه. ارجع للشيت وعلّم «أضِف للتسليم» على أي بند، وملاحظتك هتظهر هنا تلقائي.') + '</div>';
@@ -872,6 +884,7 @@ window.HDQA_ROOM=(function(){
     if(!p) return;
     var items = p.items || p.patch || null;
     if(!items) return;
+    if(items.length) window.__roomN = items.length;
     var n = ingestRoom(items, p.by, p.ts);
     if(n){ shared = false; render(); }
     if(roomState && !p.self) roomState.textContent = 'غرفة ' + R.code + ' · آخر تحديث من ' + (p.by||'حد') + ' الساعة ' + fmtTs(p.ts||ROOM_TS);
@@ -1032,9 +1045,10 @@ window.HDQA_ROOM=(function(){
   window.addEventListener('storage', function(e){ if(e.key===KEY){ st = load(); render(); } });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden){ st = load(); render(); } });
   (function(){
-    var bo=document.getElementById('modeOpen'), bd=document.getElementById('modeDeliver');
+    var bo=document.getElementById('modeOpen'), bd=document.getElementById('modeDeliver'), ba=document.getElementById('modeAll');
     if(bo) bo.addEventListener('click', function(){ MODE='open'; render(); });
     if(bd) bd.addEventListener('click', function(){ MODE='deliver'; render(); });
+    if(ba) ba.addEventListener('click', function(){ MODE='all'; render(); });
   })();
   if((location.hash||'').indexOf('s=')>-1){ initHash().then(render, render); } else { render(); }
 })();
