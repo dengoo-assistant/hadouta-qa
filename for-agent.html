@@ -585,14 +585,25 @@ window.HDQA_ROOM=(function(){
       + '<span class="chip conf-badge" data-conf="'+it.id+'" hidden>تعارض</span></div>';
   }
   function esc(t){ return String(t||'').replace(/</g,'&lt;'); }
+  var MODE = 'open';
+  function isSolved(it){ return ((st[it.id]&&st[it.id].status)||'جديد')==='اتحلت'; }
+  function openItems(){ return ITEMS.filter(function(it){ return !isSolved(it); }); }
   function render(){
-    var sel = picked();
+    var sel = (MODE==='open') ? openItems() : picked();
     var sb=document.getElementById('shareBar');
     if(sb) sb.hidden = !shared;
     if(cnt) cnt.textContent = ar(sel.length);
+    var mo=document.getElementById('modeOpenN'), md2=document.getElementById('modeDeliverN');
+    if(mo) mo.textContent = ar(openItems().length);
+    if(md2) md2.textContent = ar(picked().length);
+    var bOpen=document.getElementById('modeOpen'), bDel=document.getElementById('modeDeliver');
+    if(bOpen) bOpen.classList.toggle('on', MODE==='open');
+    if(bDel) bDel.classList.toggle('on', MODE==='deliver');
     if(pill){ pill.classList.toggle('zero', sel.length===0); }
     if(!sel.length){
-      list.innerHTML = '<div class="fa-empty">' + (shared
+      list.innerHTML = '<div class="fa-empty">' + (MODE==='open'
+        ? 'مفيش بنود مفتوحة — كل البنود حالتها «اتحلت».'
+        : shared
         ? 'مفيش بنود في اللينك ده. لو المفروض تشوف بنود، يبقى اللينك اتقطع في الطريق — اطلب اللينك كامل أو كود الغرفة.'
         : 'مفيش بنود مختارة لسه. ارجع للشيت وعلّم «أضِف للتسليم» على أي بند، وملاحظتك هتظهر هنا تلقائي.') + '</div>';
       return;
@@ -601,6 +612,7 @@ window.HDQA_ROOM=(function(){
       var note = (st[it.id] && st[it.id].note || '').trim();
       return '<article class="fa-item" data-st="'+((st[it.id]&&st[it.id].status)||'جديد')+'" data-area="'+it.area+'" data-kind="'+it.kind+'" data-sev="'+it.sev+'">'
         + '<div class="card-top"><span class="num">'+ar(it.n)+'</span>'
+        + '<span class="chip" style="font-family:ui-monospace,monospace;direction:ltr">'+it.id+'</span>'
         + '<span class="chip '+sevClass(it.sev)+'">'+it.sev+'</span>'
         + '<span class="chip kind'+(it.kind==='سيكيورتي'?' sec':'')+'">'+it.kind+'</span>'
         + '<span class="chip area">'+it.areaLabel+'</span></div>'
@@ -1019,6 +1031,11 @@ window.HDQA_ROOM=(function(){
 
   window.addEventListener('storage', function(e){ if(e.key===KEY){ st = load(); render(); } });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden){ st = load(); render(); } });
+  (function(){
+    var bo=document.getElementById('modeOpen'), bd=document.getElementById('modeDeliver');
+    if(bo) bo.addEventListener('click', function(){ MODE='open'; render(); });
+    if(bd) bd.addEventListener('click', function(){ MODE='deliver'; render(); });
+  })();
   if((location.hash||'').indexOf('s=')>-1){ initHash().then(render, render); } else { render(); }
 })();
 </script>
