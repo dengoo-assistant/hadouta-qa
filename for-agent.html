@@ -440,7 +440,7 @@ window.HDQA_ROOM=(function(){
         var c=res.client;
         R.mq=c; R.broker=res.broker.name; R.status='on';
         c.on('message', function(t,p){
-          try{ var d=JSON.parse(String(p)); if(!d||d.hello) return; if(d.items) R.gotRemote=true; if(R.onRemote) R.onRemote(d); }catch(e){}
+          try{ var d=JSON.parse(String(p)); if(!d||d.hello) return; if(d.items){ R.gotRemote=true; R.remoteCount=(d.items||[]).length; } if(R.onRemote) R.onRemote(d); }catch(e){}
         });
         c.on('close', function(){ if(R.status==='on'){ R.status='off'; R.lastErr=res.broker.name+' — الاتصال قفل'; if(R.onStatus) R.onStatus('off',code); } });
         c.on('error', function(e){ R.lastErr=res.broker.name+' — '+String((e&&e.message)||e).slice(0,50); });
@@ -449,6 +449,7 @@ window.HDQA_ROOM=(function(){
     });
     return true;
   };
+  R.remoteCount=0; R.lastPublished=''; R.guardErr='';
   R.say=function(who){ if(!R.mq||!R.topic) return; try{ R.mq.publish(R.topic, JSON.stringify({v:2,presence:1,who:who,ts:Date.now()}), {qos:0}); }catch(e){} };
   R.disconnect=function(){ try{ if(R.mq) R.mq.end(true); }catch(e){} R.mq=null; R.code=null; R.topic=null; R.status='local'; };
   R.publishOne=function(id,v,by){
@@ -461,7 +462,11 @@ window.HDQA_ROOM=(function(){
     var items=[];
     Object.keys(map).forEach(function(id){ var v=map[id]; if(!v) return; items.push({i:id,n:(v.note||''),s:(v.status||''),r:(v.retest||''),by:(v.by||by||''),ts:(v.ts||Date.now()),h:(v.h||[])}); });
     if(!items.length) return false;
-    try{ R.mq.publish(R.topic, JSON.stringify({v:2,items:items,by:by||'',ts:Date.now()}), {retain:true,qos:0}); return true; }catch(e){ return false; }
+    R.guardErr='';
+    if(R.remoteCount && items.length < R.remoteCount){ R.guardErr='مرفوض: نسختك المحلية فيها '+items.length+' بند والغرفة فيها '+R.remoteCount+' — ممنوع النشر'; return false; }
+    var h=JSON.stringify(items);
+    if(R.lastPublished && h===R.lastPublished){ R.guardErr='مفيش تغيير في المحتوى — مش هينشر'; return false; }
+    try{ R.mq.publish(R.topic, JSON.stringify({v:2,items:items,by:by||'',ts:Date.now()}), {retain:true,qos:0}); R.lastPublished=h; return true; }catch(e){ return false; }
   };
   return R;
 })();
@@ -838,7 +843,9 @@ window.HDQA_ROOM=(function(){
   function publishState(){
     if(!R || !R.code || !R.mq) return;
     if(!myName){ askName(); return; }
-    if(R.publish(st, myName) && roomState) roomState.textContent = 'غرفة ' + R.code + ' · آخر تحديث منك الساعة ' + (function(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; })();
+    var ok=R.publish(st, myName);
+    if(!ok && R.guardErr && roomState){ roomState.textContent = R.guardErr; return; }
+    if(ok && roomState) roomState.textContent = 'غرفة ' + R.code + ' · آخر تحديث منك الساعة ' + (function(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; })();
   }
 
   // ==== مزامنة الغرفة: الغرفة هي مصدر الحقيقة ====
@@ -1006,10 +1013,9 @@ window.HDQA_ROOM=(function(){
     var code = R.fromHash() || R.token();
     history.replaceState(null,'',location.pathname + '#r=' + code);
     R.connect(code);
-    setTimeout(publishState, 2500);
     flash('الغرفة جاهزة — ابعت اللينك');
   });
-  setInterval(function(){ if(R && R.code && R.mq && Object.keys(st).length){ R.publish(st, myName); } }, 45000);
+  // (اتشال) مفيش أي نشر تلقائي — النشر فعل صريح بس
   var whoBtn=document.getElementById('whoBtn'), whoSave=document.getElementById('whoSave'), whoSkip=document.getElementById('whoSkip');
   document.querySelectorAll('.who-sugg-b').forEach(function(b){
     b.addEventListener('click', function(){
