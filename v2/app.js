@@ -397,7 +397,6 @@
      ========================================================== */
   var R = { mq: null, status: 'off', lastErr: '', published: '', guard: '' };
   var P = { mq: null, on: false, sent: 0, recv: 0, lastRecv: 0 };
-  var WRTC = { on: false, provider: null, aw: null, tries: 0, peers: 0 };
 
   function hashParam(name) {
     var m = (location.hash || '').match(new RegExp('[#&]' + name + '=([A-Za-z0-9_-]{1,64})'));
@@ -477,15 +476,13 @@
           setTimeout(connectRoom, 2500);
         });
         res.client.on('error', function () { });
-        res.client.subscribe(topic, { qos: 0 }, function (err) {
+        res.client.subscribe([topic, pTopic()], { qos: 0 }, function (err, granted) {
           R.subErr = err ? String(err.message || err) : '';
+          R.subOk = !err;
+          R.granted = granted || [];
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
           publishPresence(true);
-          connectPresence();
-          (function tryWrtc(n) {
-            if (initWrtcPresence()) return;
-            if (n < 20) setTimeout(function () { tryWrtc(n + 1); }, 500);
-          })(0);
+
         });
       });
     });
@@ -595,7 +592,7 @@
     if (JSON.stringify(ME.act) === JSON.stringify(a)) return;
     ME.act = a;
     paintRoster();
-    if (wrtcLive()) pushAwareness(true); else publishPresence(true);
+    publishPresence(true);
   }
   var PRESENCE_MS = 80;
 
@@ -604,91 +601,8 @@
     return S.room.topic.replace(/^hdqa2\//, 'hdqa2p/').replace(/^hdqa\//, 'hdqap/') + '/p';
   }
 
-  function wrtcState() {
-    var c = ME.cur || {};
-    return {
-      n: ME.name || 'زائر', c: ME.color, k: ME.key,
-      cur: { i: c.i || '', rx: c.rx || 0, ry: c.ry || 0, nx: c.nx || 0, ny: c.ny || 0 },
-      a: ME.act || { t: 'idle' }
-    };
-  }
-
-  function initWrtcPresence() {
-    if (WRTC.on) return true;
-    if (!window.__Presence || !window.__Presence.WebrtcProvider || !window.__Presence.Y) return false;
-    try {
-      var Y = window.__Presence.Y;
-      var doc = new Y.Doc();
-      var prov = new window.__Presence.WebrtcProvider('hadouta-qa-v2', doc, {
-        signaling: ['wss://signaling.yjs.dev', 'wss://y-webrtc-eu.fly.dev']
-      });
-      WRTC.provider = prov;
-      WRTC.aw = prov.awareness;
-      WRTC.on = true;
-      prov.awareness.setLocalStateField('u', wrtcState());
-      prov.awareness.on('change', readAwareness);
-      prov.on('status', function () { });
-      setInterval(readAwareness, 900);
-      return true;
-    } catch (e) {
-      WRTC.on = false;
-      return false;
-    }
-  }
-
-  function pushAwareness(force) {
-    if (!WRTC.on || !WRTC.aw) return;
-    var now = Date.now();
-    if (!force && now - (pushAwareness._last || 0) < 80) return;
-    pushAwareness._last = now;
-    try { WRTC.aw.setLocalStateField('u', wrtcState()); } catch (e) { }
-  }
-
-  function readAwareness() {
-    if (!WRTC.on || !WRTC.aw) return;
-    var states;
-    try { states = WRTC.aw.getStates(); } catch (e) { return; }
-    if (!states) return;
-    var n = 0;
-    states.forEach(function (s) {
-      if (!s || !s.u || !s.u.k) return;
-      if (s.u.k === ME.key) return;
-      n++;
-      var cu = s.u.cur || {};
-      onPeerPacket({ p: 1, w: s.u.n, k: s.u.k, c: s.u.c, i: cu.i, x: cu.rx, y: cu.ry, nx: cu.nx, ny: cu.ny, a: s.u.a });
-    });
-    WRTC.peers = n;
-  }
-
-  function connectPresence() {
-    if (!window.mqtt || !S.room.topic) return;
-    var pt = pTopic();
-    try {
-      var c = window.mqtt.connect(PRESENCE_BROKER, {
-        connectTimeout: 6000, reconnectPeriod: 3000, keepalive: 20,
-        clientId: 'hdqap_' + Math.random().toString(36).slice(2, 10)
-      });
-      c.on('connect', function () {
-        P.mq = c;
-        P.on = true;
-        c.subscribe(pt, { qos: 0 }, function () { publishPresence(true); });
-      });
-      c.on('message', function (t, pl) {
-        var d; try { d = JSON.parse(String(pl)); } catch (e) { return; }
-        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d); }
-      });
-      c.on('close', function () { P.on = false; });
-      c.on('error', function () { });
-    } catch (e) { P.on = false; }
-  }
-
-  function wrtcLive() {
-    return !!(WRTC.on && WRTC.peers > 0);
-  }
-
   function publishPresence(force) {
-    if (wrtcLive()) { pushAwareness(true); return; }
-    if (!S.room.topic) return;
+    if (!R.mq || !S.room.topic) return;
     var now = Date.now();
     if (!force && now - (publishPresence._last || 0) < PRESENCE_MS) {
       if (!publishPresence._t) {
@@ -709,10 +623,8 @@
       ny: c.ny != null ? Math.round(c.ny * 10000) / 10000 : 0,
       a: ME.act, t: now
     };
-    var body = JSON.stringify(pkt);
     P.sent++;
-    if (P.mq && P.on) { try { P.mq.publish(pTopic(), body, { qos: 0 }); return; } catch (e) { } }
-    if (R.mq) { try { R.mq.publish(pTopic(), body, { qos: 0 }); } catch (e) { } }
+    try { R.mq.publish(pTopic(), JSON.stringify(pkt), { qos: 0 }); } catch (e) { }
   }
 
   function onPeerPacket(d) {
@@ -732,6 +644,7 @@
     }
     p.act = d.a || d.act || { t: 'idle' };
     p.ts = Date.now();
+    if (!p.since) p.since = p.ts;
     var isNew = !S.peers.has(key);
     S.peers.set(key, p);
     if (isNew) {
@@ -870,10 +783,18 @@
       return '<div class="peer' + (S.spot === p.k ? ' spot' : '') + '" data-peer="' + esc(p.k) + '" style="--pc:' + p.color + '">' +
         '<span class="face" style="background:' + p.color + '">' + esc(initials(p.name)) + '</span>' +
         '<span class="pmeta"><span class="pname">' + esc(p.name) + '</span>' +
-        '<span class="pact">' + esc(actText(p)) + '</span></span>' +
+        '<span class="pact">' + esc(actText(p)) + ' · متصل من ' + esc(sinceTxt(p.since)) + '</span></span>' +
         '<button class="go" data-go="' + esc(p.k) + '">روح</button>' +
         '</div>';
     }).join('');
+  }
+  function sinceTxt(ts) {
+    if (!ts) return 'الآن';
+    var m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return 'دلوقتي';
+    if (m === 1) return 'دقيقة';
+    if (m < 60) return ar(m) + ' دقيقة';
+    return ar(Math.floor(m / 60)) + ' ساعة';
   }
   function paintFacepile() {
     var box = $('#facepile');
@@ -924,7 +845,6 @@
       var H = Math.max(document.documentElement.scrollHeight, 1);
       ME.cur = { i: null, nx: e.clientX / W, ny: (e.clientY + window.scrollY) / H };
     }
-    if (wrtcLive()) pushAwareness(false);
     clearTimeout(moveTm);
     moveTm = setTimeout(function () { publishPresence(); }, 30);
   }, { passive: true });
@@ -1153,7 +1073,7 @@
         sent: P.sent, recv: P.recv, lastRecvAgo: P.lastRecv ? Date.now() - P.lastRecv : null,
         peers: S.peers.size, cursors: Object.keys(curNodes).length,
         intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on,
-        wrtc: WRTC.on, wrtcLive: wrtcLive(), wrtcPeers: WRTC.peers, wrtcState: WRTC.aw ? WRTC.aw.getStates().size : 0
+        subOk: !!R.subOk, granted: R.granted, subErr: R.subErr || '', pTopic: pTopic()
       };
     }
   };
