@@ -14,6 +14,7 @@
   var AREA_LABEL = { site: 'الموقع', dash: 'الداشبورد' };
   var SEV_CLASS = { 'عالي': '', 'متوسط': 'mid', 'منخفض': 'low' };
   var PALETTE = ['#8C2F45', '#0E7490', '#7C3AED', '#15803D', '#B45309', '#BE123C', '#1D4ED8', '#0F766E'];
+  var PRESENCE_BROKER = 'wss://broker.emqx.io:8084/mqtt';
   var BROKERS = [
     'wss://broker.hivemq.com:8884/mqtt',
     'wss://public:public@public.cloud.shiftr.io'
@@ -388,6 +389,7 @@
      ROOM (MQTT) — نفس بروكر وتوبيك النسخة الأصلية
      ========================================================== */
   var R = { mq: null, status: 'off', lastErr: '', published: '', guard: '' };
+  var P = { mq: null, on: false };
 
   function hashParam(name) {
     var m = (location.hash || '').match(new RegExp('[#&]' + name + '=([A-Za-z0-9_-]{1,64})'));
@@ -467,10 +469,11 @@
           setTimeout(connectRoom, 2500);
         });
         res.client.on('error', function () { });
-        res.client.subscribe([topic, topic + '/p'], { qos: 0 }, function (err) {
+        res.client.subscribe(topic, { qos: 0 }, function (err) {
           R.subErr = err ? String(err.message || err) : '';
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
           publishPresence(true);
+          connectPresence();
         });
       });
     });
@@ -584,10 +587,35 @@
   }
   var PRESENCE_MS = 80;
 
-  function pTopic() { return S.room.topic ? S.room.topic + '/p' : null; }
+  function pTopic() {
+    if (!S.room.topic) return null;
+    return S.room.topic.replace(/^hdqa2\//, 'hdqa2p/').replace(/^hdqa\//, 'hdqap/') + '/p';
+  }
+
+  function connectPresence() {
+    if (!window.mqtt || !S.room.topic) return;
+    var pt = pTopic();
+    try {
+      var c = window.mqtt.connect(PRESENCE_BROKER, {
+        connectTimeout: 6000, reconnectPeriod: 3000, keepalive: 20,
+        clientId: 'hdqap_' + Math.random().toString(36).slice(2, 10)
+      });
+      c.on('connect', function () {
+        P.mq = c;
+        P.on = true;
+        c.subscribe(pt, { qos: 0 }, function () { publishPresence(true); });
+      });
+      c.on('message', function (t, pl) {
+        var d; try { d = JSON.parse(String(pl)); } catch (e) { return; }
+        if (d && d.p) onPeerPacket(d);
+      });
+      c.on('close', function () { P.on = false; });
+      c.on('error', function () { });
+    } catch (e) { P.on = false; }
+  }
 
   function publishPresence(force) {
-    if (!R.mq || !S.room.topic) return;
+    if (!S.room.topic) return;
     var now = Date.now();
     if (!force && now - (publishPresence._last || 0) < PRESENCE_MS) {
       if (!publishPresence._t) {
@@ -608,7 +636,9 @@
       ny: c.ny != null ? Math.round(c.ny * 10000) / 10000 : 0,
       a: ME.act, t: now
     };
-    try { R.mq.publish(pTopic(), JSON.stringify(pkt), { qos: 0 }); } catch (e) { }
+    var body = JSON.stringify(pkt);
+    if (P.mq && P.on) { try { P.mq.publish(pTopic(), body, { qos: 0 }); return; } catch (e) { } }
+    if (R.mq) { try { R.mq.publish(pTopic(), body, { qos: 0 }); } catch (e) { } }
   }
 
   function onPeerPacket(d) {
