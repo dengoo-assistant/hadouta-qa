@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -207,6 +207,24 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="app.js?v=8"></script>
+<script type="module">
+  (async function () {
+    const tries = [
+      ['https://esm.sh/y-webrtc@10.3.0', 'https://esm.sh/yjs@13.6.20'],
+      ['https://cdn.jsdelivr.net/npm/y-webrtc@10/+esm', 'https://cdn.jsdelivr.net/npm/yjs@13/+esm']
+    ];
+    for (const [wu, yu] of tries) {
+      try {
+        const [w, y] = await Promise.all([import(wu), import(yu)]);
+        if (w && w.WebrtcProvider && y && y.Doc) {
+          window.__Presence = { WebrtcProvider: w.WebrtcProvider, Y: y };
+          window.dispatchEvent(new Event('presence-ready'));
+          return;
+        }
+      } catch (e) { }
+    }
+  })();
+</script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
