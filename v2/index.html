@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غرفة حدوتة — v2</title>
+<meta name="description" content="غرفة بجات حدوتة — نسخة v2 بمزامنة حية ومؤشرات لكل واحد في الفريق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./">
+    <span class="brand-mark">ح</span>
+    <span class="brand-txt"><b>حدوتة</b><span>غرفة التيست</span></span>
+  </a>
+  <span class="v2-tag">v2</span>
+
+  <div class="search">
+    <span class="ic" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    </span>
+    <input id="q" type="search" placeholder="دوّر في البنود…" aria-label="بحث" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+
+  <div class="top-spacer"></div>
+
+  <div class="facepile" id="facepile" aria-label="الموجودين دلوقتي"></div>
+  <div class="live-pill" id="livePill"><span class="dot"></span><span class="txt" id="liveTxt">بيتصل…</span></div>
+
+  <button class="icobtn" id="rosterBtn" title="مين معاك دلوقتي" aria-label="مين معاك دلوقتي">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M16 14.4c2.4.1 4 1.6 4.5 4"/></svg>
+  </button>
+  <button class="icobtn" id="themeBtn" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+  </button>
+</header>
+
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="card-block stats">
+      <div class="stats-h"><b>الحصيلة</b><span id="statsUpd">—</span></div>
+      <div class="stat-grid">
+        <div class="stat s-accent"><b id="sTotal">—</b><span>إجمالي البنود</span></div>
+        <div class="stat s-ok"><b id="sFixed">—</b><span>اتحلت</span></div>
+        <div class="stat s-warn"><b id="sOpen">—</b><span>مفتوحة</span></div>
+        <div class="stat s-bad"><b id="sBroken">—</b><span>عالي مفتوح</span></div>
+      </div>
+      <div class="progress" id="prog" aria-hidden="true"><i class="p-fixed"></i><i class="p-retest"></i><i class="p-broken"></i></div>
+      <div class="progress-legend">
+        <span><i style="background:var(--ok)"></i><b id="lgFixed">٠</b> اتحلت</span>
+        <span><i style="background:var(--warn)"></i><b id="lgRetest">٠</b> إعادة اختبار</span>
+        <span><i style="background:var(--bad)"></i><b id="lgBroken">٠</b> مشكلة</span>
+        <span><i style="background:var(--surface-3)"></i><b id="lgNew">٠</b> جديد</span>
+      </div>
+    </div>
+
+    <div class="fgroup" id="fgDeliver">
+      <div class="fgroup-h"><b>التسليم</b></div>
+      <div class="chips">
+        <button class="chip on" data-f="deliver" data-v="all">الكل <b data-c="deliver:all">٠</b></button>
+        <button class="chip" data-f="deliver" data-v="1">للتسليم <b data-c="deliver:1">٠</b></button>
+      </div>
+    </div>
+
+    <div class="fgroup" id="fgArea">
+      <div class="fgroup-h"><b>المكان</b></div>
+      <div class="chips">
+        <button class="chip on" data-f="area" data-v="all">الكل <b data-c="area:all">٠</b></button>
+        <button class="chip" data-f="area" data-v="site"><i class="sw site"></i>الموقع <b data-c="area:site">٠</b></button>
+        <button class="chip" data-f="area" data-v="dash"><i class="sw dash"></i>الداشبورد <b data-c="area:dash">٠</b></button>
+      </div>
+    </div>
+
+    <div class="fgroup" id="fgKind">
+      <div class="fgroup-h"><b>النوع</b></div>
+      <div class="chips">
+        <button class="chip on" data-f="kind" data-v="all">الكل <b data-c="kind:all">٠</b></button>
+        <button class="chip" data-f="kind" data-v="بج"><i class="sw bug"></i>بج <b data-c="kind:بج">٠</b></button>
+        <button class="chip" data-f="kind" data-v="سيكيورتي"><i class="sw sec"></i>سيكيورتي <b data-c="kind:سيكيورتي">٠</b></button>
+        <button class="chip" data-f="kind" data-v="ملاحظة"><i class="sw note"></i>ملاحظة <b data-c="kind:ملاحظة">٠</b></button>
+        <button class="chip" data-f="kind" data-v="اقتراح"><i class="sw idea"></i>اقتراح <b data-c="kind:اقتراح">٠</b></button>
+      </div>
+    </div>
+
+    <div class="fgroup" id="fgSev">
+      <div class="fgroup-h"><b>الخطورة</b></div>
+      <div class="chips">
+        <button class="chip on" data-f="sev" data-v="all">الكل <b data-c="sev:all">٠</b></button>
+        <button class="chip" data-f="sev" data-v="عالي"><i class="sw high"></i>عالي <b data-c="sev:عالي">٠</b></button>
+        <button class="chip" data-f="sev" data-v="متوسط"><i class="sw mid"></i>متوسط <b data-c="sev:متوسط">٠</b></button>
+        <button class="chip" data-f="sev" data-v="منخفض"><i class="sw low"></i>منخفض <b data-c="sev:منخفض">٠</b></button>
+      </div>
+    </div>
+
+    <div class="fgroup" id="fgStatus">
+      <div class="fgroup-h"><b>الحالة</b><button type="button" id="clearF">مسح الفلاتر</button></div>
+      <div class="chips">
+        <button class="chip on" data-f="status" data-v="all">الكل <b data-c="status:all">٠</b></button>
+        <button class="chip" data-f="status" data-v="جديد">جديد <b data-c="status:جديد">٠</b></button>
+        <button class="chip" data-f="status" data-v="اتسلّم">اتسلّم <b data-c="status:اتسلّم">٠</b></button>
+        <button class="chip" data-f="status" data-v="إعادة اختبار">إعادة اختبار <b data-c="status:إعادة اختبار">٠</b></button>
+        <button class="chip" data-f="status" data-v="اتحلت">اتحلت <b data-c="status:اتحلت">٠</b></button>
+        <button class="chip" data-f="status" data-v="لسه فيها مشكلة">لسه فيها مشكلة <b data-c="status:لسه فيها مشكلة">٠</b></button>
+      </div>
+    </div>
+
+    <div class="rail-foot">
+      نفس بيانات <a href="../" target="_blank" rel="noopener">النسخة الأصلية</a> · نفس الغرفة<br>
+      الحالة بتتزامن لحظيًا بين كل اللي فاتحين.
+    </div>
+  </aside>
+
+  <main class="main">
+   <div class="main-in">
+    <div class="toolbar">
+      <h1 id="listTitle">كل البنود</h1>
+      <span class="count" id="listCount"></span>
+      <span class="sp"></span>
+      <button class="icobtn" id="railBtn" title="الفلاتر" aria-label="الفلاتر" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      </button>
+      <div class="seg" id="sortSeg">
+        <button data-sort="num" class="on">الترتيب</button>
+        <button data-sort="sev">الخطورة</button>
+        <button data-sort="status">الحالة</button>
+      </div>
+    </div>
+    <div class="active-filters" id="activeFilters"></div>
+    <div class="list" id="list"></div>
+   </div>
+  </main>
+</div>
+
+<button class="rail-scrim" id="railScrim" hidden aria-label="اقفل الفلاتر"></button>
+
+<div class="cursors" id="cursors" aria-hidden="true"></div>
+
+<aside class="roster" id="roster">
+  <div class="roster-h">
+    <span class="dot"></span>
+    <span>مين معاك دلوقتي</span>
+    <span class="sp"></span>
+    <span id="rosterN" style="font-size:11px;color:var(--muted);font-weight:600"></span>
+    <button id="rosterMin" title="اطوي" aria-label="اطوي">−</button>
+  </div>
+  <div class="roster-list" id="rosterList"></div>
+  <div class="demo-note" id="demoNote" hidden>
+    <b>وضع تجريبي:</b> المؤشرات دي محاكاة عشان تشوف الشكل — أول ما حد حقيقي يدخل الغرفة، التجريبي بيتوقف لوحده.
+  </div>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="drawer" id="drawer" hidden aria-label="تفاصيل البند">
+  <div class="dr-head">
+    <button class="icobtn" id="drClose" aria-label="اقفل">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="it-num" id="drNum">—</span>
+    <span class="tag sev" id="drSev">—</span>
+    <span class="tag kind" id="drKind">—</span>
+    <span class="tag area" id="drArea">—</span>
+    <span class="it-sp"></span>
+    <span class="viewers" id="drViewers"></span>
+  </div>
+  <div class="dr-body">
+    <h2 class="dr-title" id="drTitle"></h2>
+    <div class="dr-screen" id="drScreen"></div>
+    <img class="dr-img" id="drImg" alt="" hidden loading="lazy">
+    <dl class="blk"><dt>ما فعلته</dt><dd id="drDid"></dd></dl>
+    <dl class="blk"><dt>المتوقع</dt><dd id="drExpect"></dd></dl>
+    <dl class="blk actual"><dt>ما حدث فعلاً</dt><dd id="drActual"></dd></dl>
+    <div class="dr-ev" id="drEv"></div>
+    <div class="dr-ctl">
+      <div class="field">
+        <label for="drStatus">الحالة</label>
+        <select id="drStatus"></select>
+      </div>
+      <div class="field">
+        <label for="drNote">ملاحظة</label>
+        <textarea id="drNote" placeholder="اكتب ملاحظة على البند…"></textarea>
+      </div>
+      <div class="field">
+        <label for="drRetest">ملاحظات إعادة الاختبار</label>
+        <textarea id="drRetest" placeholder="إيه اللي اتأكدت منه في إعادة الاختبار؟"></textarea>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="saved-hint" id="savedHint">اتحفظ ✓</span>
+        <span class="it-sp"></span>
+        <span style="font-size:11px;color:var(--muted)" id="drMeta"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="whoModal" hidden>
+  <div class="modal-card">
+    <h2>انت مين في الغرفة؟</h2>
+    <p>الاسم ده هو اللي هيظهر لباقي الفريق جنب مؤشرك.</p>
+    <input id="whoInput" placeholder="اكتب اسمك…" autocomplete="off">
+    <div class="sugg" id="whoSugg"></div>
+    <button class="btn-primary" id="whoSave">ادخل الغرفة</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
