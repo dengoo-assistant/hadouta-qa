@@ -663,10 +663,10 @@
     if (isNew) {
       paintRoster(); paintFacepile();
       toast(who + ' دخل الغرفة', 1800);
-      startCursorLoop();
     } else {
       paintRosterThrottled();
     }
+    startCursorLoop();
     applyWatchMarks();
     paintDrawerViewers();
   }
