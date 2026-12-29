@@ -608,7 +608,7 @@ window.HDQA_ROOM=(function(){
     var sel = (MODE==='open') ? openItems() : (MODE==='all' ? ITEMS.slice() : picked());
     var sb=document.getElementById('shareBar');
     if(sb) sb.hidden = !shared;
-    if(cnt) cnt.textContent = ar(sel.length);
+    if(cnt) cnt.textContent = ar(ITEMS.filter(function(it){ return !!it.deliver; }).length);
     var mo=document.getElementById('modeOpenN'), md2=document.getElementById('modeDeliverN'), ma=document.getElementById('modeAllN');
     if(mo) mo.textContent = ar(openItems().length);
     if(md2) md2.textContent = ar(picked().length);
@@ -924,12 +924,14 @@ window.HDQA_ROOM=(function(){
     });
     document.querySelectorAll('[data-fc]').forEach(function(el){
       var parts=el.dataset.fc.split(':'), g=parts[0], v=parts[1];
-      var n=cards.filter(function(c){
-        if(g!=='st' && F.st!=='all' && c.dataset.st!==F.st) return false;
-        if(g!=='area' && F.area!=='all' && c.dataset.area!==F.area) return false;
-        if(g!=='kind' && F.kind!=='all' && c.dataset.kind!==F.kind) return false;
-        if(g!=='sev' && F.sev!=='all' && c.dataset.sev!==F.sev) return false;
-        return v==='all'||c.dataset[g]===v;
+      var n=ITEMS.filter(function(it){
+        var stt=(st[it.id]&&st[it.id].status)||'جديد';
+        if(g!=='st' && F.st!=='all' && stt!==F.st) return false;
+        if(g!=='area' && F.area!=='all' && it.area!==F.area) return false;
+        if(g!=='kind' && F.kind!=='all' && it.kind!==F.kind) return false;
+        if(g!=='sev' && F.sev!=='all' && it.sev!==F.sev) return false;
+        if(v==='all') return true;
+        return (g==='st') ? stt===v : it[g]===v;
       }).length;
       el.textContent=ar(n);
     });
@@ -938,6 +940,7 @@ window.HDQA_ROOM=(function(){
     var b=e.target.closest && e.target.closest('.ff-btn'); if(!b) return;
     F[b.dataset.f]=b.dataset.v;
     document.querySelectorAll('.ff-btn[data-f="'+b.dataset.f+'"]').forEach(function(x){ x.classList.toggle('on', x===b); });
+    if(b.dataset.f==='st' && b.dataset.v!=='all' && typeof MODE!=='undefined' && MODE!=='all'){ MODE='all'; if(typeof render==='function') render(); }
     applyFilters();
   });
   var openMenu=null;
