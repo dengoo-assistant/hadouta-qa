@@ -70,7 +70,14 @@
     room: { on: false, code: null, topic: null, remoteCount: 0, lastTs: 0, broker: '' },
     dirty: false
   };
-  var ME = { name: '', key: 'c' + Math.random().toString(36).slice(2, 9), color: PALETTE[0], cur: { i: null, rx: .5, ry: .5, nx: .5, ny: .2 }, act: { t: 'idle' } };
+  function stableId() {
+    try {
+      var k = localStorage.getItem('hdqa2.uid');
+      if (!k) { k = 'u' + Math.random().toString(36).slice(2, 10); localStorage.setItem('hdqa2.uid', k); }
+      return k;
+    } catch (e) { return 'u' + Math.random().toString(36).slice(2, 10); }
+  }
+  var ME = { name: '', key: stableId(), color: PALETTE[0], cur: { i: null, rx: .5, ry: .5, nx: .5, ny: .2 }, act: { t: 'idle' } };
 
   /* ---------------- data ---------------- */
   function parseItemsFromHtml(html) {
@@ -389,7 +396,7 @@
      ROOM (MQTT) — نفس بروكر وتوبيك النسخة الأصلية
      ========================================================== */
   var R = { mq: null, status: 'off', lastErr: '', published: '', guard: '' };
-  var P = { mq: null, on: false };
+  var P = { mq: null, on: false, sent: 0, recv: 0, lastRecv: 0 };
 
   function hashParam(name) {
     var m = (location.hash || '').match(new RegExp('[#&]' + name + '=([A-Za-z0-9_-]{1,64})'));
@@ -607,7 +614,7 @@
       });
       c.on('message', function (t, pl) {
         var d; try { d = JSON.parse(String(pl)); } catch (e) { return; }
-        if (d && d.p) onPeerPacket(d);
+        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d); }
       });
       c.on('close', function () { P.on = false; });
       c.on('error', function () { });
@@ -637,6 +644,7 @@
       a: ME.act, t: now
     };
     var body = JSON.stringify(pkt);
+    P.sent++;
     if (P.mq && P.on) { try { P.mq.publish(pTopic(), body, { qos: 0 }); return; } catch (e) { } }
     if (R.mq) { try { R.mq.publish(pTopic(), body, { qos: 0 }); } catch (e) { } }
   }
@@ -689,9 +697,14 @@
   }
 
   var curNodes = {}, RAF = null;
-  function startCursorLoop() { if (!RAF) RAF = requestAnimationFrame(tickCursors); }
+  function startCursorLoop() {
+    if (RAF) return;
+    RAF = setInterval(tickCursors, 30);
+  }
+  function stopCursorLoop() {
+    if (RAF) { clearInterval(RAF); RAF = null; }
+  }
   function tickCursors() {
-    RAF = null;
     var box = $('#cursors');
     var W = document.documentElement.clientWidth, H = window.innerHeight;
     var seen = {}, any = false;
@@ -727,7 +740,7 @@
     Object.keys(curNodes).forEach(function (k) {
       if (!seen[k]) { curNodes[k].remove(); delete curNodes[k]; }
     });
-    if (any && S.peers.size) RAF = requestAnimationFrame(tickCursors);
+    if (!any || !S.peers.size) stopCursorLoop();
   }
 
   function applyWatchMarks() {
@@ -1064,7 +1077,18 @@
     });
   }
 
-  window.HDQA2 = { room: R, state: S, me: ME, topic: function () { return S.room.topic; } };
+  window.HDQA2 = {
+    room: R, pres: P, state: S, me: ME,
+    topic: function () { return S.room.topic; },
+    pTopic: function () { return pTopic(); },
+    diag: function () {
+      return {
+        sent: P.sent, recv: P.recv, lastRecvAgo: P.lastRecv ? Date.now() - P.lastRecv : null,
+        peers: S.peers.size, cursors: Object.keys(curNodes).length,
+        intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on
+      };
+    }
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
