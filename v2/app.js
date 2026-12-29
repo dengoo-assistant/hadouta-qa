@@ -609,7 +609,8 @@
     p.demo = false;
     var isNew = !S.peers.has(key);
     S.peers.set(key, p);
-    if (isNew) { stopDemo(); paintRoster(); paintFacepile(); toast(d.who + ' دخل الغرفة', 1800); }
+    stopDemo();
+    if (isNew) { paintRoster(); paintFacepile(); toast(d.who + ' دخل الغرفة', 1800); }
     else { paintRosterThrottled(); }
     applyWatchMarks();
     paintDrawerViewers();
@@ -766,7 +767,6 @@
      ========================================================== */
   var DEMO = { on: false, tm: 0 };
   function stopDemo() {
-    if (!DEMO.on) return;
     DEMO.on = false;
     clearInterval(DEMO.tm);
     S.peers.forEach(function (p, k) { if (p.demo) S.peers.delete(k); });
