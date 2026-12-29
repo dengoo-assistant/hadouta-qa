@@ -902,7 +902,17 @@ window.HDQA_ROOM=(function(){
   }
   (function(){
     var bb=document.getElementById('roomBannerBtn');
-    if(bb) bb.addEventListener('click', function(){ adoptRoom(); render(); if(R && R.code) publishState(); });
+    if(bb) bb.addEventListener('click', function(ev){
+      try{ ev.preventDefault(); }catch(e){}
+      var _done=false;
+      try{ setSync(ROOM_TS); }catch(e){}
+      function _go(){ if(_done) return; _done=true; var u=location.pathname+'?v='+Date.now()+(location.hash||''); location.replace(u); }
+      try{
+        if(window.caches && caches.keys){ caches.keys().then(function(ks){ ks.forEach(function(k){ try{ caches.delete(k); }catch(e){} }); }).catch(function(){}); }
+        if('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations){ navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ try{ r.unregister(); }catch(e){} }); }).catch(function(){}); }
+      }catch(e){}
+      setTimeout(_go, 200);
+    });
     roomStamp(); paintConf();
   })();
   var F={st:'all',area:'all',kind:'all',sev:'all'};
