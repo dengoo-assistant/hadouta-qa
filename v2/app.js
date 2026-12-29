@@ -595,7 +595,7 @@
     if (JSON.stringify(ME.act) === JSON.stringify(a)) return;
     ME.act = a;
     paintRoster();
-    if (WRTC.on) pushAwareness(true); else publishPresence(true);
+    if (wrtcLive()) pushAwareness(true); else publishPresence(true);
   }
   var PRESENCE_MS = 80;
 
@@ -682,8 +682,12 @@
     } catch (e) { P.on = false; }
   }
 
+  function wrtcLive() {
+    try { return !!(WRTC.on && WRTC.provider && WRTC.provider.connected); } catch (e) { return false; }
+  }
+
   function publishPresence(force) {
-    if (WRTC.on) { pushAwareness(true); return; }
+    if (wrtcLive()) { pushAwareness(true); return; }
     if (!S.room.topic) return;
     var now = Date.now();
     if (!force && now - (publishPresence._last || 0) < PRESENCE_MS) {
@@ -920,7 +924,7 @@
       var H = Math.max(document.documentElement.scrollHeight, 1);
       ME.cur = { i: null, nx: e.clientX / W, ny: (e.clientY + window.scrollY) / H };
     }
-    if (WRTC.on) pushAwareness(false);
+    if (wrtcLive()) pushAwareness(false);
     clearTimeout(moveTm);
     moveTm = setTimeout(function () { publishPresence(); }, 30);
   }, { passive: true });
@@ -1149,7 +1153,7 @@
         sent: P.sent, recv: P.recv, lastRecvAgo: P.lastRecv ? Date.now() - P.lastRecv : null,
         peers: S.peers.size, cursors: Object.keys(curNodes).length,
         intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on,
-        wrtc: WRTC.on, wrtcPeers: WRTC.peers, wrtcState: WRTC.aw ? WRTC.aw.getStates().size : 0
+        wrtc: WRTC.on, wrtcLive: wrtcLive(), wrtcPeers: WRTC.peers, wrtcState: WRTC.aw ? WRTC.aw.getStates().size : 0
       };
     }
   };
