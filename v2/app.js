@@ -445,7 +445,7 @@
     tries = tries || 0;
     if (!window.mqtt) {
       if (tries < 20) { setTimeout(function () { connectRoom(tries + 1); }, 400); return; }
-      setLive(false, 'المزامنة مش محمّلة'); startDemo(); return;
+      setLive(false, 'المزامنة مش محمّلة'); return;
     }
     var code = roomCode();
     S.room.code = code;
@@ -454,7 +454,6 @@
       return tryBroker(0).then(function (res) {
         if (!res) {
           setLive(false, 'الغرفة مش متاحة');
-          startDemo();
           return;
         }
         R.mq = res.client;
@@ -472,7 +471,6 @@
           R.subErr = err ? String(err.message || err) : '';
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
           publishPresence(true);
-          setTimeout(function () { if (!realPeers().length) startDemo(); }, 4200);
         });
       });
     });
@@ -575,7 +573,7 @@
      ========================================================== */
   function realPeers() {
     var out = [];
-    S.peers.forEach(function (p) { if (!p.demo) out.push(p); });
+    S.peers.forEach(function (p) { out.push(p); });
     return out;
   }
   function setAct(a) {
@@ -600,16 +598,13 @@
     if (!d || !d.who) return;
     var key = d.k || d.who;
     if (key === ME.key) return;
-    if (d.demo) return;
     var p = S.peers.get(key) || {};
     p.k = key; p.name = d.who; p.color = d.col || colorFor(d.who);
     p.cur = d.cur || p.cur || null;
     p.act = d.act || { t: 'idle' };
     p.ts = Date.now();
-    p.demo = false;
     var isNew = !S.peers.has(key);
     S.peers.set(key, p);
-    stopDemo();
     if (isNew) { paintRoster(); paintFacepile(); toast(d.who + ' دخل الغرفة', 1800); }
     else { paintRosterThrottled(); }
     applyWatchMarks();
@@ -619,7 +614,6 @@
   function prunePeers() {
     var now = Date.now(), changed = false;
     S.peers.forEach(function (p, k) {
-      if (p.demo) return;
       if (now - p.ts > 12000) { S.peers.delete(k); changed = true; }
     });
     if (changed) { paintRoster(); paintFacepile(); applyWatchMarks(); }
@@ -654,7 +648,7 @@
         node = document.createElement('div');
         node.className = 'cur';
         node.innerHTML = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l16.5 7.4-7.2 2.2-2.2 7.2z" fill="' + p.color + '" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
-          '<span class="lbl" style="--cc:' + p.color + '">' + esc(p.name) + (p.demo ? '<span class="mini">تجريبي</span>' : '') + '</span>';
+          '<span class="lbl" style="--cc:' + p.color + '">' + esc(p.name) + '</span>';
         box.appendChild(node);
         curNodes[k] = node;
       }
@@ -722,16 +716,16 @@
     var box = $('#rosterList');
     var peers = [];
     S.peers.forEach(function (p) { peers.push(p); });
-    peers.sort(function (a, b) { return (b.demo ? 0 : 1) - (a.demo ? 0 : 1) || b.ts - a.ts; });
+    peers.sort(function (a, b) { return b.ts - a.ts; });
     $('#rosterN').textContent = ar(peers.length);
     if (!peers.length) {
-      box.innerHTML = '<div class="roster-empty">لوحدك دلوقتي.<br>افتح اللينك على جهاز تاني وهتشوف مؤشره هنا.</div>';
+      box.innerHTML = '<div class="roster-empty">مفيش حد تاني متصل دلوقتي.<br>أول ما حد يفتح اللينك، هتشوف مؤشره هنا.</div>';
       return;
     }
     box.innerHTML = peers.map(function (p) {
       return '<div class="peer' + (S.spot === p.k ? ' spot' : '') + '" data-peer="' + esc(p.k) + '" style="--pc:' + p.color + '">' +
         '<span class="face" style="background:' + p.color + '">' + esc(initials(p.name)) + '</span>' +
-        '<span class="pmeta"><span class="pname">' + esc(p.name) + (p.demo ? '<em>تجريبي</em>' : '') + '</span>' +
+        '<span class="pmeta"><span class="pname">' + esc(p.name) + '</span>' +
         '<span class="pact">' + esc(actText(p)) + '</span></span>' +
         '<button class="go" data-go="' + esc(p.k) + '">روح</button>' +
         '</div>';
@@ -742,7 +736,7 @@
     var peers = [];
     S.peers.forEach(function (p) { peers.push(p); });
     var html = peers.slice(0, 4).map(function (p) {
-      return '<span class="face' + (p.demo ? ' demo' : '') + '" style="background:' + p.color + '" title="' + esc(p.name) + '">' + esc(initials(p.name)) + '</span>';
+      return '<span class="face" style="background:' + p.color + '" title="' + esc(p.name) + '">' + esc(initials(p.name)) + '</span>';
     }).join('');
     if (ME.name) html = '<span class="face" style="background:' + ME.color + '" title="' + esc(ME.name) + ' (انت)">' + esc(initials(ME.name)) + '</span>' + html;
     box.innerHTML = html;
@@ -760,75 +754,6 @@
     applyWatchMarks();
     paintCursors();
     toast(S.spot ? ('سبوت لايت على ' + (p ? p.name : '')) : 'قفل السبوت لايت', 1500);
-  }
-
-  /* ==========================================================
-     DEMO MODE (مؤشرات محاكاة، معلَّمة بوضوح)
-     ========================================================== */
-  var DEMO = { on: false, tm: 0 };
-  function stopDemo() {
-    DEMO.on = false;
-    clearInterval(DEMO.tm);
-    S.peers.forEach(function (p, k) { if (p.demo) S.peers.delete(k); });
-    $('#demoNote').hidden = true;
-    paintRoster(); paintFacepile(); paintCursors();
-  }
-  function visibleItems() {
-    var out = [];
-    $$('.item').forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.bottom > 70 && r.top < window.innerHeight - 40) out.push(el);
-    });
-    return out;
-  }
-  function startDemo() {
-    if (DEMO.on || realPeers().length) return;
-    if (!$$('.item').length) { setTimeout(startDemo, 800); return; }
-    DEMO.on = true;
-    $('#demoNote').hidden = false;
-    var specs = [
-      { name: 'زائر تجريبي ١', color: '#0E7490' },
-      { name: 'زائر تجريبي ٢', color: '#7C3AED' }
-    ];
-    specs.forEach(function (sp, i) {
-      S.peers.set('demo-' + i, {
-        k: 'demo-' + i, name: sp.name, color: sp.color, demo: true, ts: Date.now(),
-        cur: { i: null, rx: .5, ry: .5, nx: .5, ny: .3 }, act: { t: 'idle' },
-        _t: { x: .5, y: .5, key: null }, _wait: 600 + i * 900
-      });
-    });
-    paintRoster(); paintFacepile();
-    DEMO.tm = setInterval(stepDemo, 110);
-  }
-  function stepDemo() {
-    if (!DEMO.on) return;
-    var els = visibleItems();
-    if (!els.length) return;
-    S.peers.forEach(function (p) {
-      if (!p.demo) return;
-      p._wait -= 110;
-      if (p._wait <= 0) {
-        var el = els[Math.floor(Math.random() * els.length)];
-        p._t = { key: el.getAttribute('data-item'), x: .12 + Math.random() * .6, y: .25 + Math.random() * .5 };
-        p._wait = 2200 + Math.random() * 3600;
-        var roll = Math.random();
-        if (roll < .28) { p.act = { t: 'item', v: p._t.key }; p._wait = 1800 + Math.random() * 2200; }
-        else if (roll < .46) { p.act = { t: 'typing', v: p._t.key, f: Math.random() < .5 ? 'note' : 'retest' }; p._wait = 2600 + Math.random() * 2600; }
-        else if (roll < .6) { p.act = { t: 'filter', v: ['الموقع', 'الداشبورد', 'بج', 'سيكيورتي', 'عالي'][Math.floor(Math.random() * 5)] }; }
-        else { p.act = { t: 'idle' }; }
-      }
-      var cur = p.cur || (p.cur = {});
-      var el2 = p._t.key ? document.getElementById('it-' + p._t.key) : null;
-      if (el2) {
-        cur.i = p._t.key;
-        cur.rx = (cur.rx || .5) + ((p._t.x - (cur.rx || .5)) * .12);
-        cur.ry = (cur.ry || .5) + ((p._t.y - (cur.ry || .5)) * .12);
-      }
-      p.ts = Date.now();
-    });
-    paintCursors();
-    applyWatchMarks();
-    if (Math.random() < .06) paintRoster();
   }
 
   /* ==========================================================
