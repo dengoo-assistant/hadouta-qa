@@ -397,6 +397,7 @@
      ========================================================== */
   var R = { mq: null, status: 'off', lastErr: '', published: '', guard: '' };
   var P = { mq: null, on: false, sent: 0, recv: 0, lastRecv: 0 };
+  var WRTC = { on: false, provider: null, aw: null, tries: 0, peers: 0 };
 
   function hashParam(name) {
     var m = (location.hash || '').match(new RegExp('[#&]' + name + '=([A-Za-z0-9_-]{1,64})'));
@@ -481,6 +482,10 @@
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
           publishPresence(true);
           connectPresence();
+          (function tryWrtc(n) {
+            if (initWrtcPresence()) return;
+            if (n < 20) setTimeout(function () { tryWrtc(n + 1); }, 500);
+          })(0);
         });
       });
     });
@@ -590,13 +595,69 @@
     if (JSON.stringify(ME.act) === JSON.stringify(a)) return;
     ME.act = a;
     paintRoster();
-    publishPresence(true);
+    if (WRTC.on) pushAwareness(true); else publishPresence(true);
   }
   var PRESENCE_MS = 80;
 
   function pTopic() {
     if (!S.room.topic) return null;
     return S.room.topic.replace(/^hdqa2\//, 'hdqa2p/').replace(/^hdqa\//, 'hdqap/') + '/p';
+  }
+
+  function wrtcState() {
+    var c = ME.cur || {};
+    return {
+      n: ME.name || 'زائر', c: ME.color, k: ME.key,
+      cur: { i: c.i || '', rx: c.rx || 0, ry: c.ry || 0, nx: c.nx || 0, ny: c.ny || 0 },
+      a: ME.act || { t: 'idle' }
+    };
+  }
+
+  function initWrtcPresence() {
+    if (WRTC.on) return true;
+    if (!window.__Presence || !window.__Presence.WebrtcProvider || !window.__Presence.Y) return false;
+    try {
+      var Y = window.__Presence.Y;
+      var doc = new Y.Doc();
+      var prov = new window.__Presence.WebrtcProvider('hadouta-qa-v2', doc, {
+        signaling: ['wss://signaling.yjs.dev', 'wss://y-webrtc-eu.fly.dev']
+      });
+      WRTC.provider = prov;
+      WRTC.aw = prov.awareness;
+      WRTC.on = true;
+      prov.awareness.setLocalStateField('u', wrtcState());
+      prov.awareness.on('change', readAwareness);
+      prov.on('status', function () { });
+      setInterval(readAwareness, 900);
+      return true;
+    } catch (e) {
+      WRTC.on = false;
+      return false;
+    }
+  }
+
+  function pushAwareness(force) {
+    if (!WRTC.on || !WRTC.aw) return;
+    var now = Date.now();
+    if (!force && now - (pushAwareness._last || 0) < 80) return;
+    pushAwareness._last = now;
+    try { WRTC.aw.setLocalStateField('u', wrtcState()); } catch (e) { }
+  }
+
+  function readAwareness() {
+    if (!WRTC.on || !WRTC.aw) return;
+    var states;
+    try { states = WRTC.aw.getStates(); } catch (e) { return; }
+    if (!states) return;
+    var n = 0;
+    states.forEach(function (s) {
+      if (!s || !s.u || !s.u.k) return;
+      if (s.u.k === ME.key) return;
+      n++;
+      var cu = s.u.cur || {};
+      onPeerPacket({ p: 1, w: s.u.n, k: s.u.k, c: s.u.c, i: cu.i, x: cu.rx, y: cu.ry, nx: cu.nx, ny: cu.ny, a: s.u.a });
+    });
+    WRTC.peers = n;
   }
 
   function connectPresence() {
@@ -622,6 +683,7 @@
   }
 
   function publishPresence(force) {
+    if (WRTC.on) { pushAwareness(true); return; }
     if (!S.room.topic) return;
     var now = Date.now();
     if (!force && now - (publishPresence._last || 0) < PRESENCE_MS) {
@@ -858,6 +920,7 @@
       var H = Math.max(document.documentElement.scrollHeight, 1);
       ME.cur = { i: null, nx: e.clientX / W, ny: (e.clientY + window.scrollY) / H };
     }
+    if (WRTC.on) pushAwareness(false);
     clearTimeout(moveTm);
     moveTm = setTimeout(function () { publishPresence(); }, 30);
   }, { passive: true });
@@ -1085,7 +1148,8 @@
       return {
         sent: P.sent, recv: P.recv, lastRecvAgo: P.lastRecv ? Date.now() - P.lastRecv : null,
         peers: S.peers.size, cursors: Object.keys(curNodes).length,
-        intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on
+        intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on,
+        wrtc: WRTC.on, wrtcPeers: WRTC.peers, wrtcState: WRTC.aw ? WRTC.aw.getStates().size : 0
       };
     }
   };
