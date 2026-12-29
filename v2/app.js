@@ -683,7 +683,7 @@
   }
 
   function wrtcLive() {
-    try { return !!(WRTC.on && WRTC.provider && WRTC.provider.connected); } catch (e) { return false; }
+    return !!(WRTC.on && WRTC.peers > 0);
   }
 
   function publishPresence(force) {
