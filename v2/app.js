@@ -467,7 +467,7 @@
           setTimeout(connectRoom, 2500);
         });
         res.client.on('error', function () { });
-        res.client.subscribe(topic, { qos: 0 }, function (err) {
+        res.client.subscribe([topic, topic + '/p'], { qos: 0 }, function (err) {
           R.subErr = err ? String(err.message || err) : '';
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
           publishPresence(true);
@@ -482,7 +482,7 @@
     var d;
     try { d = JSON.parse(String(payload)); } catch (e) { return; }
     if (!d) return;
-    if (d.presence) { onPeerPacket(d); return; }
+    if (d.p || d.presence) { onPeerPacket(d); return; }
     if (d.patch) { ingestPatch(d.patch, d.by, d.ts); return; }
     if (d.items) { ingestRoom(d.items, d.by, d.ts); }
   }
@@ -582,33 +582,146 @@
     paintRoster();
     publishPresence(true);
   }
+  var PRESENCE_MS = 80;
+
+  function pTopic() { return S.room.topic ? S.room.topic + '/p' : null; }
+
   function publishPresence(force) {
     if (!R.mq || !S.room.topic) return;
     var now = Date.now();
-    if (!force && now - (publishPresence._last || 0) < 170) { publishPresence._queued = true; return; }
+    if (!force && now - (publishPresence._last || 0) < PRESENCE_MS) {
+      if (!publishPresence._t) {
+        publishPresence._t = setTimeout(function () {
+          publishPresence._t = 0;
+          publishPresence(false);
+        }, PRESENCE_MS);
+      }
+      return;
+    }
     publishPresence._last = now;
-    publishPresence._queued = false;
+    var c = ME.cur || {};
     var pkt = {
-      v: 4, presence: 1, who: ME.name || 'زائر', k: ME.key, col: ME.color,
-      cur: ME.cur, act: ME.act, ts: now
+      p: 1, w: ME.name || 'زائر', k: ME.key, c: ME.color,
+      i: c.i || '', x: c.rx != null ? Math.round(c.rx * 1000) / 1000 : 0,
+      y: c.ry != null ? Math.round(c.ry * 1000) / 1000 : 0,
+      nx: c.nx != null ? Math.round(c.nx * 10000) / 10000 : 0,
+      ny: c.ny != null ? Math.round(c.ny * 10000) / 10000 : 0,
+      a: ME.act, t: now
     };
-    try { R.mq.publish(S.room.topic, JSON.stringify(pkt), { qos: 0 }); } catch (e) { }
+    try { R.mq.publish(pTopic(), JSON.stringify(pkt), { qos: 0 }); } catch (e) { }
   }
+
   function onPeerPacket(d) {
-    if (!d || !d.who) return;
-    var key = d.k || d.who;
+    if (!d) return;
+    var who = d.w || d.who;
+    if (!who) return;
+    var key = d.k || who;
     if (key === ME.key) return;
-    var p = S.peers.get(key) || {};
-    p.k = key; p.name = d.who; p.color = d.col || colorFor(d.who);
-    p.cur = d.cur || p.cur || null;
-    p.act = d.act || { t: 'idle' };
+    var p = S.peers.get(key) || { k: key, pos: null };
+    p.name = who;
+    p.color = d.c || d.col || colorFor(who);
+    if (d.i !== undefined || d.x !== undefined) {
+      p.cur = { i: d.i || null, rx: d.x, ry: d.y, nx: d.nx, ny: d.ny };
+      p.hasCur = true;
+    } else if (d.cur) {
+      p.cur = d.cur; p.hasCur = true;
+    }
+    p.act = d.a || d.act || { t: 'idle' };
     p.ts = Date.now();
     var isNew = !S.peers.has(key);
     S.peers.set(key, p);
-    if (isNew) { paintRoster(); paintFacepile(); toast(d.who + ' دخل الغرفة', 1800); }
-    else { paintRosterThrottled(); }
+    if (isNew) {
+      paintRoster(); paintFacepile();
+      toast(who + ' دخل الغرفة', 1800);
+      startCursorLoop();
+    } else {
+      paintRosterThrottled();
+    }
     applyWatchMarks();
     paintDrawerViewers();
+  }
+
+  /* ---------- cursors: smooth interpolated rendering ---------- */
+  function peerPos(p) {
+    if (p.cur && p.cur.i) {
+      var el = document.getElementById('it-' + p.cur.i);
+      if (el) {
+        var r = el.getBoundingClientRect();
+        return { x: r.left + (p.cur.rx || 0) * r.width, y: r.top + (p.cur.ry || 0) * r.height };
+      }
+    }
+    if (p.cur && typeof p.cur.nx === 'number' && p.cur.nx) {
+      var W = document.documentElement.clientWidth;
+      var H = Math.max(document.documentElement.scrollHeight, 1);
+      return { x: p.cur.nx * W, y: p.cur.ny * H - window.scrollY };
+    }
+    return null;
+  }
+
+  var curNodes = {}, RAF = null;
+  function startCursorLoop() { if (!RAF) RAF = requestAnimationFrame(tickCursors); }
+  function tickCursors() {
+    RAF = null;
+    var box = $('#cursors');
+    var W = document.documentElement.clientWidth, H = window.innerHeight;
+    var seen = {}, any = false;
+    S.peers.forEach(function (p, k) {
+      seen[k] = 1;
+      var tgt = peerPos(p);
+      if (!tgt) return;
+      any = true;
+      if (!p.pos) p.pos = { x: tgt.x, y: tgt.y };
+      var dx = tgt.x - p.pos.x, dy = tgt.y - p.pos.y;
+      var d2 = dx * dx + dy * dy;
+      if (d2 < 1.2) { p.pos.x = tgt.x; p.pos.y = tgt.y; }
+      else { p.pos.x += dx * 0.3; p.pos.y += dy * 0.3; }
+      var node = curNodes[k];
+      if (!node) {
+        node = document.createElement('div');
+        node.className = 'cur';
+        node.innerHTML = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path d="M4 2.5l16.5 7.4-7.2 2.2-2.2 7.2z" fill="' + p.color + '" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
+          '<span class="lbl" style="--cc:' + p.color + '">' + esc(p.name) + '</span>';
+        box.appendChild(node);
+        curNodes[k] = node;
+      }
+      var x = Math.max(4, Math.min(W - 10, p.pos.x));
+      var y = p.pos.y, edge = '';
+      if (y < 0) { y = 6; edge = 'top'; }
+      else if (y > H - 12) { y = H - 30; edge = 'bottom'; }
+      node.classList.toggle('edge', !!edge);
+      node.setAttribute('data-edge', edge);
+      node.classList.toggle('spot', S.spot === k);
+      node.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    });
+    Object.keys(curNodes).forEach(function (k) {
+      if (!seen[k]) { curNodes[k].remove(); delete curNodes[k]; }
+    });
+    if (any && S.peers.size) RAF = requestAnimationFrame(tickCursors);
+  }
+
+  function applyWatchMarks() {
+    $$('.item.watched').forEach(function (el) { el.classList.remove('watched'); el.style.removeProperty('--wcol'); });
+    S.peers.forEach(function (p) {
+      if (!p.cur || !p.cur.i) return;
+      var el = document.getElementById('it-' + p.cur.i);
+      if (!el) return;
+      el.classList.add('watched');
+      el.style.setProperty('--wcol', p.color);
+    });
+    $$('.viewers').forEach(function (v) { v.remove(); });
+    S.peers.forEach(function (p) {
+      if (!p.cur || !p.cur.i) return;
+      var el = document.getElementById('it-' + p.cur.i);
+      if (!el) return;
+      var host = el.querySelector('.it-top');
+      if (!host) return;
+      var sp = host.querySelector('.st-pill');
+      var div = document.createElement('div');
+      div.className = 'viewers';
+      div.innerHTML = '<span class="face" style="background:' + p.color + '" title="' + esc(p.name) + '">' + esc(initials(p.name)) + '</span>';
+      host.insertBefore(div, sp);
+    });
   }
 
   function prunePeers() {
@@ -616,85 +729,7 @@
     S.peers.forEach(function (p, k) {
       if (now - p.ts > 12000) { S.peers.delete(k); changed = true; }
     });
-    if (changed) { paintRoster(); paintFacepile(); applyWatchMarks(); }
-  }
-
-  /* ---------- cursors ---------- */
-  function peerPos(p) {
-    if (p.cur && p.cur.i) {
-      var el = document.getElementById('it-' + p.cur.i);
-      if (el) {
-        var r = el.getBoundingClientRect();
-        return { x: r.left + (p.cur.rx || .5) * r.width, y: r.top + (p.cur.ry || .5) * r.height };
-      }
-    }
-    if (p.cur && typeof p.cur.nx === 'number') {
-      var W = document.documentElement.clientWidth;
-      var H = Math.max(document.documentElement.scrollHeight, 1);
-      return { x: p.cur.nx * W, y: p.cur.ny * H - window.scrollY };
-    }
-    return null;
-  }
-  var curNodes = {};
-  function paintCursors() {
-    var box = $('#cursors');
-    var seen = {};
-    S.peers.forEach(function (p, k) {
-      seen[k] = 1;
-      var pos = peerPos(p);
-      if (!pos) return;
-      var node = curNodes[k];
-      if (!node) {
-        node = document.createElement('div');
-        node.className = 'cur';
-        node.innerHTML = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l16.5 7.4-7.2 2.2-2.2 7.2z" fill="' + p.color + '" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
-          '<span class="lbl" style="--cc:' + p.color + '">' + esc(p.name) + '</span>';
-        box.appendChild(node);
-        curNodes[k] = node;
-      }
-      var H = window.innerHeight, W = document.documentElement.clientWidth;
-      var x = Math.max(6, Math.min(W - 14, pos.x));
-      var y = pos.y;
-      var edge = false;
-      if (y < 0) { y = 6; edge = true; }
-      else if (y > H - 10) { y = H - 34; edge = true; }
-      node.classList.toggle('edge', edge);
-      node.classList.toggle('spot', S.spot === k);
-      node.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    });
-    Object.keys(curNodes).forEach(function (k) {
-      if (!seen[k]) { curNodes[k].remove(); delete curNodes[k]; }
-    });
-  }
-
-  function applyWatchMarks() {
-    $$('.item.watched').forEach(function (el) { el.classList.remove('watched'); el.style.removeProperty('--wcol'); });
-    $$('.item.spot').forEach(function (el) { el.classList.remove('spot'); });
-    S.peers.forEach(function (p) {
-      if (!p.cur || !p.cur.i) return;
-      var el = document.getElementById('it-' + p.cur.i);
-      if (!el) return;
-      el.classList.add('watched');
-      el.style.setProperty('--wcol', p.color);
-      if (S.spot === p.k) el.classList.add('spot');
-    });
-    $$('.viewers').forEach(function (v) { v.remove(); });
-    var arr = visible();
-    arr.forEach(function (it) {
-      var key = it.key, list = [];
-      S.peers.forEach(function (p) { if (p.cur && p.cur.i === key) list.push(p); });
-      if (!list.length) return;
-      var el = document.getElementById('it-' + key);
-      if (!el) return;
-      var host = el.querySelector('.it-top');
-      var sp = host.querySelector('.st-pill');
-      var div = document.createElement('div');
-      div.className = 'viewers';
-      div.innerHTML = list.slice(0, 4).map(function (p) {
-        return '<span class="face" style="background:' + p.color + '" title="' + esc(p.name) + '">' + esc(initials(p.name)) + '</span>';
-      }).join('');
-      host.insertBefore(div, sp);
-    });
+    if (changed) { paintRoster(); paintFacepile(); applyWatchMarks(); paintDrawerViewers(); }
   }
 
   /* ---------- roster ---------- */
@@ -743,16 +778,26 @@
   }
 
   /* ---------- spotlight ---------- */
+  var spotTm = 0;
   function spotlight(key) {
     S.spot = (S.spot === key) ? null : key;
     var p = S.peers.get(S.spot);
+    clearTimeout(spotTm);
+    $$('.item.spot').forEach(function (el) { el.classList.remove('spot'); });
     if (p && p.cur && p.cur.i) {
       var el = document.getElementById('it-' + p.cur.i);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('spot');
+        el.style.setProperty('--wcol', p.color);
+        spotTm = setTimeout(function () {
+          var e2 = document.getElementById('it-' + p.cur.i);
+          if (e2) e2.classList.remove('spot');
+        }, 2000);
+      }
     }
     paintRoster();
-    applyWatchMarks();
-    paintCursors();
+    startCursorLoop();
     toast(S.spot ? ('سبوت لايت على ' + (p ? p.name : '')) : 'قفل السبوت لايت', 1500);
   }
 
@@ -771,7 +816,7 @@
       ME.cur = { i: null, nx: e.clientX / W, ny: (e.clientY + window.scrollY) / H };
     }
     clearTimeout(moveTm);
-    moveTm = setTimeout(function () { publishPresence(); }, 40);
+    moveTm = setTimeout(function () { publishPresence(); }, 30);
   }, { passive: true });
 
   /* ==========================================================
@@ -963,7 +1008,7 @@
       if (deep && S.byKey[deep]) setTimeout(function () { openItem(deep); }, 150);
       connectRoom();
       setInterval(prunePeers, 4000);
-      setInterval(function () { if (ME.name) publishPresence(true); }, 2500);
+      setInterval(function () { if (ME.name) publishPresence(true); }, 1200);
       // auto refresh content (طلب دِنجو: تحديث تلقائي لما يبقى فيه جديد)
       setInterval(function () {
         if (document.hidden) return;
