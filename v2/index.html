@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
     </span>
     <input id="q" type="search" placeholder="دوّر في البنود…" aria-label="بحث" autocomplete="off">
-    <kbd>/</kbd>
+    <kbd title="Ctrl + K">⌘K</kbd>
   </div>
 
   <div class="top-spacer"></div>
@@ -37,6 +37,9 @@
   </button>
   <button class="icobtn" id="themeBtn" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+  </button>
+  <button class="icobtn" id="noteBtn" title="نوت — دوس ظ أو /" aria-label="وضع النوت">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
   </button>
 </header>
 
@@ -140,6 +143,21 @@
 
 <div class="cursors" id="cursors" aria-hidden="true"></div>
 
+<div class="notes-layer" id="notesLayer" aria-label="النوتس"></div>
+
+<button class="note-catcher" id="noteCatcher" hidden aria-label="دوس في أي حتة تكتب نوت"></button>
+<div class="note-hint" id="noteHint" hidden>وضع النوت — دوس في أي حتة على الشاشة · Esc للخروج</div>
+
+<div class="note-composer" id="noteComposer" hidden>
+  <div class="nc-head"><span class="nc-av" id="ncAv"></span><b id="ncWho"></b><span class="sp"></span><span id="ncWhere"></span></div>
+  <textarea id="ncText" rows="2" placeholder="اكتب النوت… (Enter يحفظ)" aria-label="نص النوت"></textarea>
+  <div class="nc-foot"><span class="nc-hint">Esc للإلغاء</span><span class="sp"></span><button type="button" id="ncCancel">إلغاء</button><button type="button" id="ncSave" class="primary">حفظ</button></div>
+</div>
+
+<button class="note-fab" id="noteFab" title="نوت" aria-label="وضع النوت">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+</button>
+
 <aside class="roster" id="roster">
   <div class="roster-h">
     <span class="dot"></span>
@@ -208,6 +226,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
