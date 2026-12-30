@@ -300,7 +300,7 @@ body[data-stf="لسه فيها مشكلة"] .card:not([data-status="لسه في�
     <button type="button" class="dlv-btn" id="modeAll">كل الحالات (<b id="modeAllN">٠</b>)</button>
     <button type="button" class="dlv-btn" id="modeDeliver">اللي ليه حالة في الغرفة (<b id="modeDeliverN">٠</b>)</button>
   </div>
-  <div class="dlv-note" id="roomInfo" style="margin:0 0 .7rem">الغرفة: — حالة مسجّلة · الشيت: ٠ بند · اتحلت: ٠</div>
+  <div id="dlvNote" style="margin:.5rem 0;padding:.5rem .8rem;border-radius:10px;background:#FFF6E5;border:1px solid #F0DCB0;font:600 12.5px system-ui;color:#5A3B00">علامات التسليم آخر تحديث من ملف دِنجو — العدد الحالي مش مؤكد.</div><div class="dlv-note" id="roomInfo" style="margin:0 0 .7rem">الغرفة: — حالة مسجّلة · الشيت: ٠ بند · اتحلت: ٠</div>
   <section class="hero" style="margin-top:1.1rem">
     <h1>بنود التسليم</h1>
     <p>كل بند علّمت عليه «أضِف للتسليم» بيظهر هنا بترتيبه في الشيت، ومعاه ملاحظتك. انسخ القائمة أو نزّلها JSON وابعتها لأي وكيل.</p>
@@ -1091,5 +1091,72 @@ window.HDQA_ROOM=(function(){
   if((location.hash||'').indexOf('s=')>-1){ initHash().then(render, render); } else { render(); }
 })();
 </script>
-</body>
+<script>
+(function(){
+  var KEY='hadoutaQA.sel.v1';
+  function store(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function tagOf(id){ var r=store()[id]||{}; var n=String(r.n||r.note||''); if(/اتحلت بدليل ناحية شهد/.test(n)) return 'dev'; if(/تحقق حي|فحصنا|قياس على المنشور|أكدنا حي|تحقق مستقل/.test(n)) return 'self'; return 'dev'; }
+  function nodes(){ return document.querySelectorAll('.card, .fa-item'); }
+  function idOf(c){ var e=c.querySelector('[data-id]'); if(e) return e.dataset.id; var cb=c.querySelector('.pick-cb'); return cb? cb.dataset.id : null; }
+  function stOf(c){ if(c.dataset && c.dataset.st) return c.dataset.st; var sel=c.querySelector('.pick-status'); if(sel&&sel.value) return sel.value; return c.getAttribute('data-status')||'جديد'; }
+  function paintTags(){
+    var selfN=0, devN=0;
+    nodes().forEach(function(c){
+      var top=c.querySelector('.card-top'); if(!top) return;
+      var old=top.querySelector('.chip.ev-self,.chip.ev-dev'); if(old) old.remove();
+      if(stOf(c)!=='اتحلت') return;
+      var id=idOf(c); if(!id) return;
+      var t=tagOf(id); if(t==='self') selfN++; else devN++;
+      var sp=document.createElement('span');
+      sp.className='chip '+(t==='self'?'ev-self':'ev-dev');
+      sp.textContent=(t==='self'?'🟢 تحقق مستقل':'🟡 دليل المطوّر');
+      top.appendChild(sp);
+    });
+    var box=document.getElementById('evCount');
+    if(!box){
+      var anchor=document.querySelector('.stf-btn') || document.querySelector('.fa-filters') || document.getElementById('list');
+      if(anchor && anchor.parentElement){
+        box=document.createElement('div'); box.id='evCount';
+        box.style.cssText='margin:.6rem 0;padding:.5rem .8rem;border-radius:12px;background:#FFF6E5;border:1px solid #F0DCB0;font:600 13px system-ui;color:#5A3B00';
+        anchor.parentElement.insertBefore(box, anchor);
+      }
+    }
+    if(box) box.textContent='اتحلت '+(Number(selfN)+Number(devN))+' — منها '+selfN+' 🟢 بتحقق مستقل و'+devN+' 🟡 بدليل المطوّر';
+  }
+  var typing=0;
+  document.addEventListener('input', function(e){ var t=e.target; if(t && (t.tagName==='TEXTAREA'||t.tagName==='INPUT')){ typing=Date.now(); } }, true);
+  function toast(msg){
+    var d=document.getElementById('__autoToast');
+    if(!d){ d=document.createElement('div'); d.id='__autoToast';
+      d.style.cssText='position:fixed;inset-inline-start:1rem;bottom:1rem;background:#1F5F42;color:#fff;padding:.55rem .9rem;border-radius:999px;font:600 13px system-ui;z-index:2147483647;opacity:0;transition:opacity .3s;pointer-events:none';
+      document.body.appendChild(d); }
+    d.textContent=msg; d.style.opacity='1';
+    clearTimeout(d.__t); d.__t=setTimeout(function(){ d.style.opacity='0'; }, 2200);
+  }
+  function refreshBtn(){
+    var btns=[].slice.call(document.querySelectorAll('button,a'));
+    for(var i=0;i<btns.length;i++){ var tx=(btns[i].textContent||'').trim(); if(tx==='تحديث من الغرفة'||tx==='تحديث') return btns[i]; }
+    return null;
+  }
+  function autoRefresh(){
+    if(document.hidden) return;
+    if(Date.now()-typing < 8000) return;
+    var b=refreshBtn(); if(!b) return;
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    try{ b.click(); }catch(e){ return; }
+    var tries=0;
+    (function restore(){
+      window.scrollTo(0,y); tries++;
+      if(tries<6) setTimeout(restore, 120);
+    })();
+    toast('اتحدّث');
+  }
+  function tick(){ paintTags(); }
+  document.addEventListener('DOMContentLoaded', tick);
+  window.addEventListener('load', tick);
+  setInterval(tick, 2500);
+  setInterval(autoRefresh, 45000);
+  try{ new MutationObserver(function(){ clearTimeout(window.__pt); window.__pt=setTimeout(paintTags,120); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+</script></body>
 </html>
