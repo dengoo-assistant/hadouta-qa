@@ -740,14 +740,14 @@
     if (!pt) return;
     try {
       var c = window.mqtt.connect(PRESENCE_BROKER, {
-        connectTimeout: 6000, reconnectPeriod: 3000, keepalive: 30,
-        clean: true, clientId: 'hdqap_' + Math.random().toString(36).slice(2, 10)
+        connectTimeout: 6000, reconnectPeriod: 2000, keepalive: 30,
+        clean: false, clientId: 'hdqap_' + stableId()
       });
       P.mq = c;
       c.on('connect', function () {
         P.on = true;
         P.err = '';
-        c.subscribe(pt, { qos: 0 }, function (err, granted) {
+        c.subscribe(pt, { qos: 1 }, function (err, granted) {
           P.subOk = !err;
           P.granted = granted || [];
           if (err) P.err = String(err.message || err);
@@ -797,7 +797,7 @@
     });
     if (sentRtc > 0) return;
     if (P.mq && P.on) {
-      try { P.mq.publish(pTopic(), body, { qos: 0 }); return; } catch (e) { }
+      try { P.mq.publish(pTopic(), body, { qos: 1 }); return; } catch (e) { }
     }
     try { R.mq.publish(pTopic(), body, { qos: 0 }); } catch (e) { }
   }
