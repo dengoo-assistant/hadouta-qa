@@ -486,12 +486,15 @@
           setTimeout(connectRoom, 2500);
         });
         res.client.on('error', function () { });
-        res.client.subscribe([topic, pTopic()], { qos: 0 }, function (err, granted) {
+        RTC.sigTopic = sigTopic();
+        res.client.subscribe([topic, pTopic(), sigTopic()], { qos: 0 }, function (err, granted) {
           R.subErr = err ? String(err.message || err) : '';
           R.subOk = !err;
           R.granted = granted || [];
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
           connectPresence();
+          rtcAnnounce();
+          setInterval(rtcAnnounce, 5000);
           publishPresence(true);
 
         });
@@ -507,6 +510,7 @@
     var d;
     try { d = JSON.parse(String(payload)); } catch (e) { return; }
     if (!d) return;
+    if (d.s) { rtcOnSignal(d); return; }
     if (d.p || d.presence) { onPeerPacket(d); return; }
     if (d.patch) { ingestPatch(d.patch, d.by, d.ts); return; }
     if (d.items) { ingestRoom(d.items, d.by, d.ts); }
@@ -614,6 +618,122 @@
     return S.room.topic.replace(/^hdqa2\//, 'hdqa2p/').replace(/^hdqa\//, 'hdqap/') + '/p';
   }
 
+
+  /* ---------- WebRTC presence (signaling over the room MQTT link) ---------- */
+  var RTC = { peers: {}, ready: false, sigTopic: null };
+
+  function sigTopic() {
+    if (!S.room.topic) return null;
+    return S.room.topic.replace(/^hdqa2\//, 'hdqa2s/').replace(/^hdqa\//, 'hdqas/') + '/sig';
+  }
+
+  function sigSend(obj) {
+    if (!R.mq || !RTC.sigTopic) return;
+    try { R.mq.publish(RTC.sigTopic, JSON.stringify(obj), { qos: 0 }); } catch (e) { }
+  }
+
+  function rtcOpenChannels() {
+    var n = 0;
+    Object.keys(RTC.peers).forEach(function (k) { if (RTC.peers[k].dc && RTC.peers[k].dc.readyState === 'open') n++; });
+    return n;
+  }
+
+  function rtcInitPeer(peerKey, initiator) {
+    if (RTC.peers[peerKey]) return RTC.peers[peerKey];
+    var rec = { pc: null, dc: null, initiator: initiator };
+    try {
+      var pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] });
+      rec.pc = pc;
+      pc.onicecandidate = function (e) {
+        if (e.candidate) sigSend({ s: 'ice', f: ME.key, t: peerKey, d: e.candidate });
+      };
+      pc.onconnectionstatechange = function () {
+        if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+          rtcDrop(peerKey);
+        }
+      };
+      if (initiator) {
+        var dc = pc.createDataChannel('pres', { ordered: false, maxRetransmits: 0 });
+        rtcBindChannel(peerKey, dc);
+        pc.createOffer().then(function (off) {
+          return pc.setLocalDescription(off).then(function () {
+            sigSend({ s: 'offer', f: ME.key, t: peerKey, d: off });
+          });
+        }).catch(function () { });
+      } else {
+        pc.ondatachannel = function (e) { rtcBindChannel(peerKey, e.channel); };
+      }
+      RTC.peers[peerKey] = rec;
+    } catch (e) { return null; }
+    return rec;
+  }
+
+  function rtcBindChannel(peerKey, dc) {
+    var rec = RTC.peers[peerKey];
+    if (!rec) return;
+    rec.dc = dc;
+    dc.onopen = function () {
+      RTC.ready = true;
+      publishPresence(true);
+      paintRoster();
+    };
+    dc.onmessage = function (ev) {
+      try {
+        var d = JSON.parse(ev.data);
+        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d); }
+      } catch (e) { }
+    };
+    dc.onclose = function () { rec.dc = null; };
+  }
+
+  function rtcDrop(peerKey) {
+    var rec = RTC.peers[peerKey];
+    if (!rec) return;
+    try { if (rec.dc) rec.dc.close(); } catch (e) { }
+    try { if (rec.pc) rec.pc.close(); } catch (e) { }
+    delete RTC.peers[peerKey];
+  }
+
+  function rtcOnSignal(d) {
+    if (!d || !d.s || !d.f || d.f === ME.key) return;
+    if (d.t && d.t !== ME.key) return;
+    var from = d.f;
+    if (d.s === 'hi') {
+      if (String(ME.key) < String(from)) {
+        var rec = rtcInitPeer(from, true);
+        if (rec && rec.pc && rec.pc.signalingState === 'stable' && !rec.offered) {
+          rec.offered = true;
+        }
+      }
+      return;
+    }
+    if (d.s === 'offer') {
+      var r = rtcInitPeer(from, false);
+      if (!r || !r.pc) return;
+      r.pc.setRemoteDescription(new RTCSessionDescription(d.d)).then(function () {
+        return r.pc.createAnswer();
+      }).then(function (ans) {
+        return r.pc.setLocalDescription(ans).then(function () {
+          sigSend({ s: 'answer', f: ME.key, t: from, d: ans });
+        });
+      }).catch(function () { });
+      return;
+    }
+    if (d.s === 'answer') {
+      var r2 = RTC.peers[from];
+      if (r2 && r2.pc) r2.pc.setRemoteDescription(new RTCSessionDescription(d.d)).catch(function () { });
+      return;
+    }
+    if (d.s === 'ice') {
+      var r3 = RTC.peers[from];
+      if (r3 && r3.pc) r3.pc.addIceCandidate(new RTCIceCandidate(d.d)).catch(function () { });
+    }
+  }
+
+  function rtcAnnounce() {
+    sigSend({ s: 'hi', f: ME.key, w: ME.name, c: ME.color });
+  }
+
   function connectPresence() {
     if (!window.mqtt || !S.room.topic) return;
     var pt = pTopic();
@@ -668,6 +788,14 @@
     };
     P.sent++;
     var body = JSON.stringify(pkt);
+    var sentRtc = 0;
+    Object.keys(RTC.peers).forEach(function (k) {
+      var r = RTC.peers[k];
+      if (r.dc && r.dc.readyState === 'open') {
+        try { r.dc.send(body); sentRtc++; } catch (e) { }
+      }
+    });
+    if (sentRtc > 0) return;
     if (P.mq && P.on) {
       try { P.mq.publish(pTopic(), body, { qos: 0 }); return; } catch (e) { }
     }
@@ -1140,7 +1268,8 @@
         intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on,
         subOk: !!R.subOk, granted: R.granted, subErr: R.subErr || '', pTopic: pTopic(),
         raw: R.raw || 0, presOn: P.on, presSubOk: P.subOk, presGranted: P.granted,
-        presSent: P.sent, presRecv: P.recv, presErr: P.err
+        presSent: P.sent, presRecv: P.recv, presErr: P.err,
+        rtcPeers: Object.keys(RTC.peers).length, rtcOpen: rtcOpenChannels(), sigTopic: RTC.sigTopic
       };
     }
   };
