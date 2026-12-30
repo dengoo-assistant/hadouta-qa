@@ -642,7 +642,16 @@
     if (RTC.peers[peerKey]) return RTC.peers[peerKey];
     var rec = { pc: null, dc: null, initiator: initiator };
     try {
-      var pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] });
+      var pc = new RTCPeerConnection({
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+          { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+          { urls: 'turns:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' }
+        ],
+        iceCandidatePoolSize: 4
+      });
       rec.pc = pc;
       pc.onicecandidate = function (e) {
         if (e.candidate) sigSend({ s: 'ice', f: ME.key, t: peerKey, d: e.candidate });
@@ -663,6 +672,9 @@
       } else {
         pc.ondatachannel = function (e) { rtcBindChannel(peerKey, e.channel); };
       }
+      rec.timer = setTimeout(function () {
+        if (!rec.dc || rec.dc.readyState !== 'open') rtcDrop(peerKey);
+      }, 15000);
       RTC.peers[peerKey] = rec;
     } catch (e) { return null; }
     return rec;
@@ -673,6 +685,7 @@
     if (!rec) return;
     rec.dc = dc;
     dc.onopen = function () {
+      if (rec.timer) { clearTimeout(rec.timer); rec.timer = 0; }
       RTC.ready = true;
       publishPresence(true);
       paintRoster();
@@ -689,6 +702,7 @@
   function rtcDrop(peerKey) {
     var rec = RTC.peers[peerKey];
     if (!rec) return;
+    if (rec.timer) { clearTimeout(rec.timer); rec.timer = 0; }
     try { if (rec.dc) rec.dc.close(); } catch (e) { }
     try { if (rec.pc) rec.pc.close(); } catch (e) { }
     delete RTC.peers[peerKey];
