@@ -680,7 +680,7 @@
     dc.onmessage = function (ev) {
       try {
         var d = JSON.parse(ev.data);
-        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d); }
+        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d, 'mqtt'); }
       } catch (e) { }
     };
     dc.onclose = function () { rec.dc = null; };
@@ -757,7 +757,7 @@
       c.on('message', function (t, pl) {
         var d;
         try { d = JSON.parse(String(pl)); } catch (e) { return; }
-        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d); }
+        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d, 'mqtt'); }
       });
       c.on('close', function () { P.on = false; });
       c.on('error', function (e) { P.err = String((e && e.message) || e || '').slice(0, 60); });
@@ -802,7 +802,7 @@
     try { R.mq.publish(pTopic(), body, { qos: 0 }); } catch (e) { }
   }
 
-  function onPeerPacket(d) {
+  function onPeerPacket(d, via) {
     if (!d) return;
     var who = d.w || d.who;
     if (!who) return;
@@ -819,6 +819,7 @@
     }
     p.act = d.a || d.act || { t: 'idle' };
     p.ts = Date.now();
+    p.via = via || p.via || 'mqtt';
     if (!p.since) p.since = p.ts;
     var isNew = !S.peers.has(key);
     S.peers.set(key, p);
@@ -957,7 +958,7 @@
     box.innerHTML = peers.map(function (p) {
       return '<div class="peer' + (S.spot === p.k ? ' spot' : '') + '" data-peer="' + esc(p.k) + '" style="--pc:' + p.color + '">' +
         '<span class="face" style="background:' + p.color + '">' + esc(initials(p.name)) + '</span>' +
-        '<span class="pmeta"><span class="pname">' + esc(p.name) + '</span>' +
+        '<span class="pmeta"><span class="pname">' + esc(p.name) + (p.via === 'rtc' ? '<em class="rtc">مباشر</em>' : '') + '</span>' +
         '<span class="pact">' + esc(actText(p)) + ' · متصل من ' + esc(sinceTxt(p.since)) + '</span></span>' +
         '<button class="go" data-go="' + esc(p.k) + '">روح</button>' +
         '</div>';
