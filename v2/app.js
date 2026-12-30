@@ -277,7 +277,7 @@
       '<h3>' + esc(it.title) + '</h3>' +
       (it.screen ? '<p class="scr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>' + esc(it.screen) + '</p>' : '') +
       '<p class="act">' + esc(it.actual) + '</p>' +
-      (note ? '<p class="note-prev">' + esc(note) + '</p>' : '') +
+      (note ? '<p class="note-prev">' + highlightMentions(note) + '</p>' : '') +
       '<div class="it-foot">' +
       '<select class="mini-select" data-status-for="' + esc(it.key) + '" aria-label="حالة البند">' +
       STATUSES.map(function (s) { return '<option' + (s === st ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
@@ -381,6 +381,9 @@
     hint.classList.add('on');
     clearTimeout(saveHintTm);
     saveHintTm = setTimeout(function () { hint.classList.remove('on'); }, 1400);
+    if (patch && Object.prototype.hasOwnProperty.call(patch, 'status')) {
+      pushEvent({ t: 'status', by: ME.name || 'حد', item: key, text: patch.status });
+    }
     publishPatch(key);
     scheduleFullPublish();
     if (S.open === key) { applyWatchMarks(); paintDrawerViewers(); }
@@ -849,6 +852,7 @@
     if (isNew) {
       paintRoster(); paintFacepile();
       noteReseed();
+      pushEvent({ t: 'join', by: who, peer: key });
       toast(who + ' دخل الغرفة', 1800);
     } else {
       paintRosterThrottled();
@@ -919,7 +923,18 @@
     Object.keys(curNodes).forEach(function (k) {
       if (!seen[k]) { curNodes[k].remove(); delete curNodes[k]; }
     });
-    if (!any || !S.peers.size) stopCursorLoop();
+    if (S.spot) {
+      var sp = S.peers.get(S.spot);
+      var t = sp ? peerPos(sp) : null;
+      if (t) {
+        S.spotRaw = { x: t.x, y: t.y };
+        if (!S.spotPos) S.spotPos = { x: t.x, y: t.y };
+        S.spotPos.x += (t.x - S.spotPos.x) * 0.22;
+        S.spotPos.y += (t.y - S.spotPos.y) * 0.22;
+      }
+      paintSpot();
+    }
+    if (!any && !S.spot) stopCursorLoop();
   }
 
   function paintDrawerViewers() {
@@ -1022,28 +1037,54 @@
     box.innerHTML = html;
   }
 
-  /* ---------- spotlight ---------- */
-  var spotTm = 0;
+  /* ---------- spotlight: يتابع مكان الماوس بالظبط ---------- */
+  function paintSpot() {
+    var el = $('#spotView');
+    if (!el) return;
+    if (!S.spot) { el.hidden = true; return; }
+    var p = S.peers.get(S.spot);
+    if (!S.spotPos && !p) { el.hidden = true; return; }
+    el.hidden = false;
+    var W = document.documentElement.clientWidth, H = window.innerHeight;
+    var m = window.innerWidth <= 620 ? 78 : 112;
+    var raw = S.spotRaw || S.spotPos || { x: W / 2, y: H / 2 };
+    var x = Math.max(m, Math.min(W - m, S.spotPos ? S.spotPos.x : raw.x));
+    var y = Math.max(m, Math.min(H - m, S.spotPos ? S.spotPos.y : raw.y));
+    var ring = el.querySelector('.sv-ring');
+    if (ring) {
+      ring.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      ring.style.setProperty('--sc', p ? p.color : '#8C2F45');
+    }
+    var lbl = $('#svLbl');
+    if (lbl) {
+      var off = '';
+      if (raw.y < 4) off = ' ↑';
+      else if (raw.y > H - 4) off = ' ↓';
+      lbl.textContent = (p ? p.name : 'خرج من الغرفة') + off;
+      lbl.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y + m - 6).toFixed(1) + 'px)';
+      lbl.style.setProperty('--sc', p ? p.color : '#8C2F45');
+    }
+  }
+
   function spotlight(key) {
     S.spot = (S.spot === key) ? null : key;
+    S.spotPos = null;
+    S.spotRaw = null;
     var p = S.peers.get(S.spot);
-    clearTimeout(spotTm);
-    $$('.item.spot').forEach(function (el) { el.classList.remove('spot'); });
-    if (p && p.cur && p.cur.i) {
-      var el = document.getElementById('it-' + p.cur.i);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.classList.add('spot');
-        el.style.setProperty('--wcol', p.color);
-        spotTm = setTimeout(function () {
-          var e2 = document.getElementById('it-' + p.cur.i);
-          if (e2) e2.classList.remove('spot');
-        }, 2000);
-      }
+    if (S.spot && p) {
+      var t = peerPos(p);
+      if (t) { S.spotPos = { x: t.x, y: t.y }; S.spotRaw = { x: t.x, y: t.y }; }
+      startCursorLoop();
+      toast('سبوت لايت بيتابع ' + p.name, 1500);
+    } else if (S.spot) {
+      startCursorLoop();
+      toast('سبوت لايت مفتوح — مستني المؤشر', 1500);
+    } else {
+      toast('قفل السبوت لايت', 1400);
     }
+    paintSpot();
     paintRoster();
-    startCursorLoop();
-    toast(S.spot ? ('سبوت لايت على ' + (p ? p.name : '')) : 'قفل السبوت لايت', 1500);
+    if (S.peers.size) tickCursors();
   }
 
   /* ==========================================================
@@ -1119,6 +1160,7 @@
     saveNotes(); renderNotes();
     var ok = notePub(rec);
     toast(ok ? 'النوت اتثبتت في الغرفة' : 'النوت اتثبتت عندك — المزامنة مش متاحة دلوقتي', 1800);
+    paintFeed();
     return rec;
   }
   function delNote(id) {
@@ -1128,7 +1170,9 @@
     N.open = null;
     saveNotes(); renderNotes();
     noteClear(id);
+    pushEvent({ t: 'del', by: ME.name || 'حد' });
     toast('النوت اتمسحت', 1400);
+    paintFeed();
   }
   function onNoteMessage(topic, payload) {
     var id = String(topic || '').split('/').pop();
@@ -1136,7 +1180,12 @@
     var raw = payload == null ? '' : String(payload);
     if (!raw.length) {                       // رسالة فاضية = مسح
       var cur = N.map.get(id);
-      if (cur && !cur.del) { cur.del = true; cur.ts = Date.now(); N.map.set(id, cur); saveNotes(); renderNotes(); }
+      if (cur && !cur.del) {
+        cur.del = true; cur.ts = Date.now();
+        N.map.set(id, cur); saveNotes(); renderNotes();
+        pushEvent({ t: 'del', by: cur.by || 'حد' });
+        paintFeed();
+      }
       return;
     }
     var rec;
@@ -1150,7 +1199,7 @@
     }
     if (old && !old.del && (old.ts || 0) > (rec.ts || 0)) return;
     N.map.set(id, rec);
-    saveNotes(); renderNotes();
+    saveNotes(); renderNotes(); paintFeed();
   }
 
   function headH() {
@@ -1181,12 +1230,15 @@
       if (x + lx < 8) lx = 8 - x;
       if (x + lx + bw > W - 8) lx = W - 8 - bw - x;
       var up = y > H - 220 ? ' up' : '';
+      var meM = mentionsMe(r.t);
       var bstyle = 'left:' + lx.toFixed(0) + 'px;width:' + bw.toFixed(0) + 'px';
-      out.push('<div class="note-pin' + (open ? ' open' : '') + '" data-note="' + esc(r.id) + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--nc:' + esc(col) + '">' +
+      out.push('<div class="note-pin' + (open ? ' open' : '') + (meM ? ' mment' : '') + (N.flash === r.id ? ' flash' : '') + '" data-note="' + esc(r.id) + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--nc:' + esc(col) + '">' +
         '<button type="button" class="np-dot" data-note="' + esc(r.id) + '" title="نوت ' + esc(r.by || '') + '">' + esc(initials(r.by || '?')) + '</button>' +
         '<div class="np-bubble' + up + '" style="' + bstyle + '">' +
-        '<div class="np-head"><i style="background:' + esc(col) + '"></i><b>' + esc(r.by || 'حد') + '</b><span>' + esc(nowTxt(r.ts)) + '</span></div>' +
-        '<p class="np-txt">' + esc(r.t) + '</p>' +
+        '<div class="np-head"><i style="background:' + esc(col) + '"></i><b>' + esc(r.by || 'حد') + '</b>' +
+        (meM ? '<em class="np-tag">ناداك</em>' : '') +
+        '<span>' + esc(nowTxt(r.ts)) + '</span></div>' +
+        '<p class="np-txt">' + highlightMentions(r.t) + '</p>' +
         '<div class="np-acts"><button type="button" data-del="' + esc(r.id) + '">مسح النوت</button></div>' +
         '</div></div>');
     });
@@ -1201,6 +1253,350 @@
         renderNotes();
       }
     };
+  }
+
+  /* ==========================================================
+     MENTIONS — @ في أي خانة كتابة، لستة من اللي في الغرفة
+     ========================================================== */
+  var MENT = { open: false, field: null, items: [], idx: 0 };
+
+  function mentionNames() {
+    var seen = {}, out = [];
+    function add(n) {
+      n = String(n || '').trim();
+      if (!n || seen[n]) return;
+      seen[n] = 1; out.push(n);
+    }
+    if (ME.name) add(ME.name);
+    S.peers.forEach(function (p) { add(p.name); });
+    N.map.forEach(function (r) { if (r && r.by && !r.del) add(r.by); });
+    return out;
+  }
+
+  function mentionCandidates(q) {
+    var seen = {}, out = [];
+    function add(n, c) {
+      n = String(n || '').trim();
+      if (!n || seen[n]) return;
+      seen[n] = 1;
+      out.push({ name: n, color: c || colorFor(n) });
+    }
+    if (ME.name) add(ME.name, ME.color);
+    S.peers.forEach(function (p) { add(p.name, p.color); });
+    q = String(q || '').trim();
+    if (q) {
+      var start = out.filter(function (x) { return x.name.indexOf(q) === 0; });
+      var rest = out.filter(function (x) { return x.name.indexOf(q) > 0; });
+      out = start.concat(rest);
+    }
+    return out.slice(0, 8);
+  }
+
+  function escRe(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function mentionRegex() {
+    var names = mentionNames().sort(function (a, b) { return b.length - a.length; });
+    if (!names.length) return null;
+    return new RegExp('@(' + names.map(escRe).join('|') + ')', 'g');
+  }
+
+  function highlightMentions(text) {
+    var t = String(text == null ? '' : text);
+    var re = mentionRegex();
+    if (!re) return esc(t);
+    var out = '', last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(t))) {
+      if (m.index > last) out += esc(t.slice(last, m.index));
+      out += '<span class="mn" style="--mc:' + esc(colorFor(m[1])) + '">@' + esc(m[1]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(t.slice(last));
+    return out;
+  }
+
+  function mentionsMe(text) {
+    if (!ME.name) return false;
+    return String(text || '').indexOf('@' + ME.name) !== -1;
+  }
+
+  function isMentionField(f) {
+    if (!f || !f.tagName) return false;
+    var id = f.id || '';
+    if (id === 'q' || id === 'whoInput') return false;
+    if (f.tagName === 'TEXTAREA') return true;
+    return f.tagName === 'INPUT' && /^(text|search)$/i.test(f.type || 'text');
+  }
+
+  function closeMention() {
+    var pop = $('#mentionPop');
+    if (pop) pop.hidden = true;
+    MENT.open = false; MENT.field = null; MENT.items = []; MENT.idx = 0;
+  }
+
+  function paintMention() {
+    var list = $('#mpList');
+    if (!list) return;
+    if (!MENT.items.length) {
+      list.innerHTML = '<div class="mp-empty">مفيش حد بالاسم ده</div>';
+      return;
+    }
+    list.innerHTML = MENT.items.map(function (x, i) {
+      return '<button type="button" class="mp-i' + (i === MENT.idx ? ' on' : '') + '" data-mi="' + i + '" role="option">' +
+        '<span class="mp-av" style="background:' + esc(x.color) + '">' + esc(initials(x.name)) + '</span>' +
+        '<b>' + esc(x.name) + '</b></button>';
+    }).join('');
+  }
+
+  function openMention(field, q) {
+    var items = mentionCandidates(q);
+    MENT.field = field;
+    MENT.items = items;
+    MENT.idx = 0;
+    MENT.open = true;
+    var pop = $('#mentionPop');
+    if (!pop) return;
+    paintMention();
+    pop.hidden = false;
+    var r = field.getBoundingClientRect();
+    var w = Math.min(260, Math.max(180, r.width));
+    var left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left));
+    var top = r.bottom + 6;
+    var h = pop.offsetHeight || 150;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    pop.style.width = w + 'px';
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  function moveMention(d) {
+    if (!MENT.items.length) return;
+    MENT.idx = (MENT.idx + d + MENT.items.length) % MENT.items.length;
+    paintMention();
+  }
+
+  function applyMention(i) {
+    var f = MENT.field;
+    var item = MENT.items[i];
+    if (!f || !item) { closeMention(); return; }
+    var v = f.value || '';
+    var caret = f.selectionStart == null ? v.length : f.selectionStart;
+    var at = v.slice(0, caret).lastIndexOf('@');
+    if (at === -1) { closeMention(); return; }
+    var ins = '@' + item.name + ' ';
+    f.value = v.slice(0, at) + ins + v.slice(caret);
+    var pos = at + ins.length;
+    try { f.setSelectionRange(pos, pos); } catch (e) { }
+    closeMention();
+    f.dispatchEvent(new Event('input', { bubbles: true }));
+    try { f.focus(); } catch (e) { }
+  }
+
+  function onMentionInput(e) {
+    var f = e.target;
+    if (!isMentionField(f)) return;
+    var caret = f.selectionStart == null ? (f.value || '').length : f.selectionStart;
+    var before = (f.value || '').slice(0, caret);
+    var m = /(^|\s)@([^\s@]{0,30})$/.exec(before);
+    if (m) openMention(f, m[2]);
+    else closeMention();
+  }
+
+  function onMentionKey(e) {
+    if (!MENT.open) return false;
+    if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); moveMention(1); return true; }
+    if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); moveMention(-1); return true; }
+    if (e.key === 'Enter' || e.key === 'Tab') {
+      e.preventDefault(); e.stopPropagation();
+      if (MENT.items.length) applyMention(MENT.idx); else closeMention();
+      return true;
+    }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMention(); return true; }
+    return false;
+  }
+
+  function bindMentions() {
+    document.addEventListener('input', onMentionInput, true);
+    document.addEventListener('keydown', function (e) { onMentionKey(e); }, true);
+    var pop = $('#mentionPop');
+    if (pop) {
+      pop.addEventListener('pointerdown', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-mi]') : null;
+        if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        applyMention(parseInt(b.getAttribute('data-mi'), 10) || 0);
+      });
+      pop.addEventListener('click', function (e) { e.preventDefault(); });
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (!MENT.open) return;
+      var pop2 = $('#mentionPop');
+      if (pop2 && e.target && e.target.closest && e.target.closest('#mentionPop')) return;
+      if (MENT.field && e.target === MENT.field) return;
+      closeMention();
+    }, true);
+    window.addEventListener('scroll', function () { if (MENT.open) closeMention(); }, { passive: true });
+  }
+
+  /* ==========================================================
+     ACTIVITY FEED — بانل النشاط في السايدبار
+     ========================================================== */
+  var LS_FEED = 'hdqa2.feed.v1';
+  var FEED = [];
+  var flashTm = 0;
+
+  function loadFeed() {
+    try { FEED = JSON.parse(localStorage.getItem(LS_FEED) || '[]') || []; }
+    catch (e) { FEED = []; }
+    if (!Array.isArray(FEED)) FEED = [];
+  }
+  function saveFeed() {
+    try { localStorage.setItem(LS_FEED, JSON.stringify(FEED.slice(-80))); } catch (e) { }
+  }
+  function pushEvent(ev) {
+    ev.ts = ev.ts || Date.now();
+    FEED.push(ev);
+    if (FEED.length > 80) FEED = FEED.slice(-80);
+    saveFeed();
+    paintFeed();
+  }
+
+  function feedItems() {
+    var out = [];
+    N.map.forEach(function (r) {
+      if (!r) return;
+      out.push({ kind: 'note', id: r.id, ts: r.ts || 0, by: r.by || 'حد', text: r.t || '', del: !!r.del });
+    });
+    FEED.forEach(function (e) {
+      if (!e) return;
+      out.push({ kind: e.t, ts: e.ts || 0, by: e.by || '', text: e.text || '', item: e.item || '', peer: e.peer || '', del: false });
+    });
+    out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    return out.slice(0, 60);
+  }
+
+  function feedLine(x) {
+    if (x.kind === 'note') return x.text || '';
+    if (x.kind === 'join') return 'دخل الغرفة';
+    if (x.kind === 'status') return 'غيّر حالة ' + x.text;
+    if (x.kind === 'del') return 'مسح نوت';
+    return x.text || '';
+  }
+
+  function paintFeed() {
+    var box = $('#feedList');
+    if (!box) return;
+    var arr = feedItems();
+    var live = 0;
+    N.map.forEach(function (r) { if (r && !r.del && r.t) live++; });
+    var n = $('#feedN');
+    if (n) n.textContent = ar(live);
+    var meta = $('#feedMeta');
+    if (meta) meta.textContent = arr.length ? 'آخر ' + ar(arr.length) + ' حدث' : '';
+    if (!arr.length) {
+      box.innerHTML = '<div class="feed-empty">لسه مفيش حاجة حصلت.<br>أول نوت أو حد يدخل، هتلاقيه هنا.</div>';
+      return;
+    }
+    box.innerHTML = arr.map(function (x) {
+      var first = feedLine(x);
+      if (first.length > 46) first = first.slice(0, 46) + '…';
+      var isNote = x.kind === 'note';
+      var dis = (isNote && x.del) ? ' dis' : '';
+      var cls = 'fi ' + (isNote ? 'fi-note' : 'fi-ev') + dis;
+      var data = isNote
+        ? 'data-fi="note" data-id="' + esc(x.id) + '"'
+        : (x.kind === 'join'
+          ? 'data-fi="join" data-peer="' + esc(x.peer) + '"'
+          : (x.kind === 'status' ? 'data-fi="item" data-item="' + esc(x.item) + '"' : 'data-fi="none"'));
+      var col = colorFor(x.by || 'حد');
+      return '<div class="' + cls + '" ' + data + ' role="button" tabindex="0">' +
+        '<span class="fi-av" style="background:' + esc(col) + '">' + esc(initials(x.by || '?')) + '</span>' +
+        '<span class="fi-txt"><b>' + esc(x.by || 'حد') + (x.del ? ' · <em>اتمسحت</em>' : '') + '</b>' +
+        '<span class="fi-l">' + esc(first) + '</span></span>' +
+        '<span class="fi-time">' + esc(nowTxt(x.ts)) + '</span>' +
+        '</div>';
+    }).join('');
+  }
+
+  function flashEl(el) {
+    if (!el) return;
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 2200);
+  }
+
+  function jumpToItem(key) {
+    if (!key) return;
+    var go = function () {
+      var el = document.getElementById('it-' + key);
+      if (!el) return false;
+      var r = el.getBoundingClientRect();
+      var top = window.scrollY + r.top - (window.innerHeight - r.height) / 2;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      flashEl(el);
+      return true;
+    };
+    if (go()) return;
+    S.filters = { q: '', area: 'all', kind: 'all', sev: 'all', status: 'all', deliver: 'all' };
+    var q = $('#q'); if (q) q.value = '';
+    paintFilterCounts(); paintListTitle(); renderList(true);
+    setTimeout(function () { if (!go()) toast('البند مش ظاهر دلوقتي', 1600); }, 180);
+  }
+
+  function jumpToNote(id) {
+    var r = N.map.get(id);
+    if (!r || r.del) return;
+    var top = Math.max(0, (r.y || 0) - window.innerHeight / 2);
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    N.open = id;
+    N.flash = id;
+    renderNotes();
+    clearTimeout(flashTm);
+    flashTm = setTimeout(function () { N.flash = null; renderNotes(); }, 2300);
+  }
+
+  function feedClick(el) {
+    var kind = el.getAttribute('data-fi');
+    if (kind === 'note') { jumpToNote(el.getAttribute('data-id')); return; }
+    if (kind === 'item') { jumpToItem(el.getAttribute('data-item')); return; }
+    if (kind === 'join') {
+      var p = S.peers.get(el.getAttribute('data-peer'));
+      if (p && p.cur && p.cur.i) { jumpToItem(p.cur.i); return; }
+      toast('مش موجود في الغرفة دلوقتي', 1600);
+    }
+  }
+
+  function setPane(which) {
+    var st = $('#paneStats'), fd = $('#paneFeed');
+    if (st) st.hidden = which !== 'stats';
+    if (fd) fd.hidden = which !== 'feed';
+    var a = $('#tabStats'), b = $('#tabFeed');
+    if (a) a.classList.toggle('on', which === 'stats');
+    if (b) b.classList.toggle('on', which === 'feed');
+    if (which === 'feed') paintFeed();
+  }
+
+  function bindFeed() {
+    var tabs = $('.rail-tabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.rt');
+      if (!b) return;
+      setPane(b.getAttribute('data-pane'));
+    });
+    var list = $('#feedList');
+    if (list) {
+      list.addEventListener('click', function (e) {
+        var el = e.target.closest('.fi');
+        if (!el || el.classList.contains('dis')) return;
+        feedClick(el);
+      });
+      list.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var el = e.target.closest('.fi');
+        if (!el || el.classList.contains('dis')) return;
+        e.preventDefault();
+        feedClick(el);
+      });
+    }
   }
 
   function setNoteMode(on) {
@@ -1283,7 +1679,7 @@
     document.addEventListener('pointerdown', function (e) {
       var box = $('#noteComposer');
       if (!box || box.hidden) return;
-      if (e.target && e.target.closest && e.target.closest('#noteComposer')) return;
+      if (e.target && e.target.closest && e.target.closest('#noteComposer, #mentionPop')) return;
       saveComposer();
     }, true);
   }
@@ -1450,6 +1846,9 @@
       }
     });
     bindNotes();
+    bindMentions();
+    bindFeed();
+    paintFeed();
 
     // scroll repaint for cursors
     var scrTm = 0;
@@ -1464,6 +1863,7 @@
     window.addEventListener('resize', function () {
       if (S.peers.size) tickCursors();
       if (N.map.size) renderNotes();
+      if (S.spot) paintSpot();
     });
   }
 
@@ -1500,6 +1900,7 @@
     applyTheme((function () { try { return localStorage.getItem(LS_THEME) || 'light'; } catch (e) { return 'light'; } })());
     loadState();
     loadNotes();
+    loadFeed();
     try { ME.name = localStorage.getItem(LS_WHO) || ''; } catch (e) { }
     ME.color = ME.name ? colorFor(ME.name) : PALETTE[0];
 
@@ -1567,6 +1968,11 @@
     notes: function () { return liveNotes(); },
     addNote: function (x, y, t) { return addNote(x, y, t); },
     setNoteMode: setNoteMode,
+    mention: function () { return { open: MENT.open, items: MENT.items.map(function (x) { return x.name; }) }; },
+    mentionCandidates: mentionCandidates,
+    feed: function () { return feedItems(); },
+    setPane: setPane,
+    jumpToNote: jumpToNote,
     pTopic: function () { return pTopic(); },
     diag: function () {
       return {
@@ -1577,7 +1983,11 @@
         raw: R.raw || 0, presOn: P.on, presSubOk: P.subOk, presGranted: P.granted,
         presSent: P.sent, presRecv: P.recv, presErr: P.err,
         rtcPeers: Object.keys(RTC.peers).length, rtcOpen: rtcOpenChannels(), sigTopic: RTC.sigTopic,
-        notes: liveNotes().length, noteMode: N.mode, noteTopic: noteTopic(), noteSubOk: N.subOk, noteSubErr: N.subErr
+        notes: liveNotes().length, noteMode: N.mode, noteTopic: noteTopic(), noteSubOk: N.subOk, noteSubErr: N.subErr,
+        mentionOpen: MENT.open, mentionItems: MENT.items.length,
+        feed: FEED.length, pane: ($('#paneFeed') && !$('#paneFeed').hidden) ? 'feed' : 'stats',
+        spot: S.spot, spotPos: S.spotPos ? { x: Math.round(S.spotPos.x), y: Math.round(S.spotPos.y) } : null,
+        spotRaw: S.spotRaw ? { x: Math.round(S.spotRaw.x), y: Math.round(S.spotRaw.y) } : null
       };
     }
   };
