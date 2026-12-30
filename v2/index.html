@@ -8,7 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F6F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0C0B" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="غرفة حدوتة">
 </head>
 <body>
 
@@ -32,6 +38,10 @@
   <div class="facepile" id="facepile" aria-label="الموجودين دلوقتي"></div>
   <div class="live-pill" id="livePill"><span class="dot"></span><span class="txt" id="liveTxt">بيتصل…</span></div>
 
+  <button class="icobtn notif-bell" id="notifBtn" data-state="default" title="شغّل الإشعارات" aria-label="الإشعارات">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 5 2 6.5 2 6.5h8s2-1.5 2-6.5z"/><path d="M10.3 19a2 2 0 0 0 3.4 0"/></svg>
+    <i class="nb-dot" aria-hidden="true"></i>
+  </button>
   <button class="icobtn" id="rosterBtn" title="مين معاك دلوقتي" aria-label="مين معاك دلوقتي">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M16 14.4c2.4.1 4 1.6 4.5 4"/></svg>
   </button>
@@ -126,6 +136,7 @@
     </div>
 
     <div class="rail-foot">
+      <p class="notif-hint" id="notifHint" hidden></p>
       نفس بيانات <a href="../" target="_blank" rel="noopener">النسخة الأصلية</a> · نفس الغرفة<br>
       الحالة بتتزامن لحظيًا بين كل اللي فاتحين.
     </div>
@@ -249,6 +260,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>
