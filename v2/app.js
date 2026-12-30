@@ -396,7 +396,7 @@
      ROOM (MQTT) — نفس بروكر وتوبيك النسخة الأصلية
      ========================================================== */
   var R = { mq: null, status: 'off', lastErr: '', published: '', guard: '' };
-  var P = { mq: null, on: false, sent: 0, recv: 0, lastRecv: 0 };
+  var P = { mq: null, on: false, sent: 0, recv: 0, lastRecv: 0, subOk: false, granted: null, err: '' };
 
   function hashParam(name) {
     var m = (location.hash || '').match(new RegExp('[#&]' + name + '=([A-Za-z0-9_-]{1,64})'));
@@ -491,6 +491,7 @@
           R.subOk = !err;
           R.granted = granted || [];
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
+          connectPresence();
           publishPresence(true);
 
         });
@@ -500,6 +501,7 @@
 
   function onRoomMessage(topic, payload) {
     R.recv = (R.recv || 0) + 1;
+    R.raw = R.recv;
     R.lastMsgAt = Date.now();
     R.lastRaw = String(payload).slice(0, 120);
     var d;
@@ -612,6 +614,36 @@
     return S.room.topic.replace(/^hdqa2\//, 'hdqa2p/').replace(/^hdqa\//, 'hdqap/') + '/p';
   }
 
+  function connectPresence() {
+    if (!window.mqtt || !S.room.topic) return;
+    var pt = pTopic();
+    if (!pt) return;
+    try {
+      var c = window.mqtt.connect(PRESENCE_BROKER, {
+        connectTimeout: 6000, reconnectPeriod: 3000, keepalive: 30,
+        clean: true, clientId: 'hdqap_' + Math.random().toString(36).slice(2, 10)
+      });
+      P.mq = c;
+      c.on('connect', function () {
+        P.on = true;
+        P.err = '';
+        c.subscribe(pt, { qos: 0 }, function (err, granted) {
+          P.subOk = !err;
+          P.granted = granted || [];
+          if (err) P.err = String(err.message || err);
+          publishPresence(true);
+        });
+      });
+      c.on('message', function (t, pl) {
+        var d;
+        try { d = JSON.parse(String(pl)); } catch (e) { return; }
+        if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d); }
+      });
+      c.on('close', function () { P.on = false; });
+      c.on('error', function (e) { P.err = String((e && e.message) || e || '').slice(0, 60); });
+    } catch (e) { P.on = false; P.err = String(e).slice(0, 60); }
+  }
+
   function publishPresence(force) {
     if (!R.mq || !S.room.topic) return;
     var now = Date.now();
@@ -635,7 +667,11 @@
       a: ME.act, t: now
     };
     P.sent++;
-    try { R.mq.publish(pTopic(), JSON.stringify(pkt), { qos: 0 }); } catch (e) { }
+    var body = JSON.stringify(pkt);
+    if (P.mq && P.on) {
+      try { P.mq.publish(pTopic(), body, { qos: 0 }); return; } catch (e) { }
+    }
+    try { R.mq.publish(pTopic(), body, { qos: 0 }); } catch (e) { }
   }
 
   function onPeerPacket(d) {
@@ -1091,7 +1127,9 @@
         sent: P.sent, recv: P.recv, lastRecvAgo: P.lastRecv ? Date.now() - P.lastRecv : null,
         peers: S.peers.size, cursors: Object.keys(curNodes).length,
         intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on,
-        subOk: !!R.subOk, granted: R.granted, subErr: R.subErr || '', pTopic: pTopic()
+        subOk: !!R.subOk, granted: R.granted, subErr: R.subErr || '', pTopic: pTopic(),
+        raw: R.raw || 0, presOn: P.on, presSubOk: P.subOk, presGranted: P.granted,
+        presSent: P.sent, presRecv: P.recv, presErr: P.err
       };
     }
   };
