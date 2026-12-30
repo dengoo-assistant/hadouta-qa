@@ -1086,6 +1086,17 @@
       connectRoom();
       setInterval(prunePeers, 4000);
       setInterval(function () {
+        if (document.hidden) return;
+        var now = Date.now();
+        if (!P.mq || !P.on) { connectPresence(); return; }
+        var silent = P.lastRecv ? now - P.lastRecv : 0;
+        if (S.peers.size > 0 && silent > 9000) {
+          try { P.mq.end(true); } catch (e) { }
+          P.mq = null; P.on = false;
+          setTimeout(connectPresence, 300);
+        }
+      }, 5000);
+      setInterval(function () {
         if (!R.mq || document.hidden) return;
         var last = R.lastMsgAt || R.connectedAt || 0;
         if (!last) return;
