@@ -623,7 +623,7 @@
     paintRoster();
     publishPresence(true);
   }
-  var PRESENCE_MS = 80;
+  var PRESENCE_MS = 110;   // ~9 حزمة/ثانية: البروكر بيسلّم ١٠٠٪ عند ٩/ث ويسقط ~١٨٪ عند ١٢/ث
 
   function pTopic() {
     if (!S.room.topic) return null;
