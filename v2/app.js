@@ -798,6 +798,7 @@
       }, 9000);
       c.on('connect', function () {
         clearTimeout(guard);
+        if (presTm) { clearTimeout(presTm); presTm = 0; }   // اتصلنا: الغي أي محاولة مجدولة
         P.on = true;
         P.err = '';
         presTries = 0;
