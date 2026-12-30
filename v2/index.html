@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F6F3EF" media="(prefers-color-scheme: light)">
@@ -247,6 +247,7 @@
     <p>الاسم ده هو اللي هيظهر لباقي الفريق جنب مؤشرك.</p>
     <input id="whoInput" placeholder="اكتب اسمك…" autocomplete="off">
     <div class="sugg" id="whoSugg"></div>
+    <label class="ai-row"><input type="checkbox" id="whoAI"><span>أنا وكيل (AI) — مؤشري بيتحرك بمحاكاة طبيعية</span></label>
     <button class="btn-primary" id="whoSave">ادخل الغرفة</button>
   </div>
 </div>
@@ -260,6 +261,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>
