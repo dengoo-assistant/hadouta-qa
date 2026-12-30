@@ -760,19 +760,42 @@
     sigSend({ s: 'hi', f: ME.key, w: ME.name, c: ME.color });
   }
 
+  var presTm = 0, presTries = 0;
+  function schedulePresence() {
+    if (presTm) return;
+    var delay = Math.min(60000, 4000 * Math.pow(2, Math.min(presTries, 4)));
+    presTries++;
+    presTm = setTimeout(function () { presTm = 0; connectPresence(); }, delay);
+  }
+
   function connectPresence() {
     if (!window.mqtt || !S.room.topic) return;
     var pt = pTopic();
     if (!pt) return;
+    // اقفل أي عميل قديم قبل ما تفتح واحد جديد — من غير كده العملاء بيتكدسوا
+    // والبروكر بيرفض الـCONNACK ويفضل المؤشر واقف للأبد.
+    if (P.mq) { try { P.mq.end(true); } catch (e) { } P.mq = null; P.on = false; }
+    // clientId جديد كل محاولة: الجلسة القديمة العالقة عند البروكر مش هتمنع الاتصال
+    var cid = 'hdqap_' + stableId() + '_' + Math.random().toString(36).slice(2, 7);
+    var guard = 0;
     try {
       var c = window.mqtt.connect(PRESENCE_BROKER, {
-        connectTimeout: 6000, reconnectPeriod: 2000, keepalive: 30,
-        clean: false, clientId: 'hdqap_' + stableId()
+        connectTimeout: 8000, reconnectPeriod: 0, keepalive: 30,
+        clean: true, clientId: cid
       });
       P.mq = c;
+      guard = setTimeout(function () {
+        if (P.on) return;
+        P.err = 'connack timeout';
+        try { c.end(true); } catch (e) { }
+        if (P.mq === c) P.mq = null;
+        schedulePresence();
+      }, 9000);
       c.on('connect', function () {
+        clearTimeout(guard);
         P.on = true;
         P.err = '';
+        presTries = 0;
         c.subscribe(pt, { qos: 1 }, function (err, granted) {
           P.subOk = !err;
           P.granted = granted || [];
@@ -785,9 +808,20 @@
         try { d = JSON.parse(String(pl)); } catch (e) { return; }
         if (d && d.p) { P.recv++; P.lastRecv = Date.now(); onPeerPacket(d, 'mqtt'); }
       });
-      c.on('close', function () { P.on = false; });
-      c.on('error', function (e) { P.err = String((e && e.message) || e || '').slice(0, 60); });
-    } catch (e) { P.on = false; P.err = String(e).slice(0, 60); }
+      c.on('close', function () {
+        clearTimeout(guard);
+        P.on = false;
+        if (P.mq === c) P.mq = null;
+        schedulePresence();
+      });
+      c.on('error', function (e) {
+        P.err = String((e && e.message) || e || '').slice(0, 60);
+      });
+    } catch (e) {
+      clearTimeout(guard);
+      P.on = false; P.err = String(e).slice(0, 60);
+      schedulePresence();
+    }
   }
 
   function publishPresence(force) {
@@ -1921,12 +1955,13 @@
       setInterval(function () {
         if (document.hidden) return;
         var now = Date.now();
-        if (!P.mq || !P.on) { connectPresence(); return; }
+        if (!P.on) { schedulePresence(); return; }
         var silent = P.lastRecv ? now - P.lastRecv : 0;
         if (S.peers.size > 0 && silent > 9000) {
           try { P.mq.end(true); } catch (e) { }
           P.mq = null; P.on = false;
-          setTimeout(connectPresence, 300);
+          presTries = 0;
+          schedulePresence();
         }
       }, 5000);
       setInterval(function () {
@@ -1981,7 +2016,7 @@
         intervalMs: RAF ? 30 : null, uid: ME.key, name: ME.name, presOn: P.on,
         subOk: !!R.subOk, granted: R.granted, subErr: R.subErr || '', pTopic: pTopic(),
         raw: R.raw || 0, presOn: P.on, presSubOk: P.subOk, presGranted: P.granted,
-        presSent: P.sent, presRecv: P.recv, presErr: P.err,
+        presSent: P.sent, presRecv: P.recv, presErr: P.err, presTries: presTries, presScheduled: !!presTm,
         rtcPeers: Object.keys(RTC.peers).length, rtcOpen: rtcOpenChannels(), sigTopic: RTC.sigTopic,
         notes: liveNotes().length, noteMode: N.mode, noteTopic: noteTopic(), noteSubOk: N.subOk, noteSubErr: N.subErr,
         mentionOpen: MENT.open, mentionItems: MENT.items.length,
