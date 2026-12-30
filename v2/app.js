@@ -450,6 +450,16 @@
     });
   }
 
+  var reconnectTm = 0;
+  function forceReconnect(why) {
+    if (reconnectTm) return;
+    reconnectTm = setTimeout(function () { reconnectTm = 0; }, 6000);
+    try { if (R.mq) R.mq.end(true); } catch (e) { }
+    R.mq = null; R.status = 'off'; S.room.on = false;
+    setLive(false, 'بيعيد الاتصال…');
+    setTimeout(function () { connectRoom(); }, 1200);
+  }
+
   function connectRoom(tries) {
     tries = tries || 0;
     if (!window.mqtt) {
@@ -490,6 +500,7 @@
 
   function onRoomMessage(topic, payload) {
     R.recv = (R.recv || 0) + 1;
+    R.lastMsgAt = Date.now();
     R.lastRaw = String(payload).slice(0, 120);
     var d;
     try { d = JSON.parse(String(payload)); } catch (e) { return; }
@@ -1038,6 +1049,13 @@
       if (deep && S.byKey[deep]) setTimeout(function () { openItem(deep); }, 150);
       connectRoom();
       setInterval(prunePeers, 4000);
+      setInterval(function () {
+        if (!R.mq || document.hidden) return;
+        var last = R.lastMsgAt || R.connectedAt || 0;
+        if (!last) return;
+        var silent = Date.now() - last;
+        if (S.peers.size > 0 && silent > 10000) forceReconnect('silent-with-peers');
+      }, 5000);
       setInterval(function () { if (ME.name) publishPresence(true); }, 1200);
       // auto refresh content (طلب دِنجو: تحديث تلقائي لما يبقى فيه جديد)
       setInterval(function () {
