@@ -491,6 +491,14 @@
           R.subErr = err ? String(err.message || err) : '';
           R.subOk = !err;
           R.granted = granted || [];
+          var nsub = noteSub();
+          if (nsub) {
+            res.client.subscribe(nsub, { qos: 1 }, function (e2) {
+              N.subOk = !e2;
+              N.subErr = e2 ? String(e2.message || e2) : '';
+              if (!e2) setTimeout(noteReseed, 2500);
+            });
+          }
           setLive(true, err ? 'الغرفة مش متاحة' : 'متصّل بالغرفة');
           connectPresence();
           rtcAnnounce();
@@ -507,6 +515,7 @@
     R.raw = R.recv;
     R.lastMsgAt = Date.now();
     R.lastRaw = String(payload).slice(0, 120);
+    if (isNoteTopic(topic)) { onNoteMessage(topic, payload); return; }
     var d;
     try { d = JSON.parse(String(payload)); } catch (e) { return; }
     if (!d) return;
@@ -839,6 +848,7 @@
     S.peers.set(key, p);
     if (isNew) {
       paintRoster(); paintFacepile();
+      noteReseed();
       toast(who + ' دخل الغرفة', 1800);
     } else {
       paintRosterThrottled();
@@ -912,6 +922,19 @@
     if (!any || !S.peers.size) stopCursorLoop();
   }
 
+  function paintDrawerViewers() {
+    var box = $('#drViewers');
+    if (!box) return;
+    if (!S.open) { box.innerHTML = ''; return; }
+    var out = [];
+    S.peers.forEach(function (p) {
+      if (p.cur && p.cur.i === S.open) {
+        out.push('<span class="face" style="background:' + p.color + '" title="' + esc(p.name) + '">' + esc(initials(p.name)) + '</span>');
+      }
+    });
+    box.innerHTML = out.join('');
+  }
+
   function applyWatchMarks() {
     $$('.item.watched').forEach(function (el) { el.classList.remove('watched'); el.style.removeProperty('--wcol'); });
     S.peers.forEach(function (p) {
@@ -950,6 +973,8 @@
     var it = a.v ? S.byKey[a.v] : null;
     if (a.t === 'typing') return 'بيكتب في ' + (a.f === 'retest' ? 'إعادة اختبار' : 'ملاحظة') + ' ' + (it ? 'البند ' + it.num : '');
     if (a.t === 'item') return 'فاتح ' + (it ? 'البند ' + it.num : a.v);
+    if (a.t === 'note') return 'بيحط نوت على الشاشة';
+    if (a.t === 'noting') return 'بيكتب نوت';
     if (a.t === 'search') return 'بيدوّر: ' + a.v;
     if (a.t === 'filter') return 'بيفلتر: ' + a.v;
     return 'بيتصفح';
@@ -1019,6 +1044,248 @@
     paintRoster();
     startCursorLoop();
     toast(S.spot ? ('سبوت لايت على ' + (p ? p.name : '')) : 'قفل السبوت لايت', 1500);
+  }
+
+  /* ==========================================================
+     NOTES — نوتس زي فيجما، مثبتة على إحداثيات الصفحة
+     ========================================================== */
+  var LS_NOTES = 'hdqa2.notes.v1';
+  var N = { map: new Map(), mode: false, open: null, pending: null, subOk: false, subErr: '' };
+
+  function noteTopic() {
+    if (!S.room.topic) return null;
+    return S.room.topic.replace(/^hdqa2\//, 'hdqa2n/').replace(/^hdqa\//, 'hdqan/') + '/n';
+  }
+  function noteSub() {
+    var t = noteTopic();
+    return t ? t + '/+' : null;
+  }
+  function isNoteTopic(t) {
+    t = String(t || '');
+    return t.indexOf('hdqa2n/') === 0 || t.indexOf('hdqan/') === 0;
+  }
+  function loadNotes() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(LS_NOTES) || '[]');
+      (arr || []).forEach(function (r) { if (r && r.id) N.map.set(r.id, r); });
+    } catch (e) { }
+  }
+  var notesSaveTm = 0;
+  function saveNotes() {
+    clearTimeout(notesSaveTm);
+    notesSaveTm = setTimeout(function () {
+      try {
+        var arr = [];
+        N.map.forEach(function (r) { arr.push(r); });
+        arr.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+        if (arr.length > 400) arr = arr.slice(arr.length - 400);
+        localStorage.setItem(LS_NOTES, JSON.stringify(arr));
+      } catch (e) { }
+    }, 200);
+  }
+  function liveNotes() {
+    var out = [];
+    N.map.forEach(function (r) { if (!r.del && r.t) out.push(r); });
+    out.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    return out;
+  }
+  function notePub(rec) {
+    var base = noteTopic();
+    if (!base || !R.mq) return false;
+    try {
+      R.mq.publish(base + '/' + rec.id, JSON.stringify(rec), { qos: 1, retain: true });
+      return true;
+    } catch (e) { return false; }
+  }
+  function noteClear(id) {
+    var base = noteTopic();
+    if (!base || !R.mq) return false;
+    try { R.mq.publish(base + '/' + id, '', { qos: 1, retain: true }); return true; }
+    catch (e) { return false; }
+  }
+  var reseedTm = 0;
+  function noteReseed() {
+    if (reseedTm) return;
+    reseedTm = setTimeout(function () { reseedTm = 0; }, 15000);
+    liveNotes().forEach(function (r) { notePub(r); });
+  }
+  function addNote(x, y, text) {
+    var rec = {
+      id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      x: Math.round(x), y: Math.round(y), t: text,
+      by: ME.name || 'حد', c: ME.color, ts: Date.now()
+    };
+    N.map.set(rec.id, rec);
+    saveNotes(); renderNotes();
+    var ok = notePub(rec);
+    toast(ok ? 'النوت اتثبتت في الغرفة' : 'النوت اتثبتت عندك — المزامنة مش متاحة دلوقتي', 1800);
+    return rec;
+  }
+  function delNote(id) {
+    var rec = N.map.get(id) || { id: id };
+    rec.del = true; rec.ts = Date.now();
+    N.map.set(id, rec);
+    N.open = null;
+    saveNotes(); renderNotes();
+    noteClear(id);
+    toast('النوت اتمسحت', 1400);
+  }
+  function onNoteMessage(topic, payload) {
+    var id = String(topic || '').split('/').pop();
+    if (!id) return;
+    var raw = payload == null ? '' : String(payload);
+    if (!raw.length) {                       // رسالة فاضية = مسح
+      var cur = N.map.get(id);
+      if (cur && !cur.del) { cur.del = true; cur.ts = Date.now(); N.map.set(id, cur); saveNotes(); renderNotes(); }
+      return;
+    }
+    var rec;
+    try { rec = JSON.parse(raw); } catch (e) { return; }
+    if (!rec || typeof rec !== 'object') return;
+    rec.id = id;
+    var old = N.map.get(id);
+    if (old && old.del && (old.ts || 0) >= (rec.ts || 0)) {   // نوت متمسح رجع تاني — امسحه تاني
+      if (Date.now() - (N.rekill || 0) > 6000) { N.rekill = Date.now(); noteClear(id); }
+      return;
+    }
+    if (old && !old.del && (old.ts || 0) > (rec.ts || 0)) return;
+    N.map.set(id, rec);
+    saveNotes(); renderNotes();
+  }
+
+  function headH() {
+    var h = $('.top');
+    return h ? Math.round(h.getBoundingClientRect().height) : 60;
+  }
+
+  function renderNotes() {
+    var layer = $('#notesLayer');
+    if (!layer) return;
+    var arr = liveNotes();
+    var W = document.documentElement.clientWidth;
+    var H = window.innerHeight;
+    var sx = window.scrollX || 0, sy = window.scrollY || 0;
+    var top = headH() + 4;
+    var out = [];
+    arr.forEach(function (r) {
+      var x = (r.x || 0) - sx;
+      var y = (r.y || 0) - sy;
+      if (y < top || y > H - 2) return;               // برة الشاشة أو تحت الهيدر
+      if (x < -20 || x > W + 20) return;
+      x = Math.max(16, Math.min(W - 16, x));
+      var open = N.open === r.id;
+      var col = r.c || '#8C2F45';
+      var bw = Math.min(238, W - 24);
+      var lx = 16;
+      if (x + 16 + bw > W - 8) lx = -(bw + 16);
+      if (x + lx < 8) lx = 8 - x;
+      if (x + lx + bw > W - 8) lx = W - 8 - bw - x;
+      var up = y > H - 220 ? ' up' : '';
+      var bstyle = 'left:' + lx.toFixed(0) + 'px;width:' + bw.toFixed(0) + 'px';
+      out.push('<div class="note-pin' + (open ? ' open' : '') + '" data-note="' + esc(r.id) + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--nc:' + esc(col) + '">' +
+        '<button type="button" class="np-dot" data-note="' + esc(r.id) + '" title="نوت ' + esc(r.by || '') + '">' + esc(initials(r.by || '?')) + '</button>' +
+        '<div class="np-bubble' + up + '" style="' + bstyle + '">' +
+        '<div class="np-head"><i style="background:' + esc(col) + '"></i><b>' + esc(r.by || 'حد') + '</b><span>' + esc(nowTxt(r.ts)) + '</span></div>' +
+        '<p class="np-txt">' + esc(r.t) + '</p>' +
+        '<div class="np-acts"><button type="button" data-del="' + esc(r.id) + '">مسح النوت</button></div>' +
+        '</div></div>');
+    });
+    layer.innerHTML = out.join('');
+    layer.onclick = function (e) {
+      var del = e.target.closest ? e.target.closest('[data-del]') : null;
+      if (del) { delNote(del.getAttribute('data-del')); return; }
+      var pin = e.target.closest ? e.target.closest('[data-note]') : null;
+      if (pin) {
+        var id = pin.getAttribute('data-note');
+        N.open = (N.open === id) ? null : id;
+        renderNotes();
+      }
+    };
+  }
+
+  function setNoteMode(on) {
+    N.mode = !!on;
+    document.body.classList.toggle('note-mode', N.mode);
+    var cat = $('#noteCatcher');
+    if (cat) cat.hidden = !N.mode;
+    var hint = $('#noteHint');
+    if (hint) hint.hidden = !N.mode;
+    var b = $('#noteBtn');
+    if (b) b.classList.toggle('on', N.mode);
+    var f = $('#noteFab');
+    if (f) f.classList.toggle('on', N.mode);
+    if (N.mode) { N.open = null; renderNotes(); setAct({ t: 'note' }); }
+    else setAct({ t: 'idle' });
+  }
+
+  function openComposer(dx, dy, cx, cy) {
+    var box = $('#noteComposer');
+    if (!box) return;
+    N.pending = { x: dx, y: dy };
+    $('#ncWho').textContent = ME.name || 'انت';
+    var av = $('#ncAv');
+    av.textContent = initials(ME.name || '?');
+    av.style.background = ME.color;
+    $('#ncWhere').textContent = 'في المكان ده';
+    $('#ncText').value = '';
+    box.hidden = false;
+    var W = window.innerWidth, H = window.innerHeight;
+    var bw = 250, bh = 150;
+    var left = Math.max(10, Math.min(W - bw - 10, cx - 24));
+    var top = cy + 14;
+    if (top + bh > H - 10) top = Math.max(headH() + 8, cy - bh - 14);
+    box.style.left = left + 'px';
+    box.style.top = top + 'px';
+    setTimeout(function () { $('#ncText').focus(); }, 30);
+    setAct({ t: 'noting' });
+  }
+  function saveComposer() {
+    var box = $('#noteComposer');
+    if (!box || box.hidden) return;
+    var txt = $('#ncText').value.trim();
+    var p = N.pending;
+    box.hidden = true;
+    N.pending = null;
+    setAct({ t: 'idle' });
+    if (p && txt) addNote(p.x, p.y, txt);
+  }
+  function cancelComposer() {
+    var box = $('#noteComposer');
+    if (box) box.hidden = true;
+    N.pending = null;
+    setAct({ t: 'idle' });
+  }
+
+  function bindNotes() {
+    var cat = $('#noteCatcher');
+    if (cat) cat.addEventListener('click', function (e) {
+      e.preventDefault();
+      var x = (e.clientX || 0) + (window.scrollX || 0);
+      var y = (e.clientY || 0) + (window.scrollY || 0);
+      var cx = e.clientX || 0, cy = e.clientY || 0;
+      setNoteMode(false);
+      openComposer(x, y, cx, cy);
+    });
+    var nb = $('#noteBtn');
+    if (nb) nb.addEventListener('click', function () { setNoteMode(!N.mode); });
+    var fab = $('#noteFab');
+    if (fab) fab.addEventListener('click', function () { setNoteMode(!N.mode); });
+    var save = $('#ncSave');
+    if (save) save.addEventListener('click', saveComposer);
+    var cancel = $('#ncCancel');
+    if (cancel) cancel.addEventListener('click', cancelComposer);
+    var ta = $('#ncText');
+    if (ta) ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveComposer(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); cancelComposer(); return; }
+      e.stopPropagation();
+    });
+    document.addEventListener('pointerdown', function (e) {
+      var box = $('#noteComposer');
+      if (!box || box.hidden) return;
+      if (e.target && e.target.closest && e.target.closest('#noteComposer')) return;
+      saveComposer();
+    }, true);
   }
 
   /* ==========================================================
@@ -1162,22 +1429,42 @@
 
     // keyboard
     document.addEventListener('keydown', function (e) {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-        e.preventDefault(); $('#q').focus();
+      var el = document.activeElement;
+      var tag = (el && el.tagName) || '';
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!(el && el.isContentEditable);
+      // نوت: «ظ» على الكيبورد العربي و«/» على الإنجليزي = نفس المفتاح الفيزيائي (Slash)
+      if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'Slash' || e.key === 'ظ' || e.key === '/')) {
+        e.preventDefault(); setNoteMode(!N.mode); return;
+      }
+      // بحث: Ctrl/⌘ + K
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K')) {
+        e.preventDefault(); setNoteMode(false); $('#q').focus(); $('#q').select(); return;
       }
       if (e.key === 'Escape') {
+        var box = $('#noteComposer');
+        if (box && !box.hidden) { cancelComposer(); return; }
+        if (N.open) { N.open = null; renderNotes(); return; }
+        if (N.mode) { setNoteMode(false); return; }
         if (S.open) closeItem();
         else if (S.spot) spotlight(S.spot);
       }
     });
+    bindNotes();
 
     // scroll repaint for cursors
     var scrTm = 0;
     window.addEventListener('scroll', function () {
       if (scrTm) return;
-      scrTm = requestAnimationFrame(function () { scrTm = 0; if (S.peers.size) { paintCursors(); } });
+      scrTm = requestAnimationFrame(function () {
+        scrTm = 0;
+        if (S.peers.size) tickCursors();
+        if (N.map.size) renderNotes();
+      });
     }, { passive: true });
-    window.addEventListener('resize', function () { if (S.peers.size) paintCursors(); });
+    window.addEventListener('resize', function () {
+      if (S.peers.size) tickCursors();
+      if (N.map.size) renderNotes();
+    });
   }
 
   /* ---------------- who modal ---------------- */
@@ -1212,6 +1499,7 @@
   function boot() {
     applyTheme((function () { try { return localStorage.getItem(LS_THEME) || 'light'; } catch (e) { return 'light'; } })());
     loadState();
+    loadNotes();
     try { ME.name = localStorage.getItem(LS_WHO) || ''; } catch (e) { }
     ME.color = ME.name ? colorFor(ME.name) : PALETTE[0];
 
@@ -1220,6 +1508,7 @@
       indexItems();
       paintStats(); paintFilterCounts(); paintListTitle(); renderList(true);
       bind();
+      renderNotes();
       setTimeout(function () { document.body.classList.add('ready'); }, 700);
       paintFacepile(); paintRoster();
       if (window.innerWidth < 620) { $('#roster').classList.add('collapsed'); $('#rosterMin').textContent = '+'; }
@@ -1275,6 +1564,9 @@
   window.HDQA2 = {
     room: R, pres: P, state: S, me: ME,
     topic: function () { return S.room.topic; },
+    notes: function () { return liveNotes(); },
+    addNote: function (x, y, t) { return addNote(x, y, t); },
+    setNoteMode: setNoteMode,
     pTopic: function () { return pTopic(); },
     diag: function () {
       return {
@@ -1284,7 +1576,8 @@
         subOk: !!R.subOk, granted: R.granted, subErr: R.subErr || '', pTopic: pTopic(),
         raw: R.raw || 0, presOn: P.on, presSubOk: P.subOk, presGranted: P.granted,
         presSent: P.sent, presRecv: P.recv, presErr: P.err,
-        rtcPeers: Object.keys(RTC.peers).length, rtcOpen: rtcOpenChannels(), sigTopic: RTC.sigTopic
+        rtcPeers: Object.keys(RTC.peers).length, rtcOpen: rtcOpenChannels(), sigTopic: RTC.sigTopic,
+        notes: liveNotes().length, noteMode: N.mode, noteTopic: noteTopic(), noteSubOk: N.subOk, noteSubErr: N.subErr
       };
     }
   };
