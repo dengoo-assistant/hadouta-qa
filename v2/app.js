@@ -517,13 +517,13 @@
     });
   }
 
-  function onRoomMessage(topic, payload) {
+  function onRoomMessage(topic, payload, packet) {
     R.recv = (R.recv || 0) + 1;
     R.raw = R.recv;
     R.lastMsgAt = Date.now();
     R.lastRaw = String(payload).slice(0, 120);
-    if (isReplyTopic(topic)) { onReplyMessage(topic, payload); return; }
-    if (isNoteTopic(topic)) { onNoteMessage(topic, payload); return; }
+    if (isReplyTopic(topic)) { onReplyMessage(topic, payload, packet); return; }
+    if (isNoteTopic(topic)) { onNoteMessage(topic, payload, packet); return; }
     var d;
     try { d = JSON.parse(String(payload)); } catch (e) { return; }
     if (!d) return;
@@ -1214,7 +1214,7 @@
     toast('النوت اتمسحت', 1400);
     paintFeed();
   }
-  function onNoteMessage(topic, payload) {
+  function onNoteMessage(topic, payload, packet) {
     var id = String(topic || '').split('/').pop();
     if (!id) return;
     var raw = payload == null ? '' : String(payload);
@@ -1240,6 +1240,7 @@
     if (old && !old.del && (old.ts || 0) > (rec.ts || 0)) return;
     N.map.set(id, rec);
     saveNotes(); renderNotes(); paintFeed();
+    mentionAlert(rec, 'note', packet, old);
   }
 
   /* ---------- ردود على النوتس (ثريد) ---------- */
@@ -1329,7 +1330,7 @@
     toast('الرد اتمسح', 1300);
   }
 
-  function onReplyMessage(topic, payload) {
+  function onReplyMessage(topic, payload, packet) {
     var parts = String(topic || '').split('/');
     var rid = parts.pop();
     var nid = parts.pop();
@@ -1352,6 +1353,7 @@
     if (old && !old.del && (old.ts || 0) > (rec.ts || 0)) return;
     RP.set(rid, rec);
     saveReplies(); renderNotes(); paintFeed();
+    mentionAlert(rec, 'reply', packet, old);
   }
 
   function repliesHtml(noteId) {
@@ -1642,6 +1644,170 @@
       closeMention();
     }, true);
     window.addEventListener('scroll', function () { if (MENT.open) closeMention(); }, { passive: true });
+  }
+
+
+  /* ==========================================================
+     NOTIFICATIONS — منشن يوصل صاحبه حتى لو مش في التاب
+     ========================================================== */
+  var NOTIF = { reg: null, sw: 'none', err: '', shown: [], seen: {}, lastTag: '', how: '' };
+
+  function notifPerm() {
+    try { return (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported'; }
+    catch (e) { return 'unsupported'; }
+  }
+  function isIOSDevice() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function isStandaloneApp() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function paintNotifRow() {
+    var btn = $('#notifBtn'), hint = $('#notifHint');
+    var p = notifPerm();
+    if (btn) {
+      var st = p === 'granted' ? 'granted' : (p === 'default' ? 'default' : 'off');
+      btn.setAttribute('data-state', st);
+      var t = p === 'granted' ? 'الإشعارات شغالة — دوس تجربها'
+        : (p === 'default' ? 'شغّل الإشعارات' : 'الإشعارات مقفولة من المتصفح');
+      btn.title = t; btn.setAttribute('aria-label', t);
+      btn.hidden = (p === 'unsupported');
+    }
+    if (hint) {
+      var txt = '';
+      if (p === 'default') txt = 'فعّل <b>الإشعارات</b> من الجرس فوق — أول ما حد يعملك منشن وانت مش في التاب هيجيلك تنبيه.';
+      else if (p === 'denied') txt = '<b>الإشعارات مقفولة</b> من إعدادات المتصفح — افتحها من علامة القفل جنب العنوان.';
+      else if (p === 'granted' && isIOSDevice() && !isStandaloneApp()) txt = 'على الآيفون: ضيف الغرفة للشاشة الرئيسية عشان التنبيهات تشتغل.';
+      hint.innerHTML = txt;
+      hint.hidden = !txt;
+    }
+  }
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) { NOTIF.sw = 'none'; paintNotifRow(); return; }
+    if (!window.isSecureContext) { NOTIF.sw = 'insecure'; paintNotifRow(); return; }
+    try {
+      navigator.serviceWorker.addEventListener('message', onSWMessage);
+      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+        NOTIF.reg = reg; NOTIF.sw = 'ok'; NOTIF.err = '';
+        paintNotifRow();
+      }).catch(function (e) {
+        NOTIF.sw = 'fail'; NOTIF.err = String((e && e.message) || e);
+        paintNotifRow();
+      });
+    } catch (e) { NOTIF.sw = 'fail'; NOTIF.err = String((e && e.message) || e); }
+  }
+  function onSWMessage(e) {
+    var d = (e && e.data) || {};
+    if (d.type === 'hdqa2:notif-shown') {
+      NOTIF.shown.push(d.tag || '');
+      if (NOTIF.shown.length > 12) NOTIF.shown.shift();
+      return;
+    }
+    if (d.type === 'hdqa2:goto') {
+      if (d.item && S.byKey[d.item]) openItem(d.item);
+      if (d.note && N.map.get(d.note)) setTimeout(function () { jumpToNote(d.note); }, 260);
+    }
+  }
+  function notifUrl(noteId) {
+    var base = location.href.split('#')[0];
+    return base + '#r=' + roomCode() + (noteId ? '&n=' + noteId : '');
+  }
+  function notifShow(title, body, opt) {
+    opt = opt || {};
+    var tag = opt.tag || 'hdqa2';
+    var data = { url: notifUrl(opt.note), note: opt.note || '', item: opt.item || '' };
+    NOTIF.lastTag = tag;
+    var reg = NOTIF.reg;
+    if (reg && reg.showNotification) {
+      try {
+        var pr = reg.showNotification(title, {
+          body: body, tag: tag, data: data, dir: 'rtl', lang: 'ar',
+          icon: 'icon.svg', badge: 'icon.svg', renotify: false
+        });
+        if (pr && pr.catch) pr.catch(function (e) { NOTIF.err = String((e && e.message) || e); });
+        NOTIF.how = 'sw';
+        return 'sw';
+      } catch (e) { NOTIF.err = String((e && e.message) || e); }
+    }
+    if (reg && reg.active) {
+      try {
+        reg.active.postMessage({ type: 'hdqa2:notify', title: title, body: body, tag: tag, url: data.url, note: data.note, item: data.item });
+        NOTIF.how = 'sw-msg';
+        return 'sw-msg';
+      } catch (e) { }
+    }
+    try {
+      var n = new Notification(title, { body: body, tag: tag, dir: 'rtl', lang: 'ar', icon: 'icon.svg', data: data });
+      n.onclick = function () {
+        try { window.focus(); } catch (e) { }
+        if (data.note) jumpToNote(data.note);
+        try { n.close(); } catch (e) { }
+      };
+      NOTIF.how = 'window';
+      return 'window';
+    } catch (e) { NOTIF.err = String((e && e.message) || e); NOTIF.how = 'fail'; return 'fail'; }
+  }
+  function askNotif() {
+    if (typeof Notification === 'undefined') { toast('المتصفح ده مش بيدعم الإشعارات', 2400); return; }
+    var done = false;
+    var after = function () {
+      if (done) return;
+      done = true;
+      paintNotifRow();
+      if (notifPerm() === 'granted') {
+        registerSW();
+        toast('الإشعارات شغالة — جرّبها من الجرس', 2600);
+        setTimeout(function () { notifTest(true); }, 900);
+      } else if (notifPerm() === 'denied') {
+        toast('الإشعارات مقفولة من إعدادات المتصفح', 2600);
+      }
+    };
+    try {
+      var p = Notification.requestPermission(after);
+      if (p && p.then) p.then(after).catch(after);
+    } catch (e) { setTimeout(after, 600); }
+    setTimeout(after, 12000);
+  }
+  function notifTest(quiet) {
+    var how = notifShow('غرفة حدوتة — التيست', 'كده شكل التنبيه لما حد يعملك منشن وانت مش في التاب.', { tag: 'hdqa2-test-' + Date.now() });
+    if (!quiet) toast(how === 'fail' ? 'مش قادر أبعت إشعار' : 'بعتت إشعار تجريبي', 2200);
+    return how;
+  }
+  function onNotifBtn() {
+    var p = notifPerm();
+    if (p === 'default') { askNotif(); return; }
+    if (p === 'granted') { notifTest(false); return; }
+    toast('الإشعارات مقفولة — افتحها من علامة القفل جنب العنوان', 3200);
+  }
+  function mentionsMeExact(text) {
+    var re = mentionRegex();
+    if (!re) return false;
+    re.lastIndex = 0;
+    var m;
+    while ((m = re.exec(String(text || '')))) { if (m[1] === ME.name) return true; }
+    return false;
+  }
+  function mentionAlert(rec, kind, packet, old) {
+    if (!rec || !rec.t || !ME.name) return;
+    if (packet && packet.retain) return;                       // رسالة محفوظة عند الفتح — مش جديدة
+    if (rec.by && rec.by === ME.name) return;                   // اللي كتبها هو
+    if (old && old.t === rec.t) return;                         // نفس المحتوى — مكرر
+    if (rec.ts && Date.now() - rec.ts > 90000) return;          // قديمة (إعادة بث)
+    if (!mentionsMeExact(rec.t)) return;
+    var tag = 'hdqa2-' + (kind === 'reply' ? 'r' : 'n') + '-' + rec.id;
+    if (NOTIF.seen[tag]) return;                                // منشن واحد = إشعار واحد
+    NOTIF.seen[tag] = Date.now();
+    var focused = false;
+    try { focused = document.hasFocus() && document.visibilityState === 'visible'; } catch (e) { }
+    var line = String(rec.t).split('\n')[0].slice(0, 110);
+    var title = (rec.by || 'حد') + ' عمل منشن ليك' + (kind === 'reply' ? ' في رد' : '');
+    if (focused) { NOTIF.skippedFocused = (NOTIF.skippedFocused || 0) + 1; return; }   // التاب قدامه — التمييز كفاية
+    if (notifPerm() !== 'granted') { toast(title, 2400); return; }
+    notifShow(title, line, { tag: tag, note: kind === 'reply' ? rec.n : rec.id });
   }
 
   /* ==========================================================
@@ -2074,6 +2240,10 @@
     bindMentions();
     bindFeed();
     paintFeed();
+    var nb = $('#notifBtn');
+    if (nb) nb.addEventListener('click', onNotifBtn);
+    paintNotifRow();
+    registerSW();
 
     // scroll repaint for cursors
     var scrTm = 0;
@@ -2142,6 +2312,8 @@
       if (!ME.name) askWho();
       var deep = hashParam('i');
       if (deep && S.byKey[deep]) setTimeout(function () { openItem(deep); }, 150);
+      var deepNote = hashParam('n');
+      if (deepNote) setTimeout(function () { if (N.map.get(deepNote)) jumpToNote(deepNote); }, 1200);
       connectRoom();
       setInterval(prunePeers, 4000);
       setInterval(function () {
@@ -2200,6 +2372,9 @@
     feed: function () { return feedItems(); },
     setPane: setPane,
     jumpToNote: jumpToNote,
+    notifTest: notifTest,
+    notifShow: notifShow,
+    notifState: function () { return { perm: notifPerm(), sw: NOTIF.sw, err: NOTIF.err, how: NOTIF.how, shown: NOTIF.shown.slice(), seen: Object.keys(NOTIF.seen), skipped: NOTIF.skippedFocused || 0, tag: NOTIF.lastTag }; },
     replies: function (id) { return repliesFor(id); },
     addReply: addReply,
     pTopic: function () { return pTopic(); },
@@ -2216,7 +2391,10 @@
         mentionOpen: MENT.open, mentionItems: MENT.items.length,
         replies: RP.size, feed: FEED.length, pane: ($('#paneFeed') && !$('#paneFeed').hidden) ? 'feed' : 'stats',
         spot: S.spot, spotPos: S.spotPos ? { x: Math.round(S.spotPos.x), y: Math.round(S.spotPos.y) } : null,
-        spotRaw: S.spotRaw ? { x: Math.round(S.spotRaw.x), y: Math.round(S.spotRaw.y) } : null
+        spotRaw: S.spotRaw ? { x: Math.round(S.spotRaw.x), y: Math.round(S.spotRaw.y) } : null,
+        notifPerm: notifPerm(), notifSw: NOTIF.sw, notifErr: NOTIF.err, notifHow: NOTIF.how,
+        notifShown: NOTIF.shown.slice(-4), notifSeen: Object.keys(NOTIF.seen).length,
+        notifSkipped: NOTIF.skippedFocused || 0
       };
     }
   };
