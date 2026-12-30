@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 
@@ -45,6 +45,12 @@
 
 <div class="app">
   <aside class="rail" id="rail">
+    <div class="rail-tabs" role="tablist">
+      <button class="rt on" id="tabStats" data-pane="stats" role="tab">الحصيلة</button>
+      <button class="rt" id="tabFeed" data-pane="feed" role="tab">النشاط <b id="feedN">٠</b></button>
+    </div>
+
+    <div class="rail-pane" id="paneStats">
     <div class="card-block stats">
       <div class="stats-h"><b>الحصيلة</b><span id="statsUpd">—</span></div>
       <div class="stat-grid">
@@ -112,6 +118,13 @@
       </div>
     </div>
 
+    </div>
+
+    <div class="rail-pane" id="paneFeed" hidden>
+      <div class="feed-h"><b>اللي بيحصل في الغرفة</b><span id="feedMeta"></span></div>
+      <div class="feed" id="feedList"></div>
+    </div>
+
     <div class="rail-foot">
       نفس بيانات <a href="../" target="_blank" rel="noopener">النسخة الأصلية</a> · نفس الغرفة<br>
       الحالة بتتزامن لحظيًا بين كل اللي فاتحين.
@@ -142,6 +155,11 @@
 <button class="rail-scrim" id="railScrim" hidden aria-label="اقفل الفلاتر"></button>
 
 <div class="cursors" id="cursors" aria-hidden="true"></div>
+
+<div class="spot-view" id="spotView" hidden aria-hidden="true">
+  <div class="sv-ring"></div>
+  <div class="sv-lbl" id="svLbl"></div>
+</div>
 
 <div class="notes-layer" id="notesLayer" aria-label="النوتس"></div>
 
@@ -222,10 +240,15 @@
   </div>
 </div>
 
+<div class="mention-pop" id="mentionPop" hidden>
+  <div class="mp-h">اللي في الغرفة دلوقتي</div>
+  <div class="mp-list" id="mpList" role="listbox" aria-label="منشن"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
