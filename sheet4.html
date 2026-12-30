@@ -10412,7 +10412,7 @@ window.HDQA_ROOM=(function(){
 (function(){
   var KEY='hadoutaQA.sel.v1';
   function store(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
-  function tagOf(id){ var r=store()[id]||{}; var n=String(r.n||r.note||''); if(/اتحلت بدليل ناحية شهد/.test(n)) return 'dev'; if(/تحقق حي|فحصنا|قياس على المنشور|أكدنا حي|تحقق مستقل/.test(n)) return 'self'; return 'dev'; }
+  function tagOf(id){ var r=store()[id]||{}; var n=String(r.n||r.note||''); if(/بدليل ناحية شهد|دليل ناحية الديفلوبر|دليل المطوّر|دليلهم مش تحقق/.test(n)) return 'dev'; if(/تحقق حي|فحصنا|قياس على المنشور|أكدنا حي|تحقق مستقل/.test(n)) return 'self'; return 'dev'; }
   function stOf(card){
     var sel=card.querySelector('.pick-status');
     if(sel && sel.value) return sel.value;
